@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  ArrowLeft,
   CheckCircle2,
   Star,
   ThumbsUp,
@@ -15,13 +16,17 @@ import { MaintenanceTicket } from './HelpdeskHubScreen';
 
 interface TicketSignoffScreenProps {
   ticket: MaintenanceTicket;
-  onFinishSignoff: (reviewData: any) => void;
-  onReopenTicket: () => void;
+  onBack?: () => void;
+  onFinishSignoff?: (reviewData: any) => void;
+  onSubmitSignoff?: (reviewData: any) => void;
+  onReopenTicket?: () => void;
 }
 
 export const TicketSignoffScreen: React.FC<TicketSignoffScreenProps> = ({
   ticket,
+  onBack,
   onFinishSignoff,
+  onSubmitSignoff,
   onReopenTicket,
 }) => {
   const [satisfaction, setSatisfaction] = useState<'satisfied' | 'unsatisfied'>('satisfied');
@@ -54,7 +59,7 @@ export const TicketSignoffScreen: React.FC<TicketSignoffScreenProps> = ({
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
-      onFinishSignoff({
+      (onFinishSignoff ?? onSubmitSignoff)?.({
         ticketId: ticket.id,
         satisfaction,
         rating,
@@ -68,8 +73,27 @@ export const TicketSignoffScreen: React.FC<TicketSignoffScreenProps> = ({
   return (
     <div className="w-full min-h-full flex flex-col justify-between p-4 pb-6 text-left animate-in fade-in duration-300">
       <div className="flex flex-col gap-5">
+        {/* Top Navigation Bar with Back Button */}
+        {onBack && (
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={onBack}
+              className="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors press-scale"
+              aria-label="Back to Ticket Details"
+              title="Back"
+            >
+              <ArrowLeft size={18} strokeWidth={2.4} />
+            </button>
+            <span className="font-mono text-xs font-bold text-cobalt-600 dark:text-cobalt-400 px-2.5 py-1 rounded-lg glass-pill">
+              #{ticket.id}
+            </span>
+            <div className="w-10" />
+          </div>
+        )}
+
         {/* Top Header Success Badge */}
-        <div className="flex flex-col items-center text-center pt-2">
+        <div className={`flex flex-col items-center text-center ${onBack ? '' : 'pt-2'}`}>
           <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/30 flex items-center justify-center mb-3 shadow-lg shadow-emerald-500/20 animate-in zoom-in-95">
             <ShieldCheck size={36} strokeWidth={2.4} />
           </div>
@@ -121,7 +145,11 @@ export const TicketSignoffScreen: React.FC<TicketSignoffScreenProps> = ({
             type="button"
             onClick={() => {
               setSatisfaction('unsatisfied');
-              onReopenTicket();
+              if (onReopenTicket) {
+                onReopenTicket();
+              } else {
+                onBack?.();
+              }
             }}
             className={`p-3.5 rounded-2xl border text-center transition-all press-scale ${
               satisfaction === 'unsatisfied'

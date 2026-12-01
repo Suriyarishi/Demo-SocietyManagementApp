@@ -112,6 +112,7 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
       {currentScreenId === 'SCR_TICK_06' && (
         <TicketSignoffScreen
           ticket={selectedTicket}
+          onBack={() => onScreenChange('SCR_TICK_03')}
           onFinishSignoff={handleFinishSignoff}
           onReopenTicket={() => {
             showToast('Ticket marked as unresolved: Re-opened with priority SLA');

@@ -822,6 +822,10 @@ export function App() {
               showToast(`Ticket #${reviewData.ticketId} closed successfully. Thank you!`);
               resetTo('SCR_TICK_01');
             }}
+            onReopenTicket={() => {
+              showToast('Ticket marked as unresolved: Re-opened with priority SLA');
+              goBack();
+            }}
           />
         )}
 
