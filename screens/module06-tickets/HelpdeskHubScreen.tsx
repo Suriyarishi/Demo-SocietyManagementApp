@@ -132,21 +132,19 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#04BB49] via-[#0ECD5A] to-amber-400 opacity-85" />
             <div className="absolute -top-8 -right-8 w-28 h-28 bg-[#04BB49]/10 rounded-full blur-2xl pointer-events-none" />
 
-            {/* Header Row: Guarantee Title + Single-line SLA Score Pill */}
-            <div className="flex items-center justify-between gap-2 pt-0.5 relative z-10">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="w-7 h-7 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 flex items-center justify-center shrink-0">
-                  <PrivacyShield3D size={18} />
+            {/* Header Row: Clean Title without Truncation or Metric Tag */}
+            <div className="flex items-center gap-2.5 pt-0.5 relative z-10">
+              <span className="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 flex items-center justify-center shrink-0">
+                <PrivacyShield3D size={20} />
+              </span>
+              <div className="min-w-0">
+                <span className="text-xs font-extrabold text-slate-900 dark:text-white tracking-tight block leading-tight">
+                  Society Maintenance &amp; SLA
                 </span>
-                <span className="text-[10.5px] font-extrabold text-slate-600 dark:text-slate-300 uppercase tracking-widest truncate">
-                  Society SLA Guarantee
+                <span className="text-[10.5px] font-medium text-slate-500 dark:text-slate-400 block leading-tight mt-0.5">
+                  Live resolution status for Flat &amp; Community requests
                 </span>
               </div>
-
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8FBF0] dark:bg-[#0A2E18] text-[#038334] dark:text-[#0ECD5A] border border-[#04BB49]/30 text-[11px] font-extrabold whitespace-nowrap shrink-0 shadow-2xs">
-                <CheckCircle2 size={12} strokeWidth={2.6} />
-                <span>98.4% SLA Met</span>
-              </span>
             </div>
 
             {/* 2-Column KPI Bento Metrics */}
