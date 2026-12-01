@@ -418,3 +418,126 @@ export const UploadCloud3D: React.FC<Icon3DProps> = ({ size = 24, className = ''
     <path d="M32 39 V25 M26 30 L32 24 L38 30" stroke="#FFFFFF" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+/* ============================================================================
+ * MODULE 06 EXTENDED — HELPDESK PARAMETER 3D ICONS
+ * Consistent 3/4 perspective, upper-left lighting & contact shadows
+ * ============================================================================ */
+
+export const VisibilityLock3D: React.FC<Icon3DProps> = ({ size = 22, className = '' }) => {
+  const id = useSvgUid('vlock');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#04BB49" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="57" rx="18" ry="3" fill="#04BB49" opacity="0.2" />
+      <path d="M22 27 V21 C22 15 26.5 10 32 10 C37.5 10 42 15 42 21 V27" stroke="#64748B" strokeWidth="6" strokeLinecap="round" />
+      <rect x="14" y="26" width="36" height="27" rx="8" fill="#027A2F" transform="translate(1.5, 2)" />
+      <rect x="14" y="26" width="36" height="27" rx="8" fill={`url(#${id}_g)`} />
+      <circle cx="32" cy="39" r="5" fill="#FFFFFF" />
+      <circle cx="32" cy="39" r="2.2" fill="#027A2F" />
+    </svg>
+  );
+};
+
+export const VisibilityGlobe3D: React.FC<Icon3DProps> = ({ size = 22, className = '' }) => {
+  const id = useSvgUid('vglb');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_b`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#60A5FA" />
+          <stop offset="100%" stopColor="#2563EB" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="57" rx="18" ry="3" fill="#2563EB" opacity="0.2" />
+      <circle cx="33.5" cy="32.5" r="21" fill="#1E40AF" />
+      <circle cx="32" cy="31" r="21" fill={`url(#${id}_b)`} />
+      <ellipse cx="32" cy="31" rx="9.5" ry="20.5" stroke="#FFFFFF" strokeWidth="2.8" opacity="0.82" />
+      <path d="M12 31 H52 M15 22 H49 M15 40 H49" stroke="#FFFFFF" strokeWidth="2.5" opacity="0.72" />
+      <circle cx="24" cy="21" r="3" fill="#FFFFFF" opacity="0.5" />
+    </svg>
+  );
+};
+
+export const CommentBubble3D: React.FC<Icon3DProps> = ({ size = 20, className = '' }) => {
+  const id = useSvgUid('cbl');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_m`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#04BB49" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="57" rx="17" ry="3" fill="#04BB49" opacity="0.18" />
+      <path d="M11 21 C11 15.5 15.5 11 21 11 H43 C48.5 11 53 15.5 53 21 V37 C53 42.5 48.5 47 43 47 H25 L14 54 V45 C12.1 43 11 40.2 11 37 Z" fill="#027A2F" transform="translate(1.5, 2)" />
+      <path d="M11 21 C11 15.5 15.5 11 21 11 H43 C48.5 11 53 15.5 53 21 V37 C53 42.5 48.5 47 43 47 H25 L14 54 V45 C12.1 43 11 40.2 11 37 Z" fill={`url(#${id}_m)`} />
+      <rect x="20" y="23" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.92" />
+      <rect x="20" y="31" width="16" height="4" rx="2" fill="#FFFFFF" opacity="0.78" />
+    </svg>
+  );
+};
+
+export const AttachClip3D: React.FC<Icon3DProps> = ({ size = 20, className = '' }) => {
+  const id = useSvgUid('aclp');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_s`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#93C5FD" />
+          <stop offset="100%" stopColor="#2563EB" />
+        </linearGradient>
+      </defs>
+      <rect x="11" y="11" width="42" height="42" rx="12" fill="#1E40AF" transform="translate(1.5, 2)" />
+      <rect x="11" y="11" width="42" height="42" rx="12" fill={`url(#${id}_s)`} />
+      <path d="M39 24 L27 36 C25 38 25 41.2 27 43 C29 44.8 32 44.8 34 43 L44 33 C47.5 29.5 47.5 23.8 44 20.5 C40.5 17 34.8 17 31.3 20.5 L21 31 C18.5 33.5 18.5 37.5 21 40" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+};
+
+export const VoiceMic3D: React.FC<Icon3DProps> = ({ size = 20, className = '' }) => {
+  const id = useSvgUid('vmic');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_c`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#04BB49" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="57" rx="14" ry="3" fill="#04BB49" opacity="0.2" />
+      <rect x="23" y="10" width="18" height="28" rx="9" fill="#027A2F" transform="translate(1.5, 1.5)" />
+      <rect x="23" y="10" width="18" height="28" rx="9" fill={`url(#${id}_c)`} />
+      <path d="M16 30 C16 39 23 45 32 45 C41 45 48 39 48 30" stroke="#475569" strokeWidth="4.8" strokeLinecap="round" />
+      <path d="M32 45 V53 M24 53 H40" stroke="#334155" strokeWidth="4.8" strokeLinecap="round" />
+      <rect x="27" y="16" width="4" height="10" rx="2" fill="#FFFFFF" opacity="0.55" />
+    </svg>
+  );
+};
+
+export const UrgentSiren3D: React.FC<Icon3DProps> = ({ size = 20, className = '' }) => {
+  const id = useSvgUid('usir');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_r`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#FDA4AF" />
+          <stop offset="50%" stopColor="#F43F5E" />
+          <stop offset="100%" stopColor="#B91C1C" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="57" rx="18" ry="3" fill="#B91C1C" opacity="0.2" />
+      <rect x="14" y="45" width="36" height="8" rx="4" fill="#334155" />
+      <path d="M20 45 L22 25 C22.8 18 26.8 15 32 15 C37.2 15 41.2 18 42 25 L44 45 Z" fill={`url(#${id}_r)`} />
+      <path d="M26 23 L27.5 19" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+      <circle cx="32" cy="10" r="3" fill="#F59E0B" />
+      <circle cx="15" cy="19" r="2.5" fill="#F59E0B" />
+      <circle cx="49" cy="19" r="2.5" fill="#F59E0B" />
+    </svg>
+  );
+};

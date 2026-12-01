@@ -1,60 +1,65 @@
 import React, { useState } from 'react';
 import {
   ArrowLeft,
-  Camera,
-  Mic,
-  AlertTriangle,
   CheckCircle2,
-  Image as ImageIcon,
-  Building,
-  Home,
-  Wrench,
-  Zap,
-  Droplet,
-  ShieldAlert,
-  Sparkles,
   ChevronRight,
-  X
+  MapPin,
+  X,
 } from 'lucide-react';
-import { Button, Input, Textarea, StepProgress } from '../../components/UIComponents';
+import { Button, Select, Textarea, StepProgress } from '../../components/UIComponents';
+import {
+  AttachClip3D,
+  UrgentSiren3D,
+  VisibilityGlobe3D,
+  VisibilityLock3D,
+  VoiceMic3D,
+} from '../../components/3d/Module3DIcons';
+import {
+  TICKET_CATEGORIES,
+  TICKET_LOCATIONS,
+  getTicketCategoryIcon,
+  type TicketCategory,
+  type TicketScope,
+} from './ticketData';
 
 export interface TicketFormData {
-  scope: 'personal' | 'common';
-  category: 'plumbing' | 'electrical' | 'lift' | 'carpentry' | 'civil' | 'security';
+  scope: TicketScope;
+  category: TicketCategory;
+  location: string;
   title: string;
   description: string;
   priority: 'standard' | 'emergency';
+  isUrgent: boolean;
   hasPhoto: boolean;
   hasVoiceNote: boolean;
+  attachments: string[];
 }
 
 interface CreateTicketScreenProps {
   onBack: () => void;
+  defaultLocation?: string;
   onSubmitTicket: (data: TicketFormData) => void;
 }
 
 export const CreateTicketScreen: React.FC<CreateTicketScreenProps> = ({
   onBack,
+  defaultLocation = 'TOWER-10-G003',
   onSubmitTicket,
 }) => {
-  const [scope, setScope] = useState<'personal' | 'common'>('personal');
-  const [category, setCategory] = useState<'plumbing' | 'electrical' | 'lift' | 'carpentry' | 'civil' | 'security'>('plumbing');
-  const [title, setTitle] = useState<string>('Kitchen Sink Tap Dripping Continuously');
-  const [description, setDescription] = useState<string>('Water is dripping from the mixer faucet joint even after tightening the valve. Need washer replacement.');
-  const [priority, setPriority] = useState<'standard' | 'emergency'>('standard');
-  const [photos, setPhotos] = useState<string[]>(['faucet_leak_photo_01.jpg']);
+  const [scope, setScope] = useState<TicketScope>('personal');
+  const [category, setCategory] = useState<TicketCategory>('plumbing');
+  const [location, setLocation] = useState<string>(defaultLocation);
+  const [description, setDescription] = useState<string>(
+    'Water leakage near the master bathroom inlet valve. Please send a plumber to inspect and replace the washer.'
+  );
+  const [descriptionError, setDescriptionError] = useState<string>('');
+  const [isUrgent, setIsUrgent] = useState<boolean>(false);
+  const [attachments, setAttachments] = useState<string[]>(['pipe_valve_photo_01.jpg']);
   const [isRecordingVoice, setIsRecordingVoice] = useState<boolean>(false);
   const [hasVoiceNote, setHasVoiceNote] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
-  const categories = [
-    { id: 'plumbing', label: 'Plumbing', icon: Droplet },
-    { id: 'electrical', label: 'Electrical', icon: Zap },
-    { id: 'lift', label: 'Lift & Elevator', icon: Building },
-    { id: 'carpentry', label: 'Carpentry', icon: Wrench },
-    { id: 'civil', label: 'Civil & Seepage', icon: Home },
-    { id: 'security', label: 'Security & Gate', icon: ShieldAlert },
-  ];
+  const SelectedCategoryIcon3D = getTicketCategoryIcon(category);
 
   const handleToggleVoice = () => {
     if (!isRecordingVoice && !hasVoiceNote) {
@@ -62,50 +67,75 @@ export const CreateTicketScreen: React.FC<CreateTicketScreenProps> = ({
       setTimeout(() => {
         setIsRecordingVoice(false);
         setHasVoiceNote(true);
-      }, 1500);
+      }, 1200);
     } else {
       setHasVoiceNote(false);
     }
   };
 
+  const handleAddAttachment = () => {
+    if (attachments.length < 3) {
+      const sampleNames = [
+        'pipe_valve_photo_01.jpg',
+        'wall_seepage_angle_02.jpg',
+        'utility_panel_03.jpg',
+      ];
+      setAttachments([...attachments, sampleNames[attachments.length]]);
+    } else {
+      setAttachments([]);
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim()) return;
+    const cleanDesc = description.trim();
+    if (!cleanDesc) {
+      setDescriptionError('Description is mandatory to log your complaint.');
+      return;
+    }
 
+    setDescriptionError('');
     setIsSubmitting(true);
+    const derivedTitle = cleanDesc.split(/[.!?\n]/)[0].trim().slice(0, 64) || 'Maintenance Request';
+
     setTimeout(() => {
       setIsSubmitting(false);
       onSubmitTicket({
         scope,
         category,
-        title,
-        description,
-        priority,
-        hasPhoto: photos.length > 0,
+        location,
+        title: derivedTitle,
+        description: cleanDesc,
+        priority: isUrgent ? 'emergency' : 'standard',
+        isUrgent,
+        hasPhoto: attachments.length > 0,
         hasVoiceNote,
+        attachments,
       });
-    }, 700);
+    }, 550);
   };
 
   return (
     <div className="w-full min-h-full flex flex-col justify-between p-4 pb-6 text-left animate-in fade-in duration-300">
-      <div className="flex flex-col gap-5">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5 flex-1">
         {/* Top Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onBack}
-            className="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors press-scale"
+            className="w-10 h-10 rounded-2xl glass-pill flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors press-scale shrink-0"
+            aria-label="Back to Complaints and Tickets"
+            title="Back"
           >
             <ArrowLeft size={18} strokeWidth={2.4} />
           </button>
-          <div className="w-48">
-            <StepProgress currentStep={1} totalSteps={2} stepLabels={['Details', 'Assignment']} />
+          <div className="w-44">
+            <StepProgress currentStep={1} totalSteps={2} stepLabels={['Ticket Details', 'Assign']} />
           </div>
           <button
             type="button"
             onClick={onBack}
-            className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            className="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shrink-0"
           >
             Cancel
           </button>
@@ -114,17 +144,17 @@ export const CreateTicketScreen: React.FC<CreateTicketScreenProps> = ({
         {/* Title */}
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Raise Maintenance Ticket
+            Create Ticket
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Logged into society facility ledger with strict SLA countdown.
+            Logged directly into the Hunt Lockdoor society helpdesk with live SLA tracking.
           </p>
         </div>
 
-        {/* Scope Selector (Personal Unit vs Common Area) */}
+        {/* Parameter 1: Complaint Visibility (Personal Only Me vs Community All) */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 tracking-wider uppercase">
-            Location Scope
+          <label className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300 tracking-wider uppercase">
+            Complaint Visibility
           </label>
           <div className="grid grid-cols-2 gap-2.5">
             <button
@@ -136,16 +166,14 @@ export const CreateTicketScreen: React.FC<CreateTicketScreenProps> = ({
                   : 'glass-card hover:border-slate-300 dark:hover:border-obsidian-700'
               }`}
             >
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                scope === 'personal' ? 'bg-cobalt-600 text-white' : 'glass-pill text-slate-500'
-              }`}>
-                <Home size={18} />
+              <div className="w-9 h-9 rounded-xl glass-pill flex items-center justify-center shrink-0">
+                <VisibilityLock3D size={20} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-bold text-slate-900 dark:text-white block leading-tight">
-                  My Flat (1204)
+                  Personal (Only Me)
                 </span>
-                <span className="text-[11px] text-slate-500">Private Unit</span>
+                <span className="text-[10.5px] text-slate-500 dark:text-slate-400">Private Unit</span>
               </div>
             </button>
 
@@ -158,191 +186,208 @@ export const CreateTicketScreen: React.FC<CreateTicketScreenProps> = ({
                   : 'glass-card hover:border-slate-300 dark:hover:border-obsidian-700'
               }`}
             >
-              <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
-                scope === 'common' ? 'bg-cobalt-600 text-white' : 'glass-pill text-slate-500'
-              }`}>
-                <Building size={18} />
+              <div className="w-9 h-9 rounded-xl glass-pill flex items-center justify-center shrink-0">
+                <VisibilityGlobe3D size={20} />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-xs font-bold text-slate-900 dark:text-white block leading-tight">
-                  Common Area
+                  Community (All)
                 </span>
-                <span className="text-[11px] text-slate-500">Corridor, Lift, Club</span>
+                <span className="text-[10.5px] text-slate-500 dark:text-slate-400">Shared Area</span>
               </div>
             </button>
           </div>
         </div>
 
-        {/* Category Grid */}
-        <div className="flex flex-col gap-1.5">
-          <label className="text-xs font-bold text-slate-700 dark:text-slate-300 tracking-wider uppercase">
-            Service Category
-          </label>
-          <div className="grid grid-cols-3 gap-2">
-            {categories.map((cat) => {
-              const Icon = cat.icon;
+        {/* Parameter 2: Select Category (Dropdown + 3D Category Quick Chips) */}
+        <div className="flex flex-col gap-2.5">
+          <Select
+            label="Select Category"
+            value={category}
+            onChange={(e) => setCategory(e.target.value as TicketCategory)}
+            prefixElement={<SelectedCategoryIcon3D size={20} />}
+          >
+            {TICKET_CATEGORIES.map((cat) => (
+              <option key={cat.id} value={cat.id} className="bg-white dark:bg-obsidian-900">
+                {cat.label}
+              </option>
+            ))}
+          </Select>
+
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            {TICKET_CATEGORIES.map((cat) => {
+              const Icon3D = cat.Icon3D;
               const isSelected = category === cat.id;
               return (
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setCategory(cat.id as any)}
-                  className={`p-2.5 rounded-2xl text-center flex flex-col items-center gap-1.5 transition-all press-scale border ${
+                  onClick={() => setCategory(cat.id)}
+                  className={`shrink-0 px-2.5 py-1.5 rounded-xl border flex items-center gap-1.5 text-[11px] font-bold transition-all press-scale ${
                     isSelected
-                      ? 'border-cobalt-600 dark:border-cobalt-500 bg-cobalt-50/50 dark:bg-cobalt-950/40 text-cobalt-600 dark:text-cobalt-400 ring-1 ring-cobalt-500/30 font-bold'
-                      : 'glass-card text-slate-700 dark:text-slate-300 hover:border-slate-300'
+                      ? 'border-cobalt-600 dark:border-cobalt-500 bg-cobalt-50/70 dark:bg-cobalt-950/40 text-cobalt-700 dark:text-cobalt-300'
+                      : 'glass-card text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  <Icon size={18} strokeWidth={2.2} />
-                  <span className="text-[11px] leading-tight">{cat.label}</span>
+                  <Icon3D size={16} />
+                  <span>{cat.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Issue Details Form */}
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
-          <Input
-            label="Issue Summary"
-            placeholder="e.g. Master bathroom tap leaking"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
-          />
+        {/* Parameter 3: Location / Flat Unit */}
+        <Select
+          label="Location / Flat Unit"
+          value={location}
+          onChange={(e) => setLocation(e.target.value)}
+          prefixElement={<MapPin size={16} />}
+        >
+          {TICKET_LOCATIONS.map((loc) => (
+            <option key={loc} value={loc} className="bg-white dark:bg-obsidian-900">
+              {loc}
+            </option>
+          ))}
+        </Select>
 
-          <Textarea
-            label="Detailed Description"
-            rows={3}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Explain the problem and exact location..."
-          />
+        {/* Parameter 4: Description (mandatory) */}
+        <Textarea
+          label="Description (mandatory) *"
+          rows={3}
+          value={description}
+          onChange={(e) => {
+            setDescription(e.target.value);
+            if (descriptionError) setDescriptionError('');
+          }}
+          error={descriptionError}
+          placeholder="Describe the issue clearly for the society helpdesk team..."
+        />
 
-          {/* Media Attachments (Photo + Voice Note) */}
-          <div className="flex flex-col gap-1.5">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 tracking-wider uppercase">
-                Attach Evidence
-              </label>
-              <span className="text-[10px] text-slate-500 font-mono">Max 3 photos</span>
+        {/* Parameter 5 & 6: This is Urgent Checkbox + Voice Memo & File Attachment Controls */}
+        <div className="p-3.5 rounded-2xl glass-card flex items-center justify-between gap-3">
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={isUrgent}
+            onClick={() => setIsUrgent((prev) => !prev)}
+            className="flex items-center gap-2.5 text-left press-scale flex-1 min-w-0"
+          >
+            <div
+              className={`w-5 h-5 rounded-md border flex items-center justify-center transition-colors shrink-0 ${
+                isUrgent
+                  ? 'bg-crimson-600 border-crimson-600 text-white'
+                  : 'border-slate-300 dark:border-obsidian-700 bg-white dark:bg-obsidian-900'
+              }`}
+            >
+              {isUrgent && <CheckCircle2 size={13} />}
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              {/* Photo Attachment Button */}
-              <button
-                type="button"
-                onClick={() => {
-                  if (photos.length < 3) {
-                    const newName = photos.length === 0 ? 'faucet_leak_photo_01.jpg' : photos.length === 1 ? 'pipe_joint_angle_02.jpg' : 'sink_cabinet_moisture_03.jpg';
-                    setPhotos([...photos, newName]);
-                  } else {
-                    setPhotos([]);
-                  }
-                }}
-                className={`p-3 rounded-2xl border transition-all flex items-center justify-center gap-2 press-scale ${
-                  photos.length > 0
-                    ? 'border-emerald-500/60 bg-emerald-50/40 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300'
-                    : 'glass-card text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                <Camera size={16} />
-                <span className="text-xs font-bold">
-                  {photos.length > 0 ? `Photos (${photos.length}/3)` : 'Add Photo'}
+            <div className="flex items-center gap-1.5 min-w-0">
+              <UrgentSiren3D size={18} />
+              <div>
+                <span className="text-xs font-bold text-slate-900 dark:text-white block leading-tight">
+                  This is Urgent
                 </span>
-              </button>
-
-              {/* Voice Memo Button */}
-              <button
-                type="button"
-                onClick={handleToggleVoice}
-                className={`p-3 rounded-2xl border transition-all flex items-center justify-center gap-2 press-scale ${
-                  isRecordingVoice
-                    ? 'border-crimson-500 bg-crimson-500 text-white animate-pulse'
-                    : hasVoiceNote
-                    ? 'border-emerald-500/60 bg-emerald-50/40 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300'
-                    : 'glass-card text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                <Mic size={16} />
-                <span className="text-xs font-bold">
-                  {isRecordingVoice ? 'Recording... 00:03s' : hasVoiceNote ? 'Voice Note (0:18s)' : 'Add Voice Note'}
+                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
+                  {isUrgent ? '2h Priority SLA' : '24h Standard SLA'}
                 </span>
-              </button>
+              </div>
             </div>
+          </button>
 
-            {photos.length > 0 && (
-              <div className="mt-1 flex flex-col gap-1.5">
-                {photos.map((photoName, pIdx) => (
-                  <div key={photoName} className="p-2 rounded-xl glass-card flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
-                    <span className="flex items-center gap-1.5">
-                      <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
-                      <span className="truncate max-w-[210px]">{photoName}</span>
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setPhotos(photos.filter((_, idx) => idx !== pIdx))}
-                      className="text-slate-400 hover:text-crimson-500 p-1"
-                      title="Remove attachment"
-                    >
-                      <X size={14} />
-                    </button>
-                  </div>
-                ))}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleToggleVoice}
+              title={hasVoiceNote ? 'Remove Voice Memo' : 'Record Voice Memo'}
+              aria-label="Record Voice Memo"
+              className={`w-11 h-11 rounded-2xl border flex items-center justify-center transition-all press-scale ${
+                isRecordingVoice
+                  ? 'border-crimson-500 bg-crimson-500/15 animate-pulse'
+                  : hasVoiceNote
+                  ? 'border-emerald-500 bg-emerald-500/15'
+                  : 'glass-pill hover:border-cobalt-400'
+              }`}
+            >
+              <VoiceMic3D size={22} />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleAddAttachment}
+              title={`Attach Image or File (${attachments.length}/3)`}
+              aria-label="Attach File"
+              className={`relative w-11 h-11 rounded-2xl border flex items-center justify-center transition-all press-scale ${
+                attachments.length > 0
+                  ? 'border-cobalt-500 bg-cobalt-500/15'
+                  : 'glass-pill hover:border-cobalt-400'
+              }`}
+            >
+              <AttachClip3D size={22} />
+              {attachments.length > 0 && (
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-cobalt-600 text-white text-[9px] font-bold flex items-center justify-center">
+                  {attachments.length}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Active Voice / Photo Evidence Chips */}
+        {(hasVoiceNote || attachments.length > 0) && (
+          <div className="flex flex-col gap-1.5 -mt-2">
+            {hasVoiceNote && (
+              <div className="p-2 px-3 rounded-xl glass-card flex items-center justify-between text-xs text-slate-700 dark:text-slate-200">
+                <span className="flex items-center gap-2">
+                  <VoiceMic3D size={15} />
+                  <span className="font-semibold">Voice Note Attached (0:14s)</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setHasVoiceNote(false)}
+                  className="text-slate-400 hover:text-crimson-500 p-1"
+                  aria-label="Remove voice note"
+                >
+                  <X size={14} />
+                </button>
               </div>
             )}
-          </div>
 
-          {/* Priority Level SLA Toggle */}
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-bold text-slate-700 dark:text-slate-300 tracking-wider uppercase">
-              Urgency & SLA Level
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => setPriority('standard')}
-                className={`p-3 rounded-2xl border text-left transition-all press-scale ${
-                  priority === 'standard'
-                    ? 'border-cobalt-600 bg-cobalt-50/50 dark:bg-cobalt-950/40 text-slate-900 dark:text-white ring-1 ring-cobalt-500/30'
-                    : 'glass-card text-slate-600 dark:text-slate-400'
-                }`}
+            {attachments.map((fileName, idx) => (
+              <div
+                key={fileName}
+                className="p-2 px-3 rounded-xl glass-card flex items-center justify-between text-xs text-slate-700 dark:text-slate-200"
               >
-                <span className="text-xs font-bold block">Standard Ticket</span>
-                <span className="text-[11px] text-slate-500 font-mono">24 Hours SLA</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPriority('emergency')}
-                className={`p-3 rounded-2xl border text-left transition-all press-scale ${
-                  priority === 'emergency'
-                    ? 'border-crimson-600 bg-crimson-50/50 dark:bg-crimson-950/40 text-slate-900 dark:text-white ring-1 ring-crimson-500/30'
-                    : 'glass-card text-slate-600 dark:text-slate-400'
-                }`}
-              >
-                <span className="text-xs font-bold text-crimson-600 dark:text-crimson-400 flex items-center gap-1 block">
-                  <span className="w-1.5 h-1.5 rounded-full bg-crimson-500 animate-pulse" />
-                  Urgent Emergency
+                <span className="flex items-center gap-2 min-w-0">
+                  <CheckCircle2 size={14} className="text-emerald-500 shrink-0" />
+                  <span className="truncate font-medium">{fileName}</span>
                 </span>
-                <span className="text-[11px] text-slate-500 font-mono">2 Hours Priority SLA</span>
-              </button>
-            </div>
+                <button
+                  type="button"
+                  onClick={() => setAttachments(attachments.filter((_, i) => i !== idx))}
+                  className="text-slate-400 hover:text-crimson-500 p-1 shrink-0"
+                  aria-label={`Remove ${fileName}`}
+                >
+                  <X size={14} />
+                </button>
+              </div>
+            ))}
           </div>
-        </form>
-      </div>
+        )}
 
-      {/* Bottom CTA */}
-      <div className="pt-6 pb-2">
-        <Button
-          onClick={handleSubmit}
-          isLoading={isSubmitting}
-          icon={ChevronRight}
-          iconPosition="right"
-          size="lg"
-        >
-          Submit Ticket & Start SLA Timer
-        </Button>
-      </div>
+        {/* Bottom Primary CTA */}
+        <div className="pt-2 pb-2 mt-auto">
+          <Button
+            type="submit"
+            isLoading={isSubmitting}
+            icon={ChevronRight}
+            iconPosition="right"
+            size="lg"
+          >
+            Log Ticket
+          </Button>
+        </div>
+      </form>
     </div>
   );
 };

@@ -1,115 +1,37 @@
 import React, { useState } from 'react';
 import {
-  Wrench,
   Plus,
-  Clock,
   CheckCircle2,
-  AlertCircle,
   ChevronRight,
-  Filter,
-  User,
-  Zap,
-  Sparkles,
-  PhoneCall,
-  Search,
-  MessageSquare,
-  ArrowLeft
+  ChevronDown,
+  ArrowLeft,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { Badge, Button } from '../../components/UIComponents';
 import { ExpressToolbox3D } from '../../components/3d/Vector3DElements';
 import {
   CleaningSparkle3D,
   SearchOrb3D,
-  PlumbingWrench3D,
-  MeterRecharge3D,
-  LiftRescue3D,
-  CarpentryHammer3D,
-  PrivacyShield3D,
-  TicketSla3D,
+  CommentBubble3D,
+  VisibilityLock3D,
+  VisibilityGlobe3D,
+  UrgentSiren3D,
 } from '../../components/3d/Module3DIcons';
+import {
+  SAMPLE_TICKETS,
+  STATUS_FILTER_OPTIONS,
+  TICKET_STATUS_META,
+  getTicketCategoryIcon,
+  type MaintenanceTicket,
+  type TicketActivityItem,
+  type TicketStatus,
+} from './ticketData';
 
-export interface MaintenanceTicket {
-  id: string;
-  title: string;
-  category: 'plumbing' | 'electrical' | 'lift' | 'carpentry' | 'civil' | 'security';
-  scope: 'personal' | 'common';
-  unitOrArea: string;
-  status: 'logged' | 'assigned' | 'in_progress' | 'pending_signoff' | 'resolved';
-  slaHoursLeft?: number;
-  slaTimeStr?: string;
-  technician?: {
-    name: string;
-    role: string;
-    phone: string;
-    rating: number;
-    avatar: string;
-    etaMinutes: number;
-  };
-  createdAt: string;
-  photoUrl?: string;
-}
-
-export const SAMPLE_TICKETS: MaintenanceTicket[] = [
-  {
-    id: 'TKT-4921',
-    title: 'Master Bathroom Geyser Not Heating',
-    category: 'electrical',
-    scope: 'personal',
-    unitOrArea: 'Flat 1204 • Tower 2',
-    status: 'in_progress',
-    slaHoursLeft: 1.5,
-    slaTimeStr: '1h 30m SLA remaining',
-    technician: {
-      name: 'Kishore Verma',
-      role: 'Certified Electrician',
-      phone: '9845123940',
-      rating: 4.9,
-      avatar: 'KV',
-      etaMinutes: 12,
-    },
-    createdAt: 'Today, 09:30 AM',
-  },
-  {
-    id: 'TKT-4819',
-    title: 'Tower 2 Corridor 12th Floor LED Flickering',
-    category: 'electrical',
-    scope: 'common',
-    unitOrArea: 'Tower 2 • 12th Floor Lift Lobby',
-    status: 'assigned',
-    slaHoursLeft: 3.8,
-    slaTimeStr: '3h 48m SLA remaining',
-    technician: {
-      name: 'Ratan Lal',
-      role: 'Facility Maintenance',
-      phone: '9820194821',
-      rating: 4.7,
-      avatar: 'RL',
-      etaMinutes: 45,
-    },
-    createdAt: 'Today, 08:15 AM',
-  },
-  {
-    id: 'TKT-4520',
-    title: 'Main Kitchen Sink Tap Water Pressure Low',
-    category: 'plumbing',
-    scope: 'personal',
-    unitOrArea: 'Flat 1204 • Tower 2',
-    status: 'resolved',
-    createdAt: '12 Nov 2026',
-  },
-  {
-    id: 'TKT-4310',
-    title: 'Clubhouse Gymnasium Treadmill 3 Belt Slipping',
-    category: 'civil',
-    scope: 'common',
-    unitOrArea: 'Clubhouse Level 1',
-    status: 'resolved',
-    createdAt: '08 Nov 2026',
-  },
-];
+export { SAMPLE_TICKETS, type MaintenanceTicket, type TicketActivityItem, type TicketStatus };
 
 interface HelpdeskHubScreenProps {
   onBack?: () => void;
+  tickets?: MaintenanceTicket[];
   onRaiseTicket: () => void;
   onSelectTicket: (ticket: MaintenanceTicket) => void;
   onOpenExpressServices: () => void;
@@ -117,24 +39,45 @@ interface HelpdeskHubScreenProps {
 
 export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
   onBack,
+  tickets = SAMPLE_TICKETS,
   onRaiseTicket,
   onSelectTicket,
   onOpenExpressServices,
 }) => {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'personal' | 'common'>('all');
+  const [scopeTab, setScopeTab] = useState<'personal' | 'common' | 'all'>('personal');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [createdByMeOnly, setCreatedByMeOnly] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  const filteredTickets = SAMPLE_TICKETS.filter((t) => {
-    const matchesFilter = activeFilter === 'all' || t.scope === activeFilter;
+  const personalTickets = tickets.filter((t) => t.scope === 'personal');
+  const communityTickets = tickets.filter((t) => t.scope === 'common');
+
+  const filteredTickets = tickets.filter((t) => {
+    const matchesScope = scopeTab === 'all' || t.scope === scopeTab;
+    const normalizedGroup = TICKET_STATUS_META[t.status]?.filterGroup ?? 'open';
+    const matchesStatus = statusFilter === 'all' || normalizedGroup === statusFilter;
+    const matchesCreatedByMe =
+      scopeTab === 'personal' || !createdByMeOnly || Boolean(t.createdBy?.isMe);
+    const q = searchQuery.trim().toLowerCase();
     const matchesSearch =
-      t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.category.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesFilter && matchesSearch;
+      !q ||
+      t.title.toLowerCase().includes(q) ||
+      t.description.toLowerCase().includes(q) ||
+      t.id.toLowerCase().includes(q) ||
+      t.categoryLabel.toLowerCase().includes(q) ||
+      t.unitOrArea.toLowerCase().includes(q) ||
+      t.createdBy.name.toLowerCase().includes(q);
+    return matchesScope && matchesStatus && matchesCreatedByMe && matchesSearch;
   });
 
-  const activeCount = SAMPLE_TICKETS.filter((t) => t.status !== 'resolved').length;
-  const resolvedCount = SAMPLE_TICKETS.filter((t) => t.status === 'resolved').length;
+  const activeCount = tickets.filter((t) => {
+    const grp = TICKET_STATUS_META[t.status]?.filterGroup;
+    return grp === 'open' || grp === 'in_progress';
+  }).length;
+  const resolvedCount = tickets.filter((t) => {
+    const grp = TICKET_STATUS_META[t.status]?.filterGroup;
+    return grp === 'resolved' || grp === 'auto_closed';
+  }).length;
 
   return (
     <div className="w-full min-h-full flex flex-col justify-between pb-24 text-left animate-in fade-in duration-300">
@@ -148,10 +91,11 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
               <button
                 type="button"
                 onClick={onBack}
-                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-800 dark:hover:bg-obsidian-750 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-obsidian-700 press-scale shrink-0"
+                className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-800 dark:hover:bg-obsidian-750 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-obsidian-700 press-scale shrink-0"
                 title="Back to Previous Screen"
+                aria-label="Back"
               >
-                <ArrowLeft size={16} strokeWidth={2.4} />
+                <ArrowLeft size={17} strokeWidth={2.4} />
               </button>
             )}
             <div className="min-w-0 flex-1">
@@ -161,13 +105,12 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
                   FACILITY HELPDESK
                 </span>
               </div>
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
-                Tickets & Repairs
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+                Complaints & Tickets
               </h2>
             </div>
           </div>
 
-          {/* Quick Express Services Pill */}
           <button
             type="button"
             onClick={onOpenExpressServices}
@@ -183,17 +126,17 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
             ======================================================== */}
         <div className="px-4">
           <div className="p-4 rounded-3xl glass-card-elevated text-left relative overflow-hidden">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <div>
                 <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
                   Society SLA Guarantee
                 </span>
                 <div className="mt-1 flex items-baseline gap-2">
-                  <span className="text-3xl font-extrabold font-mono text-slate-900 dark:text-white">
+                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">
                     {activeCount} Active
                   </span>
-                  <span className="text-xs text-slate-500 font-medium">
-                    • {resolvedCount} Resolved
+                  <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                    • {resolvedCount} Closed/Resolved
                   </span>
                 </div>
               </div>
@@ -202,11 +145,7 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
               </Badge>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-              Every complaint is logged with an auditable timer. Facility managers cannot close tickets without your digital signoff.
-            </p>
-
-            <div className="mt-4 pt-3 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+            <div className="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-400">
               <span className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 Emergency: 2h Max
@@ -228,7 +167,7 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
             className="p-3.5 rounded-3xl glass-card hover:border-amber-500/60 transition-all cursor-pointer flex items-center justify-between gap-3 press-scale shadow-sm relative overflow-hidden"
           >
             <div className="flex items-center gap-3">
-              <ExpressToolbox3D size={52} />
+              <ExpressToolbox3D size={48} />
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-extrabold text-slate-900 dark:text-white">
@@ -248,179 +187,263 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
         </div>
 
         {/* ========================================================
-            4. SEARCH & FILTER TABS
+            4. SEGMENTED VISIBILITY TABS (Personal / Community / All)
+               & PARAMETER FILTER CONTROLS (Created by Me + Status)
             ======================================================== */}
-        <div className="px-4 flex flex-col gap-2.5">
-          {/* Glass Search Input */}
-          <div className="relative flex items-center h-[54px] rounded-2xl border border-slate-300/80 dark:border-obsidian-750 bg-slate-50/90 dark:bg-obsidian-900/90 hover:bg-slate-100/70 focus-within:bg-white dark:focus-within:bg-obsidian-900 focus-within:border-cobalt-600 dark:focus-within:border-cobalt-500 focus-within:ring-4 focus-within:ring-cobalt-500/15 shadow-2xs transition-all group">
-            <div className="w-9 h-9 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200/90 dark:border-obsidian-700 shadow-2xs flex items-center justify-center shrink-0 ml-2 mr-2.5 pointer-events-none transition-colors">
-              <SearchOrb3D size={18} />
+        <div className="px-4 flex flex-col gap-3">
+          {/* Personal vs Community Tabs with counts */}
+          <div className="p-1 rounded-2xl glass-pill grid grid-cols-3 gap-1">
+            {[
+              {
+                id: 'personal' as const,
+                label: `Personal (${personalTickets.length})`,
+                Icon3D: VisibilityLock3D,
+              },
+              {
+                id: 'common' as const,
+                label: `Community (${communityTickets.length})`,
+                Icon3D: VisibilityGlobe3D,
+              },
+              {
+                id: 'all' as const,
+                label: `All (${tickets.length})`,
+                Icon3D: null,
+              },
+            ].map((tab) => {
+              const isActive = scopeTab === tab.id;
+              const TabIcon = tab.Icon3D;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setScopeTab(tab.id)}
+                  className={`py-2 px-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 transition-all press-scale ${
+                    isActive
+                      ? 'bg-cobalt-600 text-white shadow-sm'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  {TabIcon && <TabIcon size={14} />}
+                  <span className="truncate">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search Input */}
+          <div className="relative flex items-center h-[48px] rounded-2xl border border-slate-300/80 dark:border-obsidian-750 bg-slate-50/90 dark:bg-obsidian-900/90 hover:bg-slate-100/70 focus-within:bg-white dark:focus-within:bg-obsidian-900 focus-within:border-cobalt-600 dark:focus-within:border-cobalt-500 focus-within:ring-4 focus-within:ring-cobalt-500/15 shadow-2xs transition-all">
+            <div className="w-8 h-8 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200/90 dark:border-obsidian-700 shadow-2xs flex items-center justify-center shrink-0 ml-2 mr-2.5 pointer-events-none">
+              <SearchOrb3D size={16} />
             </div>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search ticket #, issue, category..."
-              className="w-full h-full pr-10 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-sm font-semibold outline-none"
+              placeholder="Search ticket ID, category, location, description..."
+              className="w-full h-full pr-12 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-xs font-semibold outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="absolute right-3 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
               >
                 Clear
               </button>
             )}
           </div>
 
-          {/* Segmented Filter Pills */}
-          <div className="flex items-center gap-2">
-            {[
-              { id: 'all', label: `All (${SAMPLE_TICKETS.length})` },
-              { id: 'personal', label: 'My Flat 1204' },
-              { id: 'common', label: 'Common Society Area' },
-            ].map((f) => (
+          {/* Created by Me Toggle + Status Filter Row */}
+          <div className="flex items-center justify-between gap-2">
+            {scopeTab !== 'personal' ? (
               <button
-                key={f.id}
                 type="button"
-                onClick={() => setActiveFilter(f.id as any)}
-                className={`flex-1 py-2 px-1 text-center rounded-xl text-xs font-bold transition-all press-scale ${
-                  activeFilter === f.id
-                    ? 'bg-cobalt-600 text-white shadow-sm ring-1 ring-cobalt-500/30'
-                    : 'glass-pill text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
+                role="switch"
+                aria-checked={createdByMeOnly}
+                onClick={() => setCreatedByMeOnly((v) => !v)}
+                className="flex items-center gap-2 py-1.5 px-2.5 rounded-xl glass-pill transition-colors press-scale"
               >
-                {f.label}
+                <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300">
+                  Created by Me
+                </span>
+                <span
+                  className={`w-9 h-5 rounded-full p-0.5 transition-colors flex items-center ${
+                    createdByMeOnly ? 'bg-cobalt-600 justify-end' : 'bg-slate-300 dark:bg-obsidian-700 justify-start'
+                  }`}
+                >
+                  <span className="w-4 h-4 rounded-full bg-white shadow-xs block" />
+                </span>
               </button>
-            ))}
+            ) : (
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 dark:text-slate-400 px-1">
+                <SlidersHorizontal size={12} />
+                <span>{filteredTickets.length} complaints shown</span>
+              </div>
+            )}
+
+            <div className="relative flex items-center">
+              <select
+                aria-label="Filter tickets by status"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="appearance-none pl-3 pr-7 py-1.5 rounded-xl glass-pill text-[11px] font-bold text-slate-700 dark:text-slate-200 outline-none cursor-pointer border border-slate-200/80 dark:border-obsidian-750"
+              >
+                {STATUS_FILTER_OPTIONS.map((opt) => (
+                  <option
+                    key={opt.id}
+                    value={opt.id}
+                    className="bg-white dark:bg-obsidian-900 text-slate-900 dark:text-white"
+                  >
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                size={13}
+                className="absolute right-2.5 pointer-events-none text-slate-500 dark:text-slate-400"
+              />
+            </div>
           </div>
         </div>
 
         {/* ========================================================
-            5. TICKET CARDS STREAM
+            5. TICKET CARDS STREAM (WITH FULL EXTRACTED PARAMETERS)
             ======================================================== */}
         <div className="px-4 flex flex-col gap-3">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-              Tickets ({filteredTickets.length})
-            </span>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400">Tap card to inspect SLA</span>
-          </div>
-
           {filteredTickets.length > 0 ? (
             filteredTickets.map((ticket) => {
-              const isInProgress = ticket.status === 'in_progress';
-              const isAssigned = ticket.status === 'assigned';
-              const isResolved = ticket.status === 'resolved';
-              const CategoryIcon3D =
-                ticket.category === 'plumbing'
-                  ? PlumbingWrench3D
-                  : ticket.category === 'electrical'
-                    ? MeterRecharge3D
-                    : ticket.category === 'lift'
-                      ? LiftRescue3D
-                      : ticket.category === 'carpentry'
-                        ? CarpentryHammer3D
-                        : ticket.category === 'security'
-                          ? PrivacyShield3D
-                          : TicketSla3D;
+              const CategoryIcon3D = getTicketCategoryIcon(ticket.category);
+              const statusMeta = TICKET_STATUS_META[ticket.status] ?? TICKET_STATUS_META.open;
+              const isResolvedOrClosed =
+                statusMeta.filterGroup === 'resolved' || statusMeta.filterGroup === 'auto_closed';
 
               return (
                 <div
                   key={ticket.id}
                   onClick={() => onSelectTicket(ticket)}
-                  className={`p-4 rounded-3xl glass-card hover:border-cobalt-500/60 transition-all cursor-pointer flex flex-col gap-3 press-scale shadow-sm ${
-                    isInProgress ? 'ring-1 ring-cobalt-500/30' : ''
+                  className={`p-4 rounded-3xl glass-card hover:border-cobalt-500/60 transition-all cursor-pointer flex flex-col gap-2.5 press-scale shadow-sm ${
+                    statusMeta.filterGroup === 'in_progress' ? 'ring-1 ring-emerald-500/25' : ''
                   }`}
                 >
+                  {/* Top Row: 3D Icon + Ticket ID + Urgent + Status Badge */}
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-obsidian-850 border border-slate-200/80 dark:border-obsidian-750 flex items-center justify-center shrink-0">
-                        <CategoryIcon3D size={18} />
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-obsidian-850 border border-slate-200/80 dark:border-obsidian-750 flex items-center justify-center shrink-0">
+                        <CategoryIcon3D size={20} />
                       </span>
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-obsidian-850 text-cobalt-600 dark:text-cobalt-400 border border-slate-200 dark:border-obsidian-750">
-                        #{ticket.id}
-                      </span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
-                        ticket.scope === 'personal'
-                          ? 'bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300 border border-purple-200 dark:border-purple-800/40'
-                          : 'bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200 dark:border-sky-800/40'
-                      }`}>
-                        {ticket.scope === 'personal' ? 'Private Unit' : 'Common Area'}
-                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="font-mono text-xs font-extrabold text-slate-900 dark:text-white">
+                            Ticket ID: {ticket.id}
+                          </span>
+                          {ticket.priority === 'emergency' && (
+                            <span
+                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-crimson-500/15 text-crimson-600 dark:text-crimson-400 text-[9px] font-extrabold uppercase tracking-wider"
+                              title="Urgent Priority"
+                            >
+                              <UrgentSiren3D size={11} />
+                              Urgent
+                            </span>
+                          )}
+                        </div>
+                        <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 block leading-tight mt-0.5">
+                          {ticket.categoryLabel}
+                        </span>
+                      </div>
                     </div>
 
-                    <Badge
-                      variant={isInProgress ? 'cobalt' : isAssigned ? 'amber' : 'emerald'}
-                      size="sm"
-                    >
-                      {isInProgress ? 'In Progress' : isAssigned ? 'Assigned' : 'Resolved'}
+                    <Badge variant={statusMeta.badgeVariant} size="sm">
+                      {statusMeta.label}
                     </Badge>
                   </div>
 
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
-                      {ticket.title}
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      {ticket.unitOrArea} • {ticket.createdAt}
-                    </p>
+                  {/* Timestamp & Date */}
+                  <span className="text-[11px] font-mono font-medium text-slate-500 dark:text-slate-400">
+                    {ticket.createdAt}
+                  </span>
+
+                  {/* Description Summary */}
+                  <p className="text-xs sm:text-[13px] font-semibold text-slate-800 dark:text-slate-100 leading-snug line-clamp-2">
+                    {ticket.description}
+                  </p>
+
+                  {/* Location & Assignee Row */}
+                  <div className="flex items-center justify-between gap-2 pt-1 text-[11px]">
+                    <span className="text-slate-600 dark:text-slate-300 font-medium truncate">
+                      Location : <strong className="font-bold text-slate-800 dark:text-white">{ticket.unitOrArea}</strong>
+                    </span>
+                    <span className="text-slate-500 dark:text-slate-400 shrink-0 text-right">
+                      Assignee:{' '}
+                      <strong className="font-bold text-slate-800 dark:text-slate-200">
+                        {ticket.assigneeName || ticket.technician?.name || 'NA'}
+                      </strong>
+                    </span>
                   </div>
 
-                  {/* Technician Inset & SLA Tracker */}
-                  {ticket.technician && !isResolved && (
-                    <div className="p-3 rounded-2xl glass-card-subtle flex items-center justify-between text-xs">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-xl bg-cobalt-600 text-white font-bold text-xs flex items-center justify-center">
+                  {/* Live Technician Tracking Strip when Assigned & In Progress */}
+                  {ticket.technician && statusMeta.filterGroup === 'in_progress' && (
+                    <div className="p-2.5 rounded-2xl glass-card-subtle flex items-center justify-between text-xs mt-0.5">
+                      <div className="flex items-center gap-2">
+                        <div className="w-7 h-7 rounded-lg bg-cobalt-600 text-white font-bold text-[10px] flex items-center justify-center">
                           {ticket.technician.avatar}
                         </div>
                         <div>
-                          <span className="font-bold text-slate-900 dark:text-white block leading-tight">
+                          <span className="font-bold text-slate-900 dark:text-white block text-[11px] leading-tight">
                             {ticket.technician.name}
                           </span>
-                          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                          <span className="text-[10px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
                             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             Arriving in ~{ticket.technician.etaMinutes} mins
                           </span>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">
-                          {ticket.slaTimeStr}
-                        </span>
+                      <div className="flex items-center gap-1">
+                        {ticket.slaTimeStr && (
+                          <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-amber-400">
+                            {ticket.slaTimeStr}
+                          </span>
+                        )}
                         <ChevronRight size={14} className="text-slate-400" />
                       </div>
                     </div>
                   )}
 
-                  {isResolved && (
-                    <div className="pt-2 border-t border-slate-100 dark:border-white/5 flex items-center justify-between text-xs text-emerald-600 dark:text-emerald-400 font-semibold">
-                      <span className="flex items-center gap-1">
-                        <CheckCircle2 size={13} />
-                        <span>Work approved by resident • 5.0★ Rating</span>
+                  {/* Footer Meta: Responses Count & Created By */}
+                  <div className="pt-2.5 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                    <span className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-300 shrink-0">
+                      <CommentBubble3D size={15} />
+                      <span>
+                        {ticket.responsesCount} {ticket.responsesCount === 1 ? 'Response' : 'Responses'}
                       </span>
-                      <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">Closed</span>
+                    </span>
+
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="truncate">
+                        Created By : <strong className="font-semibold text-slate-700 dark:text-slate-200">{ticket.createdBy.name}</strong>
+                      </span>
+                      {!isResolvedOrClosed && <ChevronRight size={13} className="text-slate-400 shrink-0" />}
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })
           ) : (
             <div className="p-8 rounded-3xl glass-card text-center flex flex-col items-center gap-2">
               <CheckCircle2 size={32} className="text-emerald-500" />
-              <span className="text-sm font-bold text-slate-900 dark:text-white">Zero Active Complaints</span>
-              <p className="text-xs text-slate-500">All maintenance requests for your society are resolved.</p>
+              <span className="text-sm font-bold text-slate-900 dark:text-white">No Matching Tickets</span>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Try clearing filters or log a new service complaint below.
+              </p>
             </div>
           )}
         </div>
       </div>
 
       {/* ========================================================
-          6. FLOATING PRIMARY ACTION (Raise New Ticket)
+          6. FLOATING PRIMARY ACTION (Log / Raise Ticket)
           ======================================================== */}
-      <div className="sticky bottom-3 left-0 right-0 w-full px-4 z-30 pb-2">
+      <div className="sticky bottom-3 left-0 right-0 w-full px-4 z-30 pb-2 pt-3">
         <Button
           onClick={onRaiseTicket}
           icon={Plus}
@@ -428,7 +451,7 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
           size="lg"
           className="shadow-xl shadow-cobalt-600/30"
         >
-          Raise Maintenance Ticket
+          Log / Raise Ticket
         </Button>
       </div>
     </div>

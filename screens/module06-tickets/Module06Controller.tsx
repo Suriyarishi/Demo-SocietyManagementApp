@@ -5,6 +5,11 @@ import { TicketDetailSlaScreen } from './TicketDetailSlaScreen';
 import { ExpressServicesScreen, EXPRESS_CATALOG, ExpressServiceItem } from './ExpressServicesScreen';
 import { BookServiceScreen } from './BookServiceScreen';
 import { TicketSignoffScreen } from './TicketSignoffScreen';
+import {
+  createTicketFromForm,
+  appendTicketCommentRecord,
+  updateTicketStatusRecord,
+} from './ticketData';
 
 export const MODULE06_SCREENS = [
   { id: 'SCR_TICK_01', name: 'Helpdesk Hub', step: 1 },
@@ -26,7 +31,9 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
   onScreenChange,
   onNavigateHome,
 }) => {
-  const [selectedTicket, setSelectedTicket] = useState<MaintenanceTicket>(SAMPLE_TICKETS[0]);
+  const [tickets, setTickets] = useState<MaintenanceTicket[]>(SAMPLE_TICKETS);
+  const [selectedTicketId, setSelectedTicketId] = useState<string>(SAMPLE_TICKETS[0].id);
+  const selectedTicket = tickets.find((t) => t.id === selectedTicketId) ?? tickets[0];
   const [selectedService, setSelectedService] = useState<ExpressServiceItem>(EXPRESS_CATALOG[0]);
   const [toastMessage, setToastMessage] = useState<string>('');
 
@@ -36,7 +43,7 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
   };
 
   const handleSelectTicket = (t: MaintenanceTicket) => {
-    setSelectedTicket(t);
+    setSelectedTicketId(t.id);
     onScreenChange('SCR_TICK_03');
   };
 
@@ -46,7 +53,10 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
   };
 
   const handleTicketSubmitted = (data: TicketFormData) => {
-    showToast(`Ticket submitted: #${selectedTicket.id} registered with 24h SLA`);
+    const created = createTicketFromForm(data);
+    setTickets((prev) => [created, ...prev]);
+    setSelectedTicketId(created.id);
+    showToast(`Ticket logged: #${created.id} registered with ${created.priority === 'emergency' ? '2h Priority' : '24h'} SLA`);
     onScreenChange('SCR_TICK_03');
   };
 
@@ -56,6 +66,15 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
   };
 
   const handleFinishSignoff = (reviewData: any) => {
+    setTickets((prev) =>
+      updateTicketStatusRecord(
+        prev,
+        reviewData.ticketId,
+        'resolved',
+        "Ticket's State has been changed from In Progress to Resolved",
+        reviewData.comment
+      )
+    );
     showToast(`Ticket #${reviewData.ticketId} closed successfully. Thank you for rating!`);
     onScreenChange('SCR_TICK_01');
   };
@@ -72,6 +91,8 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
 
       {currentScreenId === 'SCR_TICK_01' && (
         <HelpdeskHubScreen
+          onBack={onNavigateHome}
+          tickets={tickets}
           onRaiseTicket={() => onScreenChange('SCR_TICK_02')}
           onSelectTicket={handleSelectTicket}
           onOpenExpressServices={() => onScreenChange('SCR_TICK_04')}
@@ -91,6 +112,22 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
           onBack={() => onScreenChange('SCR_TICK_01')}
           onProceedToSignoff={() => onScreenChange('SCR_TICK_06')}
           onEscalate={() => showToast('Escalated to Association Secretary & President')}
+          onAddComment={(ticketId, commentText, options) => {
+            setTickets((prev) =>
+              appendTicketCommentRecord(prev, ticketId, commentText, options)
+            );
+          }}
+          onReopenTicket={(ticketId) => {
+            setTickets((prev) =>
+              updateTicketStatusRecord(
+                prev,
+                ticketId,
+                'open',
+                "Ticket's State has been changed to Open (Re-opened by Resident)"
+              )
+            );
+            showToast(`Ticket #${ticketId} re-opened with priority SLA`);
+          }}
         />
       )}
 
@@ -115,6 +152,14 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
           onBack={() => onScreenChange('SCR_TICK_03')}
           onFinishSignoff={handleFinishSignoff}
           onReopenTicket={() => {
+            setTickets((prev) =>
+              updateTicketStatusRecord(
+                prev,
+                selectedTicket.id,
+                'open',
+                "Ticket's State has been changed to Open (Re-opened by Resident)"
+              )
+            );
             showToast('Ticket marked as unresolved: Re-opened with priority SLA');
             onScreenChange('SCR_TICK_03');
           }}

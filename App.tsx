@@ -84,6 +84,11 @@ import { TicketDetailSlaScreen } from './screens/module06-tickets/TicketDetailSl
 import { ExpressServicesScreen, ExpressServiceItem, EXPRESS_CATALOG } from './screens/module06-tickets/ExpressServicesScreen';
 import { BookServiceScreen } from './screens/module06-tickets/BookServiceScreen';
 import { TicketSignoffScreen } from './screens/module06-tickets/TicketSignoffScreen';
+import {
+  createTicketFromForm,
+  appendTicketCommentRecord,
+  updateTicketStatusRecord,
+} from './screens/module06-tickets/ticketData';
 
 import { ShieldAlert, CheckCircle, X } from 'lucide-react';
 
@@ -125,7 +130,9 @@ export function App() {
     flat: 'Tower 2 - Flat 1204',
     society: 'Prestige Lakeside Habitat Association',
   });
-  const [selectedTicket, setSelectedTicket] = useState<MaintenanceTicket>(SAMPLE_TICKETS[0]);
+  const [tickets, setTickets] = useState<MaintenanceTicket[]>(SAMPLE_TICKETS);
+  const [selectedTicketId, setSelectedTicketId] = useState<string>(SAMPLE_TICKETS[0].id);
+  const selectedTicket = tickets.find((t) => t.id === selectedTicketId) ?? tickets[0];
   const [selectedService, setSelectedService] = useState<ExpressServiceItem>(EXPRESS_CATALOG[0]);
   const [selectedMarketplaceItem, setSelectedMarketplaceItem] = useState<MarketplaceItem>(SAMPLE_MARKETPLACE_ITEMS[0]);
   const [marketplaceItems, setMarketplaceItems] = useState<MarketplaceItem[]>(SAMPLE_MARKETPLACE_ITEMS);
@@ -765,9 +772,10 @@ export function App() {
         {currentScreenId === 'SCR_TICK_01' && (
           <HelpdeskHubScreen
             onBack={navStack.length > 1 ? goBack : undefined}
+            tickets={tickets}
             onRaiseTicket={() => pushScreen('SCR_TICK_02')}
             onSelectTicket={(ticket) => {
-              setSelectedTicket(ticket);
+              setSelectedTicketId(ticket.id);
               pushScreen('SCR_TICK_03');
             }}
             onOpenExpressServices={() => pushScreen('SCR_TICK_04')}
@@ -777,8 +785,11 @@ export function App() {
         {currentScreenId === 'SCR_TICK_02' && (
           <CreateTicketScreen
             onBack={goBack}
-            onSubmitTicket={() => {
-              showToast(`Ticket submitted with 24h SLA`);
+            onSubmitTicket={(data: TicketFormData) => {
+              const created = createTicketFromForm(data);
+              setTickets((prev) => [created, ...prev]);
+              setSelectedTicketId(created.id);
+              showToast(`Ticket #${created.id} logged with ${created.priority === 'emergency' ? '2h Priority' : '24h'} SLA`);
               pushScreen('SCR_TICK_03');
             }}
           />
@@ -790,6 +801,22 @@ export function App() {
             onBack={goBack}
             onProceedToSignoff={() => pushScreen('SCR_TICK_06')}
             onEscalate={() => showToast('Escalated to Association Secretary & President')}
+            onAddComment={(ticketId, commentText, options) => {
+              setTickets((prev) =>
+                appendTicketCommentRecord(prev, ticketId, commentText, options)
+              );
+            }}
+            onReopenTicket={(ticketId) => {
+              setTickets((prev) =>
+                updateTicketStatusRecord(
+                  prev,
+                  ticketId,
+                  'open',
+                  "Ticket's State has been changed from Resolved to Open (Re-opened by Resident)"
+                )
+              );
+              showToast(`Ticket #${ticketId} re-opened with priority SLA`);
+            }}
           />
         )}
 
@@ -819,10 +846,27 @@ export function App() {
             ticket={selectedTicket}
             onBack={goBack}
             onSubmitSignoff={(reviewData) => {
+              setTickets((prev) =>
+                updateTicketStatusRecord(
+                  prev,
+                  reviewData.ticketId,
+                  'resolved',
+                  "Ticket's State has been changed from In Progress to Resolved",
+                  reviewData.comment
+                )
+              );
               showToast(`Ticket #${reviewData.ticketId} closed successfully. Thank you!`);
               resetTo('SCR_TICK_01');
             }}
             onReopenTicket={() => {
+              setTickets((prev) =>
+                updateTicketStatusRecord(
+                  prev,
+                  selectedTicket.id,
+                  'open',
+                  "Ticket's State has been changed to Open (Re-opened by Resident)"
+                )
+              );
               showToast('Ticket marked as unresolved: Re-opened with priority SLA');
               goBack();
             }}
