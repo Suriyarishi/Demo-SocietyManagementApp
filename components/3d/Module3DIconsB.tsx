@@ -541,3 +541,94 @@ export const UrgentSiren3D: React.FC<Icon3DProps> = ({ size = 20, className = ''
     </svg>
   );
 };
+
+/* ============================================================================
+ * PROFILE / SETTINGS — OTHERS SECTION 3D ICONS
+ * ============================================================================ */
+
+export const OthersGrid3D: React.FC<Icon3DProps> = ({ size = 18, className = '' }) => {
+  const id = useSvgUid('ogrd');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_t`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#04BB49" />
+        </linearGradient>
+      </defs>
+      <rect x="11" y="11" width="19" height="19" rx="5.5" fill="#027A2F" transform="translate(1.2, 1.5)" />
+      <rect x="11" y="11" width="19" height="19" rx="5.5" fill={`url(#${id}_t)`} />
+      <rect x="34" y="11" width="19" height="19" rx="5.5" fill="#027A2F" transform="translate(1.2, 1.5)" />
+      <rect x="34" y="11" width="19" height="19" rx="5.5" fill={`url(#${id}_t)`} />
+      <rect x="11" y="34" width="19" height="19" rx="5.5" fill="#027A2F" transform="translate(1.2, 1.5)" />
+      <rect x="11" y="34" width="19" height="19" rx="5.5" fill={`url(#${id}_t)`} />
+      <rect x="34" y="34" width="19" height="19" rx="5.5" fill="#027A2F" transform="translate(1.2, 1.5)" />
+      <rect x="34" y="34" width="19" height="19" rx="5.5" fill={`url(#${id}_t)`} />
+      <rect x="14" y="14" width="6" height="2.5" rx="1.2" fill="#FFFFFF" opacity="0.55" />
+      <rect x="37" y="14" width="6" height="2.5" rx="1.2" fill="#FFFFFF" opacity="0.55" />
+    </svg>
+  );
+};
+
+export const ShareNodes3D: React.FC<Icon3DProps> = ({ size = 22, className = '' }) => {
+  const id = useSvgUid('shnd');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#04BB49" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="57" rx="18" ry="3" fill="#04BB49" opacity="0.18" />
+      {/* Extruded Connector Beams */}
+      <path d="M21 32 L44 19 M21 32 L44 45" stroke="#027A2F" strokeWidth="6" strokeLinecap="round" transform="translate(1, 1.5)" />
+      <path d="M21 32 L44 19 M21 32 L44 45" stroke="#10B981" strokeWidth="5" strokeLinecap="round" />
+      {/* 3 Connected Spheres */}
+      <circle cx="45" cy="19" r="9.5" fill="#027A2F" transform="translate(1, 1.5)" />
+      <circle cx="44" cy="18" r="9.5" fill={`url(#${id}_g)`} />
+      <circle cx="41.5" cy="15" r="2.5" fill="#FFFFFF" opacity="0.6" />
+
+      <circle cx="45" cy="46" r="9.5" fill="#027A2F" transform="translate(1, 1.5)" />
+      <circle cx="44" cy="45" r="9.5" fill={`url(#${id}_g)`} />
+      <circle cx="41.5" cy="42" r="2.5" fill="#FFFFFF" opacity="0.6" />
+
+      <circle cx="20" cy="33" r="10.5" fill="#027A2F" transform="translate(1, 1.5)" />
+      <circle cx="19" cy="32" r="10.5" fill={`url(#${id}_g)`} />
+      <circle cx="16" cy="28.5" r="3" fill="#FFFFFF" opacity="0.65" />
+    </svg>
+  );
+};
+
+export const FeedbackStar3D: React.FC<Icon3DProps> = ({ size = 22, className = '' }) => {
+  const id = useSvgUid('fbst');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_y`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#FDE68A" />
+          <stop offset="50%" stopColor="#FBBF24" />
+          <stop offset="100%" stopColor="#D97706" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="57" rx="18" ry="3" fill="#B45309" opacity="0.2" />
+      <path
+        d="M32 10 L38.6 23.4 L53.4 25.5 L42.7 36 L45.2 50.7 L32 43.8 L18.8 50.7 L21.3 36 L10.6 25.5 L25.4 23.4 Z"
+        fill="#B45309"
+        stroke="#B45309"
+        strokeWidth="3"
+        strokeLinejoin="round"
+        transform="translate(1.5, 2)"
+      />
+      <path
+        d="M32 10 L38.6 23.4 L53.4 25.5 L42.7 36 L45.2 50.7 L32 43.8 L18.8 50.7 L21.3 36 L10.6 25.5 L25.4 23.4 Z"
+        fill={`url(#${id}_y)`}
+        stroke={`url(#${id}_y)`}
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      {/* Specular Star Highlight */}
+      <path d="M29.5 18 L27 25 L20 26.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.65" />
+    </svg>
+  );
+};

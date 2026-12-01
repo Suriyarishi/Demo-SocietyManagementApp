@@ -28,6 +28,7 @@ import { Badge, Button } from '../../components/UIComponents';
 import { FlatEntity } from '../module02-home/MultiFlatSelectorSheet';
 import { DigitalLock3D, ResidentSmartPass3D } from '../../components/3d/Vector3DElements';
 import { QrPass3D } from '../module08-society/VisitPass3DAssets';
+import { ProfileOthersCard } from '../../components/ProfileOthersCard';
 import {
   BellAlert3D,
   PinlessPhone3D,
@@ -422,6 +423,13 @@ export const ProfileSettingsScreen: React.FC<ProfileSettingsScreenProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Section 3B: Others (Share App, App Feedback, App Policies) */}
+        <ProfileOthersCard
+          societyName={activeFlat.societyName}
+          unit={activeFlat.unit}
+          onToast={showToast}
+        />
 
         {/* Section 4: Society Switching & Logout */}
         <div className="flex flex-col gap-2 pt-1">
