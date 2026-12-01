@@ -6,7 +6,7 @@ import {
   MapPin,
   X,
 } from 'lucide-react';
-import { Button, Select, Textarea, StepProgress } from '../../components/UIComponents';
+import { Button, Select, Textarea } from '../../components/UIComponents';
 import {
   AttachClip3D,
   UrgentSiren3D,
@@ -129,9 +129,6 @@ export const CreateTicketScreen: React.FC<CreateTicketScreenProps> = ({
           >
             <ArrowLeft size={18} strokeWidth={2.4} />
           </button>
-          <div className="w-44">
-            <StepProgress currentStep={1} totalSteps={2} stepLabels={['Ticket Details', 'Assign']} />
-          </div>
           <button
             type="button"
             onClick={onBack}
