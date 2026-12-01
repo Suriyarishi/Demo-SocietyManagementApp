@@ -16,6 +16,8 @@ import {
   VisibilityLock3D,
   VisibilityGlobe3D,
   UrgentSiren3D,
+  PrivacyShield3D,
+  TicketSla3D,
 } from '../../components/3d/Module3DIcons';
 import {
   SAMPLE_TICKETS,
@@ -122,37 +124,74 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
         </div>
 
         {/* ========================================================
-            2. SLA STATUS METRICS HERO
+            2. SLA STATUS METRICS HERO (REDESIGNED KPI BENTO CARD)
             ======================================================== */}
         <div className="px-4">
-          <div className="p-4 rounded-3xl glass-card-elevated text-left relative overflow-hidden">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+          <div className="p-4 rounded-3xl glass-card-elevated text-left relative overflow-hidden flex flex-col gap-3.5">
+            {/* Top Emerald/Gold Accent Strip & Soft Studio Glow */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#04BB49] via-[#0ECD5A] to-amber-400 opacity-85" />
+            <div className="absolute -top-8 -right-8 w-28 h-28 bg-[#04BB49]/10 rounded-full blur-2xl pointer-events-none" />
+
+            {/* Header Row: Guarantee Title + Single-line SLA Score Pill */}
+            <div className="flex items-center justify-between gap-2 pt-0.5 relative z-10">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="w-7 h-7 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/40 flex items-center justify-center shrink-0">
+                  <PrivacyShield3D size={18} />
+                </span>
+                <span className="text-[10.5px] font-extrabold text-slate-600 dark:text-slate-300 uppercase tracking-widest truncate">
                   Society SLA Guarantee
                 </span>
-                <div className="mt-1 flex items-baseline gap-2">
-                  <span className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">
-                    {activeCount} Active
-                  </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                    • {resolvedCount} Closed/Resolved
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8FBF0] dark:bg-[#0A2E18] text-[#038334] dark:text-[#0ECD5A] border border-[#04BB49]/30 text-[11px] font-extrabold whitespace-nowrap shrink-0 shadow-2xs">
+                <CheckCircle2 size={12} strokeWidth={2.6} />
+                <span>98.4% SLA Met</span>
+              </span>
+            </div>
+
+            {/* 2-Column KPI Bento Metrics */}
+            <div className="grid grid-cols-2 gap-2.5 relative z-10">
+              <div className="p-3 rounded-2xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-white dark:bg-obsidian-850 border border-slate-200/80 dark:border-obsidian-750 shadow-2xs flex items-center justify-center shrink-0">
+                  <TicketSla3D size={22} />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-xl font-extrabold font-mono text-slate-900 dark:text-white leading-none">
+                      {activeCount}
+                    </span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
+                  </div>
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block truncate mt-0.5">
+                    Active Issues
                   </span>
                 </div>
               </div>
-              <Badge variant="emerald" icon={CheckCircle2} size="sm">
-                SLA 98.4%
-              </Badge>
+
+              <div className="p-3 rounded-2xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-white dark:bg-obsidian-850 border border-slate-200/80 dark:border-obsidian-750 shadow-2xs flex items-center justify-center shrink-0">
+                  <PrivacyShield3D size={22} />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 leading-none block">
+                    {resolvedCount}
+                  </span>
+                  <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 block truncate mt-0.5">
+                    Closed &amp; Fixed
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <div className="mt-3 pt-2.5 border-t border-slate-200/60 dark:border-white/10 flex items-center justify-between text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-              <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                Emergency: 2h Max
+            {/* SLA Response Commitments Footer */}
+            <div className="pt-2.5 border-t border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-2 text-[11px] relative z-10">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200/60 dark:border-rose-900/40 text-rose-700 dark:text-rose-300 font-bold whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse shrink-0" />
+                <span>Emergency: 2h Max</span>
               </span>
-              <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-cobalt-500" />
-                Standard: 24h Max
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-900/40 text-emerald-700 dark:text-emerald-300 font-bold whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                <span>Standard: 24h Max</span>
               </span>
             </div>
           </div>
