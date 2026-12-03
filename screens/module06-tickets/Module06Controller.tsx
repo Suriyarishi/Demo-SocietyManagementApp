@@ -18,6 +18,7 @@ import {
   type CartServiceItem,
   type ServiceBookingRecord,
 } from './home-services/homeServicesData';
+import { HomeServicesProvider } from './home-services/HomeServicesContext';
 
 export const MODULE06_SCREENS = [
   { id: 'SCR_TICK_01', name: 'Helpdesk Hub', step: 1 },
@@ -120,7 +121,8 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
   };
 
   return (
-    <div className="w-full min-h-full relative">
+    <HomeServicesProvider>
+      <div className="w-full min-h-full relative">
       {/* Toast Notification (Anchored inside phone frame) */}
       {toastMessage && (
         <div className="absolute top-14 left-3 right-3 z-50 p-3 rounded-2xl bg-slate-900/95 text-white border border-slate-700 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top duration-200">
@@ -177,6 +179,7 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
           cartItems={serviceCart}
           onCartChange={setServiceCart}
           bookings={serviceBookings}
+          onOpenHelpdesk={() => onScreenChange('SCR_TICK_01')}
           onSelectService={handleSelectService}
           onCheckoutCart={handleCheckoutCart}
         />
@@ -211,6 +214,7 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
           }}
         />
       )}
-    </div>
+      </div>
+    </HomeServicesProvider>
   );
 };

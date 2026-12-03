@@ -92,6 +92,7 @@ import {
   type CartServiceItem,
   type ServiceBookingRecord,
 } from './screens/module06-tickets/home-services/homeServicesData';
+import { HomeServicesProvider } from './screens/module06-tickets/home-services/HomeServicesContext';
 import {
   createTicketFromForm,
   appendTicketCommentRecord,
@@ -254,7 +255,8 @@ export function App() {
   const shouldShowBottomNav = ROOT_SCREEN_IDS.includes(currentScreenId);
 
   return (
-    <MobileDeviceFrame>
+    <HomeServicesProvider activeFlat={activeFlat}>
+      <MobileDeviceFrame>
       {/* Toast Notification (Anchored inside phone viewport) */}
       {toastMessage && (
         <div className="absolute top-14 left-3 right-3 z-50 p-3 rounded-2xl bg-slate-900/95 text-white border border-slate-700 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top duration-200">
@@ -840,6 +842,9 @@ export function App() {
             cartItems={serviceCart}
             onCartChange={setServiceCart}
             bookings={serviceBookings}
+            onOpenFlatSwitcher={() => setShowFlatSheet(true)}
+            onOpenHelpdesk={() => pushScreen('SCR_TICK_01')}
+            onOpenGateHub={() => pushScreen('SCR_GATE_01')}
             onSelectService={(service) => {
               setCheckoutCartItems([]);
               setCheckoutPromoCode('');
@@ -1099,7 +1104,8 @@ export function App() {
           </div>
         </div>
       )}
-    </MobileDeviceFrame>
+      </MobileDeviceFrame>
+    </HomeServicesProvider>
   );
 }
 

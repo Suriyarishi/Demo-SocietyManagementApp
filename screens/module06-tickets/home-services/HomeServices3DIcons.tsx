@@ -217,3 +217,73 @@ export const CartBasket3D: React.FC<Icon3DProps> = ({ size = 24, className = '' 
     <circle cx="45" cy="49" r="4.5" fill="#1E293B" />
   </svg>
 );
+
+export const PestControl3D: React.FC<Icon3DProps> = ({ size = 28, className = '' }) => {
+  const id = useSrvUid('pst');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#047857" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="57" rx="18" ry="3" fill="#047857" opacity="0.2" />
+      {/* Spray canister */}
+      <rect x="22" y="18" width="20" height="33" rx="6" fill="#064E3B" transform="translate(1.5, 1.8)" />
+      <rect x="22" y="18" width="20" height="33" rx="6" fill={`url(#${id}_g)`} />
+      <rect x="26" y="11" width="12" height="7" rx="2.5" fill="#E2E8F0" />
+      <path d="M38 14 H48 L52 11 M48 14 L52 17" stroke="#F59E0B" strokeWidth="2.8" strokeLinecap="round" />
+      {/* Shield Emblem */}
+      <path d="M32 26 L38 29 V35 C38 39 35.5 41.8 32 43 C28.5 41.8 26 39 26 35 V29 Z" fill="#FFFFFF" opacity="0.92" />
+      <path d="M29.5 34.5 L31.3 36.3 L34.8 32.5" stroke="#047857" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+};
+
+export const LaundryBasket3D: React.FC<Icon3DProps> = ({ size = 28, className = '' }) => {
+  const id = useSrvUid('lnd');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="10%" y1="10%" x2="90%" y2="90%">
+          <stop offset="0%" stopColor="#38BDF8" />
+          <stop offset="100%" stopColor="#0284C7" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="56" rx="20" ry="3" fill="#0284C7" opacity="0.18" />
+      {/* Folded Shirts */}
+      <rect x="17" y="17" width="30" height="10" rx="4" fill="#FDE68A" />
+      <rect x="20" y="11" width="24" height="9" rx="4" fill="#F472B6" />
+      {/* Basket */}
+      <path d="M11 26 H53 L48 51 C47.5 53 45.8 54 43.8 54 H20.2 C18.2 54 16.5 53 16 51 Z" fill="#0369A1" transform="translate(1.5, 1.5)" />
+      <path d="M11 26 H53 L48 51 C47.5 53 45.8 54 43.8 54 H20.2 C18.2 54 16.5 53 16 51 Z" fill={`url(#${id}_g)`} />
+      <rect x="9" y="23" width="46" height="5.5" rx="2.75" fill="#BAE6FD" />
+      <circle cx="24" cy="39" r="2.2" fill="#FFFFFF" opacity="0.7" />
+      <circle cx="32" cy="39" r="2.2" fill="#FFFFFF" opacity="0.7" />
+      <circle cx="40" cy="39" r="2.2" fill="#FFFFFF" opacity="0.7" />
+    </svg>
+  );
+};
+
+export const HomeImprove3D: React.FC<Icon3DProps> = ({ size = 28, className = '' }) => {
+  const id = useSrvUid('himp');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="15%" y1="15%" x2="85%" y2="85%">
+          <stop offset="0%" stopColor="#FBBF24" />
+          <stop offset="100%" stopColor="#D97706" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="56" rx="20" ry="3" fill="#B45309" opacity="0.2" />
+      {/* L-Square Ruler */}
+      <path d="M14 14 H25 V40 H50 V51 H14 Z" fill="#92400E" transform="translate(1.5, 1.8)" />
+      <path d="M14 14 H25 V40 H50 V51 H14 Z" fill={`url(#${id}_g)`} />
+      <path d="M18 21 H21 M18 28 H21 M18 35 H21 M27 45 V48 M34 45 V48 M41 45 V48" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" />
+      {/* Wrench Accent */}
+      <circle cx="43" cy="24" r="10" fill="#04BB49" />
+      <path d="M40 24 L42.5 26.5 L47 21.5" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+};

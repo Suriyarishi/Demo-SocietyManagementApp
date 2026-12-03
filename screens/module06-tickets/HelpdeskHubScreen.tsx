@@ -119,7 +119,7 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill text-xs font-bold text-cobalt-600 dark:text-cobalt-400 hover:scale-105 transition-all press-scale shadow-sm shrink-0"
           >
             <CleaningSparkle3D size={16} />
-            <span className="text-[11px]">15m Services</span>
+            <span className="text-[11px]">Home Services</span>
           </button>
         </div>
 
