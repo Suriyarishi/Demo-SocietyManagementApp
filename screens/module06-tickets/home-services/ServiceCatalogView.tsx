@@ -15,6 +15,7 @@ import { Button } from '../../../components/UIComponents';
 import { SearchOrb3D } from '../../../components/3d/Module3DIcons';
 import { CartBasket3D, PromoTicket3D, VipCrown3D } from './HomeServices3DIcons';
 import { PhoneBottomSheet } from './PhoneBottomSheet';
+import { ServiceImageThumb } from './ServiceImageThumb';
 import {
   CLEANING_PROPERTY_FILTERS,
   PACKAGE_TIERS_CATALOG,
@@ -199,13 +200,18 @@ export const ServiceCatalogView: React.FC<ServiceCatalogViewProps> = ({
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="flex items-start gap-3 min-w-0 flex-1">
-                            <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 flex items-center justify-center shrink-0">
-                              {plan.tierName === 'Elite' ? (
-                                <VipCrown3D size={24} />
-                              ) : (
-                                <PlanIcon3D size={24} />
-                              )}
-                            </div>
+                            <ServiceImageThumb
+                              hint={`${plan.category} ${plan.groupTitle}`}
+                              alt={`${plan.groupTitle} ${plan.tierName}`}
+                              className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"
+                              fallback={
+                                plan.tierName === 'Elite' ? (
+                                  <VipCrown3D size={24} />
+                                ) : (
+                                  <PlanIcon3D size={24} />
+                                )
+                              }
+                            />
 
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
@@ -350,6 +356,12 @@ export const ServiceCatalogView: React.FC<ServiceCatalogViewProps> = ({
               <X size={15} />
             </button>
           </div>
+
+          <ServiceImageThumb
+            hint={`${detailPlan.category} ${detailPlan.groupTitle}`}
+            alt={detailPlan.groupTitle}
+            className="w-full aspect-[16/9] rounded-2xl bg-slate-100 dark:bg-white/5 overflow-hidden"
+          />
 
           <div className="space-y-2">
             <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block">

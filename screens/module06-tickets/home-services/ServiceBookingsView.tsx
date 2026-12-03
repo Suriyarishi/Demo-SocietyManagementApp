@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, Calendar, CheckCircle2, Clock, Sparkles } from 'lucide-react';
 import { Button } from '../../../components/UIComponents';
 import { PrivacyShield3D, TicketSla3D } from '../../../components/3d/Module3DIcons';
+import { ServiceImageThumb } from './ServiceImageThumb';
 import type { ServiceBookingRecord } from './homeServicesData';
 
 interface ServiceBookingsViewProps {
@@ -95,9 +96,12 @@ export const ServiceBookingsView: React.FC<ServiceBookingsViewProps> = ({
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 flex items-center justify-center shrink-0">
-                        <PrivacyShield3D size={22} />
-                      </div>
+                      <ServiceImageThumb
+                        hint={bk.title}
+                        alt={bk.title}
+                        className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"
+                        fallback={<PrivacyShield3D size={22} />}
+                      />
                       <div className="min-w-0">
                         <span className="text-[10.5px] font-mono font-bold text-[#038334] dark:text-[#0ECD5A] block">
                           #{bk.id}

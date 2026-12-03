@@ -2,6 +2,7 @@ import React from 'react';
 import { X } from 'lucide-react';
 import { InstantBolt3D } from './HomeServices3DIcons';
 import { PhoneBottomSheet } from './PhoneBottomSheet';
+import { ServiceImageThumb } from './ServiceImageThumb';
 import type { SubCategoryOption } from './homeServicesData';
 
 interface ServiceSubCategorySheetProps {
@@ -60,12 +61,15 @@ export const ServiceSubCategorySheet: React.FC<ServiceSubCategorySheetProps> = (
             key={opt.id}
             type="button"
             onClick={() => onSelectOption(opt)}
-            className="p-3 rounded-2xl bg-slate-50/90 hover:bg-[#E8FBF0]/60 dark:bg-white/[0.04] dark:hover:bg-[#0A2E18]/50 border border-slate-200/70 hover:border-[#04BB49]/50 dark:border-white/10 flex flex-col items-center justify-between gap-2 text-center transition-all press-scale min-h-[108px]"
+            className="p-2 rounded-2xl bg-slate-50/90 hover:bg-[#E8FBF0]/60 dark:bg-white/[0.04] dark:hover:bg-[#0A2E18]/50 border border-slate-200/70 hover:border-[#04BB49]/50 dark:border-white/10 flex flex-col items-center justify-between gap-2 text-center transition-all press-scale min-h-[112px]"
           >
-            <div className="w-12 h-12 rounded-2xl bg-white dark:bg-[#0F172A] shadow-2xs border border-slate-200/60 dark:border-white/10 flex items-center justify-center">
-              <Icon3D size={30} />
-            </div>
-            <div className="w-full space-y-0.5">
+            <ServiceImageThumb
+              hint={`${opt.title} ${opt.targetCategoryId}`}
+              alt={opt.title}
+              className="w-full aspect-[4/3] rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200/50 dark:border-white/10 overflow-hidden"
+              fallback={<Icon3D size={28} />}
+            />
+            <div className="w-full space-y-0.5 px-0.5 pb-0.5">
               <span className="text-[11px] font-bold text-slate-900 dark:text-slate-100 leading-tight block line-clamp-2">
                 {opt.title}
               </span>

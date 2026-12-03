@@ -3,6 +3,7 @@ import { ArrowLeft, Check, MessageSquarePlus, Minus, Plus, ShieldCheck, Trash2, 
 import { Button, Textarea } from '../../../components/UIComponents';
 import { CartBasket3D } from './HomeServices3DIcons';
 import { PhoneBottomSheet } from './PhoneBottomSheet';
+import { ServiceImageThumb } from './ServiceImageThumb';
 import { getServiceCategoryIcon3D, type CartServiceItem } from './homeServicesData';
 
 interface ServiceCartViewProps {
@@ -86,9 +87,12 @@ export const ServiceCartView: React.FC<ServiceCartViewProps> = ({
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-3 min-w-0 flex-1">
-                        <div className="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 flex items-center justify-center shrink-0">
-                          <Icon3D size={28} />
-                        </div>
+                        <ServiceImageThumb
+                          hint={`${item.category} ${item.title}`}
+                          alt={item.title}
+                          className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"
+                          fallback={<Icon3D size={26} />}
+                        />
                         <div className="min-w-0">
                           <h3 className="text-[14px] font-extrabold text-slate-900 dark:text-white leading-snug">
                             {item.title}

@@ -43,6 +43,7 @@ import { ServiceCatalogView } from './home-services/ServiceCatalogView';
 import { ServiceCartView } from './home-services/ServiceCartView';
 import { ServiceBookingsView } from './home-services/ServiceBookingsView';
 import { PhoneBottomSheet } from './home-services/PhoneBottomSheet';
+import { ServiceImageThumb, SERVICE_IMAGE_URLS } from './home-services/ServiceImageThumb';
 import {
   HomeServicesProvider,
   useOptionalHomeServices,
@@ -732,9 +733,12 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
                     className="p-3.5 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 hover:border-[#04BB49]/50 text-left flex items-center justify-between gap-3 press-scale"
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <div className="w-11 h-11 rounded-xl bg-slate-50 dark:bg-white/5 flex items-center justify-center shrink-0">
-                        <Icon3D size={26} />
-                      </div>
+                      <ServiceImageThumb
+                        hint={`${srv.category_id} ${srv.service_name}`}
+                        alt={srv.service_name}
+                        className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"
+                        fallback={<Icon3D size={26} />}
+                      />
                       <div className="min-w-0">
                         <h4 className="text-[13px] font-bold text-slate-900 dark:text-white truncate">
                           {srv.service_name}
@@ -857,7 +861,94 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
               </div>
             </section>
 
-            {/* 5. Minimal Cohesive Offers Strip (Consistent Surface Design) */}
+            {/* 5. Featured Service Photo Cards (Generated Editorial Visuals) */}
+            <section className="flex flex-col gap-2.5">
+              <div className="px-4 flex items-center justify-between">
+                <h2 className="text-[13px] font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  Popular in {residentProfile.society_name.split(' ')[0]}
+                </h2>
+                <span className="text-[11px] font-medium text-slate-400">Most booked</span>
+              </div>
+
+              <div className="flex items-center gap-3 overflow-x-auto no-scrollbar px-4 py-0.5">
+                {[
+                  {
+                    id: 'feat_clean',
+                    title: 'Full Home Deep Clean',
+                    sub: '3h 45m • ★ 4.8',
+                    price: 3379,
+                    src: SERVICE_IMAGE_URLS.cleaning,
+                    onTap: () => {
+                      setCatalogConfig({ title: 'Full House Cleaning', propertyFilter: 'furnished_apt' });
+                      setActiveView('catalog');
+                    },
+                  },
+                  {
+                    id: 'feat_ac',
+                    title: 'Split AC Foam Wash',
+                    sub: '60 mins • ★ 4.9',
+                    price: 549,
+                    src: SERVICE_IMAGE_URLS.ac,
+                    onTap: () =>
+                      onSelectService({
+                        id: 'srv_ac_foam',
+                        title: 'Split AC Foam-Jet Deep Service',
+                        category: 'appliance',
+                        price: 549,
+                        etaMinutes: 30,
+                        rating: 4.9,
+                        jobsCompleted: 312,
+                        description: 'Anti-rust foam coil clean & high-pressure indoor blower wash.',
+                      }),
+                  },
+                  {
+                    id: 'feat_plumb',
+                    title: 'Tap & Sink Leak Fix',
+                    sub: '15m Express • ★ 4.9',
+                    price: 149,
+                    src: SERVICE_IMAGE_URLS.plumbing,
+                    onTap: () => onSelectService(EXPRESS_CATALOG[0]),
+                  },
+                  {
+                    id: 'feat_carp',
+                    title: 'Smart Lock & Hinges',
+                    sub: '20m Express • ★ 4.9',
+                    price: 299,
+                    src: SERVICE_IMAGE_URLS.carpentry,
+                    onTap: () => onSelectService(EXPRESS_CATALOG[2]),
+                  },
+                ].map((card) => (
+                  <button
+                    key={card.id}
+                    type="button"
+                    onClick={card.onTap}
+                    className="w-[208px] rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 hover:border-[#04BB49]/60 shadow-2xs overflow-hidden text-left shrink-0 press-scale group"
+                  >
+                    <ServiceImageThumb
+                      src={card.src}
+                      alt={card.title}
+                      className="w-full aspect-[16/10] bg-slate-100 dark:bg-white/5 overflow-hidden"
+                      imgClassName="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div className="p-3 flex flex-col gap-1">
+                      <span className="text-[12.5px] font-extrabold text-slate-900 dark:text-white leading-tight truncate block">
+                        {card.title}
+                      </span>
+                      <div className="flex items-center justify-between text-[11px] pt-0.5">
+                        <span className="text-slate-500 dark:text-slate-400 font-medium">
+                          {card.sub}
+                        </span>
+                        <span className="font-mono font-extrabold text-[#038334] dark:text-[#0ECD5A]">
+                          ₹{card.price}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* 6. Minimal Cohesive Offers Strip (Consistent Surface Design) */}
             <section className="flex flex-col gap-2.5">
               <div className="px-4 flex items-center justify-between">
                 <h2 className="text-[13px] font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -970,9 +1061,12 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
                       className="p-4 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 hover:border-[#04BB49]/50 transition-all cursor-pointer flex items-center justify-between gap-3 press-scale shadow-2xs"
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <div className="w-12 h-12 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 flex items-center justify-center shrink-0">
-                          <ServiceIcon size={26} />
-                        </div>
+                        <ServiceImageThumb
+                          hint={`${service.category} ${service.title}`}
+                          alt={service.title}
+                          className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"
+                          fallback={<ServiceIcon size={26} />}
+                        />
                         <div className="min-w-0">
                           <h4 className="text-[13.5px] font-bold text-slate-900 dark:text-white leading-snug truncate">
                             {service.title}
