@@ -22,6 +22,7 @@ import {
   BedroomRoom3D,
   FestiveDecor3D,
   VillaHome3D,
+  HomeCleanBucket3D,
 } from './HomeServices3DIcons';
 
 export type ServiceMainCategoryId =
@@ -115,7 +116,7 @@ export const PRIMARY_SERVICE_CATEGORIES: ServiceGridCategory[] = [
     title: 'Home Cleaning',
     badgeText: 'Up to 60% off',
     startingPrice: 449,
-    Icon3D: CleaningSparkle3D,
+    Icon3D: HomeCleanBucket3D,
     opensSheet: 'cleaning',
   },
   {
@@ -523,7 +524,7 @@ export function getServiceCategoryIcon3D(
       return ApplianceCombo3D;
     case 'cleaning':
     default:
-      return CleaningSparkle3D;
+      return HomeCleanBucket3D;
   }
 }
 

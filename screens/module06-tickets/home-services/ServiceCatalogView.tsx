@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import {
   ArrowLeft,
+  Check,
   ChevronRight,
   Clock,
   Copy,
   Minus,
   Plus,
+  ShieldAlert,
   Star,
   X,
 } from 'lucide-react';
@@ -63,7 +65,6 @@ export const ServiceCatalogView: React.FC<ServiceCatalogViewProps> = ({
     return matchesGroup && matchesQuery;
   });
 
-  // Group plans by groupTitle cleanly (Furnished Apartment, Unfurnished Apartment, etc.)
   const groupedPlans: { groupTitle: string; plans: PackageTierPlan[] }[] = [];
   filteredPlans.forEach((plan) => {
     const existing = groupedPlans.find((g) => g.groupTitle === plan.groupTitle);
@@ -72,25 +73,25 @@ export const ServiceCatalogView: React.FC<ServiceCatalogViewProps> = ({
   });
 
   return (
-    <div className="w-full min-h-full flex flex-col justify-between pb-24 text-left animate-in fade-in duration-200">
+    <div className="w-full min-h-full flex flex-col justify-between bg-[#F8FAFC] dark:bg-[#070A11] pb-24 text-left animate-in fade-in duration-200">
       <div className="flex flex-col gap-4">
-        {/* Sticky Top Bar */}
-        <div className="px-4 py-2.5 glass-dock sticky top-0 z-30 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+        {/* Clean Minimal Sticky Header */}
+        <header className="px-4 py-3 glass-dock sticky top-0 z-30 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <button
               type="button"
               onClick={onBack}
-              className="w-9 h-9 rounded-xl glass-pill flex items-center justify-center text-slate-700 dark:text-slate-200 press-scale shrink-0"
+              className="w-10 h-10 rounded-xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-200 press-scale shrink-0"
               aria-label="Back to Services Hub"
             >
-              <ArrowLeft size={17} strokeWidth={2.4} />
+              <ArrowLeft size={18} strokeWidth={2.3} />
             </button>
             <div className="min-w-0">
-              <h2 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+              <h2 className="text-[16px] font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
                 {categoryTitle}
               </h2>
-              <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-semibold block truncate">
-                {unitLabel} • ★ 4.74 (311.7k+ bookings)
+              <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium block truncate">
+                {unitLabel} • ★ 4.74 Verified Packages
               </span>
             </div>
           </div>
@@ -98,54 +99,45 @@ export const ServiceCatalogView: React.FC<ServiceCatalogViewProps> = ({
           <button
             type="button"
             onClick={onOpenCart}
-            className="relative h-9 px-2.5 rounded-xl glass-pill flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-white press-scale shrink-0"
+            className="h-9 px-3 rounded-xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/10 flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-white press-scale shrink-0"
           >
-            <CartBasket3D size={17} />
-            <span>Cart</span>
+            <CartBasket3D size={16} />
             {totalCartCount > 0 && (
               <span className="px-1.5 py-0.5 rounded-full bg-[#04BB49] text-white text-[10px] font-extrabold leading-none">
                 {totalCartCount}
               </span>
             )}
           </button>
-        </div>
+        </header>
 
-        {/* Search Input */}
-        <div className="px-4">
-          <div className="relative flex items-center h-[48px] rounded-2xl border border-slate-300/80 dark:border-obsidian-750 bg-slate-50/90 dark:bg-obsidian-900/90 focus-within:bg-white dark:focus-within:bg-obsidian-900 focus-within:border-cobalt-600 focus-within:ring-4 focus-within:ring-cobalt-500/15 shadow-2xs transition-all">
-            <div className="w-8 h-8 rounded-xl bg-white dark:bg-obsidian-800 border border-slate-200/90 dark:border-obsidian-700 flex items-center justify-center shrink-0 ml-2 mr-2.5">
-              <SearchOrb3D size={16} />
+        {/* Search + Single-Row Scrollable Property Chips (Saves 180px above fold) */}
+        <div className="px-4 flex flex-col gap-3">
+          <div className="relative flex items-center h-11 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/90 dark:border-white/10 focus-within:border-[#04BB49] shadow-2xs transition-all">
+            <div className="w-7 h-7 rounded-lg bg-slate-50 dark:bg-white/5 flex items-center justify-center shrink-0 ml-2 mr-2.5">
+              <SearchOrb3D size={15} />
             </div>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search inside ${categoryTitle}...`}
-              className="w-full h-full pr-10 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-xs font-semibold outline-none"
+              placeholder={`Search packages in ${categoryTitle}...`}
+              className="w-full h-full pr-4 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-xs font-medium outline-none"
             />
           </div>
-        </div>
 
-        {/* 6-Tile Property Sub-Type Filter Grid */}
-        <div className="px-4 flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Select Property &amp; Scope
-            </span>
-            {selectedPropertyFilter !== 'all' && (
-              <button
-                type="button"
-                onClick={() => setSelectedPropertyFilter('all')}
-                className="text-[11px] font-bold text-cobalt-600 dark:text-cobalt-400 hover:underline"
-              >
-                Show All Types
-              </button>
-            )}
-          </div>
-
-          <div className="grid grid-cols-3 gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+            <button
+              type="button"
+              onClick={() => setSelectedPropertyFilter('all')}
+              className={`h-8 px-3.5 rounded-full text-xs font-bold whitespace-nowrap transition-all press-scale ${
+                selectedPropertyFilter === 'all'
+                  ? 'bg-slate-900 dark:bg-[#04BB49] text-white'
+                  : 'bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              All Types
+            </button>
             {CLEANING_PROPERTY_FILTERS.map((flt) => {
-              const Icon3D = flt.Icon3D;
               const isSelected = selectedPropertyFilter === flt.id;
               return (
                 <button
@@ -154,121 +146,133 @@ export const ServiceCatalogView: React.FC<ServiceCatalogViewProps> = ({
                   onClick={() =>
                     setSelectedPropertyFilter((prev) => (prev === flt.id ? 'all' : flt.id))
                   }
-                  className={`p-2.5 rounded-2xl border flex flex-col items-center gap-1.5 text-center transition-all press-scale ${
+                  className={`h-8 px-3.5 rounded-full text-xs font-bold whitespace-nowrap transition-all press-scale ${
                     isSelected
-                      ? 'border-[#04BB49] bg-[#E8FBF0]/80 dark:bg-[#0A2E18]/70 ring-1 ring-[#04BB49]/30'
-                      : 'glass-card hover:border-slate-300 dark:hover:border-white/20'
+                      ? 'bg-slate-900 dark:bg-[#04BB49] text-white'
+                      : 'bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300'
                   }`}
                 >
-                  <Icon3D size={24} />
-                  <span className="text-[10.5px] font-bold text-slate-800 dark:text-slate-100 leading-tight">
-                    {flt.title}
-                  </span>
+                  {flt.title}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* First Cleaning Offer Strip */}
+        {/* Clean Single-Row Promo Pill */}
         <div className="px-4">
-          <div className="p-3 rounded-2xl bg-[#E8FBF0]/70 dark:bg-[#0A2E18]/60 border border-[#04BB49]/30 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <PromoTicket3D size={24} />
-              <div className="min-w-0">
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block">
-                  First Cleaning Booking Offer
-                </span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white truncate block">
-                  Flat ₹200 OFF • Code <span className="font-mono">NEWCLEAN200</span>
-                </span>
-              </div>
+          <div className="px-3.5 py-2.5 rounded-2xl bg-[#E8FBF0]/80 dark:bg-[#0A2E18]/60 border border-[#04BB49]/30 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <PromoTicket3D size={20} />
+              <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                Flat ₹200 OFF • <span className="font-mono text-[#038334] dark:text-[#0ECD5A]">NEWCLEAN200</span>
+              </span>
             </div>
             <button
               type="button"
               onClick={() => onCopyPromo('NEWCLEAN200')}
-              className="px-2.5 py-1.5 rounded-xl bg-white dark:bg-obsidian-900 border border-[#04BB49]/40 text-[#038334] dark:text-[#0ECD5A] text-[10.5px] font-extrabold flex items-center gap-1 shrink-0 press-scale"
+              className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#0F172A] text-[#038334] dark:text-[#0ECD5A] text-[11px] font-extrabold flex items-center gap-1 shrink-0 press-scale"
             >
-              <Copy size={12} />
+              <Copy size={11} />
               <span>Copy</span>
             </button>
           </div>
         </div>
 
-        {/* Grouped Tiered Packages (Essential / Premium / Elite) */}
+        {/* Clean Minimal Package Cards */}
         <div className="px-4 flex flex-col gap-5">
-          {groupedPlans.map((group) => (
-            <div key={group.groupTitle} className="flex flex-col gap-2.5">
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight">
-                {group.groupTitle}
-              </h3>
+          {groupedPlans.length > 0 ? (
+            groupedPlans.map((group) => (
+              <div key={group.groupTitle} className="flex flex-col gap-3">
+                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  {group.groupTitle}
+                </h3>
 
-              <div className="flex flex-col gap-3">
-                {group.plans.map((plan) => {
-                  const qty = cartItems.find((c) => c.id === plan.id)?.quantity ?? 0;
-                  const PlanIcon3D = getServiceCategoryIcon3D(plan.category);
-                  return (
-                    <div
-                      key={plan.id}
-                      className="p-4 rounded-3xl glass-card flex flex-col gap-3 shadow-sm"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                          <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-obsidian-850 border border-slate-200/70 dark:border-white/10 flex items-center justify-center shrink-0">
-                            {plan.tierName === 'Elite' ? (
-                              <VipCrown3D size={22} />
-                            ) : (
-                              <PlanIcon3D size={22} />
-                            )}
-                          </div>
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-1.5">
-                              <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                                {plan.tierName}
-                              </h4>
-                              <span
-                                className={`text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-md uppercase ${
-                                  plan.tierName === 'Elite'
-                                    ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
-                                    : plan.tierName === 'Premium'
-                                    ? 'bg-cobalt-500/15 text-cobalt-700 dark:text-cobalt-300'
-                                    : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                                }`}
-                              >
-                                {plan.tierName === 'Elite' ? 'Best Value' : 'Verified'}
-                              </span>
+                <div className="flex flex-col gap-3">
+                  {group.plans.map((plan) => {
+                    const qty = cartItems.find((c) => c.id === plan.id)?.quantity ?? 0;
+                    const PlanIcon3D = getServiceCategoryIcon3D(plan.category);
+                    return (
+                      <div
+                        key={plan.id}
+                        className="p-4 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 shadow-2xs flex flex-col gap-3.5"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-start gap-3 min-w-0 flex-1">
+                            <div className="w-11 h-11 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 flex items-center justify-center shrink-0">
+                              {plan.tierName === 'Elite' ? (
+                                <VipCrown3D size={24} />
+                              ) : (
+                                <PlanIcon3D size={24} />
+                              )}
                             </div>
 
-                            <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex-wrap">
-                              <span className="inline-flex items-center gap-0.5 font-bold text-amber-500">
-                                <Star size={11} className="fill-current" />
-                                {plan.rating} ({plan.reviewsLabel})
-                              </span>
-                              <span>•</span>
-                              <span className="inline-flex items-center gap-1">
-                                <Clock size={11} />
-                                {plan.durationLabel}
-                              </span>
-                            </div>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2">
+                                <h4 className="text-[15px] font-extrabold text-slate-900 dark:text-white leading-tight">
+                                  {plan.tierName}
+                                </h4>
+                                <span
+                                  className={`text-[9.5px] font-extrabold px-2 py-0.5 rounded-full ${
+                                    plan.tierName === 'Elite'
+                                      ? 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
+                                      : 'bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300'
+                                  }`}
+                                >
+                                  {plan.tierName === 'Elite' ? 'Best Value' : 'Verified'}
+                                </span>
+                              </div>
 
-                            <span className="text-base font-extrabold font-mono text-slate-900 dark:text-white block mt-1">
-                              ₹{plan.price.toLocaleString('en-IN')}
-                            </span>
+                              <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                                <span className="inline-flex items-center gap-0.5 font-bold text-amber-500">
+                                  <Star size={11} className="fill-current" />
+                                  {plan.rating}
+                                </span>
+                                <span>•</span>
+                                <span className="inline-flex items-center gap-1">
+                                  <Clock size={11} />
+                                  {plan.durationLabel}
+                                </span>
+                              </div>
+                            </div>
                           </div>
+
+                          <span className="text-base font-extrabold font-mono text-slate-900 dark:text-white shrink-0">
+                            ₹{plan.price.toLocaleString('en-IN')}
+                          </span>
                         </div>
 
-                        {/* Add / Qty Stepper Control + Options Caption */}
-                        <div className="flex flex-col items-center gap-1 shrink-0">
+                        {/* Clean Checkmark Scope List */}
+                        <div className="space-y-1.5 pt-2.5 border-t border-slate-100 dark:border-white/5">
+                          {plan.bullets.slice(0, 3).map((b) => (
+                            <div key={b} className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-300">
+                              <Check size={13} className="text-[#04BB49] shrink-0 mt-0.5" strokeWidth={2.6} />
+                              <span className="leading-snug">{b}</span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Action Footer Row */}
+                        <div className="pt-1 flex items-center justify-between gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setDetailPlan(plan)}
+                            className="text-xs font-bold text-[#038334] dark:text-[#0ECD5A] flex items-center gap-0.5"
+                          >
+                            <span>Scope &amp; policy</span>
+                            <ChevronRight size={13} />
+                          </button>
+
                           {qty === 0 ? (
                             <button
                               type="button"
                               onClick={() => onAddOrIncrementPlan(plan)}
-                              className="h-9 px-4 rounded-xl bg-[#E8FBF0] hover:bg-[#04BB49] text-[#038334] hover:text-white dark:bg-[#0A2E18] dark:text-[#0ECD5A] dark:hover:bg-[#04BB49] dark:hover:text-white border border-[#04BB49]/40 font-extrabold text-xs transition-colors press-scale"
+                              className="h-9 px-4 rounded-xl bg-slate-900 hover:bg-[#04BB49] dark:bg-[#04BB49] text-white font-bold text-xs transition-colors press-scale"
                             >
-                              Add
+                              + Add
                             </button>
                           ) : (
-                            <div className="h-9 px-1.5 rounded-xl bg-[#04BB49] text-white font-bold text-xs flex items-center gap-2 shadow-sm">
+                            <div className="h-9 px-1.5 rounded-xl bg-[#04BB49] text-white font-bold text-xs flex items-center gap-2.5 shadow-xs">
                               <button
                                 type="button"
                                 onClick={() => onDecrementPlan(plan.id)}
@@ -288,78 +292,97 @@ export const ServiceCatalogView: React.FC<ServiceCatalogViewProps> = ({
                               </button>
                             </div>
                           )}
-                          <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">
-                            {plan.optionsCount} options
-                          </span>
                         </div>
                       </div>
-
-                      {/* Bullet Inclusions */}
-                      <ul className="space-y-1 pl-3 border-t border-slate-200/70 dark:border-white/10 pt-2.5 text-[11.5px] text-slate-600 dark:text-slate-300 list-disc">
-                        {plan.bullets.map((b) => (
-                          <li key={b}>{b}</li>
-                        ))}
-                      </ul>
-
-                      <button
-                        type="button"
-                        onClick={() => setDetailPlan(plan)}
-                        className="self-start text-[11px] font-bold text-cobalt-600 dark:text-cobalt-400 hover:underline flex items-center gap-0.5"
-                      >
-                        <span>View details</span>
-                        <ChevronRight size={12} />
-                      </button>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
               </div>
+            ))
+          ) : (
+            <div className="p-8 rounded-3xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 text-center flex flex-col items-center gap-2">
+              <SearchOrb3D size={32} />
+              <span className="text-sm font-bold text-slate-900 dark:text-white">
+                No matching packages
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedPropertyFilter('all');
+                }}
+                className="mt-1 px-4 py-2 rounded-xl bg-slate-900 dark:bg-[#04BB49] text-white text-xs font-bold press-scale"
+              >
+                Show All Packages
+              </button>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
-      {/* Sticky Proceed to Cart Footer */}
+      {/* Grounded Sticky Proceed to Cart Footer */}
       {totalCartCount > 0 && (
-        <div className="sticky bottom-3 left-0 right-0 px-4 z-30 pt-3">
-          <Button onClick={onOpenCart} size="lg" className="shadow-xl shadow-cobalt-600/30">
-            View Cart ({totalCartCount} {totalCartCount === 1 ? 'service' : 'services'}) • ₹
-            {totalCartAmount.toLocaleString('en-IN')}
+        <div className="sticky bottom-0 left-0 right-0 z-30 mt-4 px-4 py-3 glass-dock border-t border-slate-200/80 dark:border-white/10">
+          <Button onClick={onOpenCart} size="lg" className="shadow-lg shadow-[#04BB49]/20">
+            View Cart ({totalCartCount}) • ₹{totalCartAmount.toLocaleString('en-IN')}
           </Button>
         </div>
       )}
 
-      {/* Plan Inclusions Bottom Sheet */}
+      {/* Plan Scope, Materials & Policy Bottom Sheet */}
       {detailPlan && (
         <PhoneBottomSheet onClose={() => setDetailPlan(null)}>
           <div className="flex items-start justify-between gap-2">
             <div>
-              <span className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block">
+              <span className="text-[10.5px] font-extrabold text-[#038334] dark:text-[#0ECD5A] uppercase tracking-wider block">
                 {detailPlan.groupTitle}
               </span>
-              <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
-                {detailPlan.tierName} Plan
+              <h4 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                {detailPlan.tierName} Package
               </h4>
             </div>
             <button
               type="button"
               onClick={() => setDetailPlan(null)}
-              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-obsidian-800 text-slate-500 flex items-center justify-center"
+              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 flex items-center justify-center"
               aria-label="Close Details"
             >
               <X size={15} />
             </button>
           </div>
 
-          <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+          <div className="space-y-2">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 block">
+              What&apos;s Included
+            </span>
             {detailPlan.bullets.map((b) => (
-              <div key={b} className="p-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-850">
-                ✓ {b}
+              <div
+                key={b}
+                className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.04] flex items-center gap-2 text-xs text-slate-700 dark:text-slate-200"
+              >
+                <Check size={14} className="text-[#04BB49] shrink-0" />
+                <span>{b}</span>
               </div>
             ))}
           </div>
 
+          <div className="p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 flex flex-col gap-1.5 text-[11px] text-slate-600 dark:text-slate-300">
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">Cleaning Materials:</span>
+              <span className="font-bold text-slate-900 dark:text-white">Included</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="font-semibold">Estimated Duration:</span>
+              <span className="font-bold text-slate-900 dark:text-white">{detailPlan.durationLabel}</span>
+            </div>
+            <div className="flex items-start gap-1.5 pt-1 border-t border-slate-200/60 dark:border-white/10 text-slate-500 dark:text-slate-400">
+              <ShieldAlert size={13} className="shrink-0 mt-0.5 text-amber-500" />
+              <span>Free cancellation or rescheduling up to 12 hours prior to slot.</span>
+            </div>
+          </div>
+
           <Button
-            size="md"
+            size="lg"
             onClick={() => {
               onAddOrIncrementPlan(detailPlan);
               setDetailPlan(null);

@@ -287,3 +287,36 @@ export const HomeImprove3D: React.FC<Icon3DProps> = ({ size = 28, className = ''
     </svg>
   );
 };
+
+export const HomeCleanBucket3D: React.FC<Icon3DProps> = ({ size = 28, className = '' }) => {
+  const id = useSrvUid('hcb');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_b`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#04BB49" />
+        </linearGradient>
+        <linearGradient id={`${id}_s`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#60A5FA" />
+          <stop offset="100%" stopColor="#2563EB" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="56" rx="20" ry="3" fill="#04BB49" opacity="0.18" />
+      {/* Mop / Brush Handle */}
+      <path d="M40 10 L32 30" stroke="#F59E0B" strokeWidth="5" strokeLinecap="round" />
+      {/* Foam Bubbles */}
+      <circle cx="24" cy="24" r="6" fill="#E0F2FE" />
+      <circle cx="33" cy="22" r="5" fill="#BAE6FD" />
+      {/* Cleaning Bucket */}
+      <path d="M16 26 H48 L43 51 C42.6 53 41 54 39 54 H25 C23 54 21.4 53 21 51 Z" fill="#027A2F" transform="translate(1.5, 1.6)" />
+      <path d="M16 26 H48 L43 51 C42.6 53 41 54 39 54 H25 C23 54 21.4 53 21 51 Z" fill={`url(#${id}_b)`} />
+      <rect x="14" y="23" width="36" height="5.5" rx="2.75" fill="#A7F3D0" />
+      {/* Mini Spray Bottle Badge */}
+      <rect x="40" y="34" width="12" height="16" rx="4" fill={`url(#${id}_s)`} />
+      <rect x="43" y="29" width="6" height="5" rx="1.5" fill="#FFFFFF" />
+      {/* Clean Shine */}
+      <path d="M22 33 L24 44" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" opacity="0.65" />
+    </svg>
+  );
+};

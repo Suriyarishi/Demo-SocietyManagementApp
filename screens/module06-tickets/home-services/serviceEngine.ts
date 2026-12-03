@@ -6,7 +6,6 @@ import React from 'react';
 import type { FlatEntity } from '../../module02-home/MultiFlatSelectorSheet';
 import {
   CarpentryHammer3D,
-  CleaningSparkle3D,
   LegalAgreement3D,
   MoverTruck3D,
   PaintRoller3D,
@@ -18,6 +17,7 @@ import {
   ApplianceCombo3D,
   ElectricianTool3D,
   FestiveDecor3D,
+  HomeCleanBucket3D,
   HomeImprove3D,
   InstantBolt3D,
   LaundryBasket3D,
@@ -333,7 +333,7 @@ export function formatServicePricingSummary(service: ServiceCatalogueRecord): {
 export function resolveCategoryIcon3D(iconKey?: string): React.FC<Icon3DProps> {
   switch (iconKey) {
     case 'cleaning':
-      return CleaningSparkle3D;
+      return HomeCleanBucket3D;
     case 'ac':
       return AcUnit3D;
     case 'appliance':
@@ -363,6 +363,6 @@ export function resolveCategoryIcon3D(iconKey?: string): React.FC<Icon3DProps> {
     case 'festive':
       return FestiveDecor3D;
     default:
-      return CleaningSparkle3D;
+      return HomeCleanBucket3D;
   }
 }
