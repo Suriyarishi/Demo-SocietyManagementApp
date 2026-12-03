@@ -14,6 +14,7 @@ import {
   Search
 } from 'lucide-react';
 import { Badge, Button } from '../../components/UIComponents';
+import { ExpressToolbox3D } from '../../components/3d/Vector3DElements';
 import {
   PlumbingWrench3D,
   MeterRecharge3D,
@@ -21,6 +22,8 @@ import {
   BathroomDroplet3D,
   CleaningSparkle3D,
   SearchOrb3D,
+  PrivacyShield3D,
+  TicketSla3D,
 } from '../../components/3d/Module3DIcons';
 
 export interface ExpressServiceItem {
@@ -148,24 +151,60 @@ export const ExpressServicesScreen: React.FC<ExpressServicesScreenProps> = ({
           </Badge>
         </div>
 
-        {/* 15-Minute Guarantee Banner */}
+        {/* 15-Minute Guarantee Banner (Redesigned with UI/UX Laws & 3D Centerpiece) */}
         <div className="px-4">
-          <div className="p-4 rounded-3xl glass-card-elevated flex flex-col gap-2 relative overflow-hidden">
-            <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-amber-500 uppercase tracking-widest flex items-center gap-1.5">
-                <CleaningSparkle3D size={16} />
-                <span>Society Verified Cooperative</span>
+          <div className="p-4 rounded-3xl glass-card-elevated flex flex-col gap-3 relative overflow-hidden">
+            {/* Top Gradient Accent & Ambient Studio Highlight */}
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#04BB49] via-[#0ECD5A] to-amber-400 opacity-85" />
+            <div className="absolute -top-8 -right-8 w-28 h-28 bg-[#04BB49]/10 rounded-full blur-2xl pointer-events-none" />
+
+            {/* Header Row: Single-line Verification & Arrival Pill */}
+            <div className="flex items-center justify-between gap-2 pt-0.5 relative z-10">
+              <span className="text-[10.5px] font-extrabold text-amber-600 dark:text-amber-400 uppercase tracking-widest flex items-center gap-1.5 whitespace-nowrap">
+                <CleaningSparkle3D size={15} />
+                <span>Society Verified Crew</span>
               </span>
-              <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                ~15 Mins Response
+
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E8FBF0] dark:bg-[#0A2E18] border border-[#04BB49]/30 text-[#038334] dark:text-[#0ECD5A] font-mono text-[10.5px] font-extrabold whitespace-nowrap shrink-0 shadow-2xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#04BB49] animate-pulse shrink-0" />
+                <span>~15m Arrival</span>
               </span>
             </div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
-              Pre-approved society rates with zero bargaining & 30-day rework warranty.
-            </h3>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              Technicians are on-campus employees of the association maintenance team, vetted with police verification.
-            </p>
+
+            {/* Hero Body: 3D Visual Anchor + Concise Copy */}
+            <div className="flex items-center gap-3 relative z-10">
+              <div className="w-14 h-14 rounded-2xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 flex items-center justify-center shrink-0 shadow-2xs">
+                <ExpressToolbox3D size={48} />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+                  Fixed Society Rates • Zero Haggle
+                </h3>
+                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                  In-house police-verified association staff backed by a 30-day rework warranty.
+                </p>
+              </div>
+            </div>
+
+            {/* 3-Pillar Bento Trust Strip (Miller's Law Chunking) */}
+            <div className="grid grid-cols-3 gap-2 pt-2.5 border-t border-slate-200/70 dark:border-white/10 relative z-10">
+              {[
+                { label: 'Police Vetted', Icon3D: PrivacyShield3D },
+                { label: 'Zero Haggle', Icon3D: MeterRecharge3D },
+                { label: '30d Warranty', Icon3D: TicketSla3D },
+              ].map(({ label, Icon3D }) => (
+                <div
+                  key={label}
+                  className="px-2 py-1.5 rounded-xl bg-slate-50/90 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 flex items-center justify-center gap-1.5"
+                >
+                  <Icon3D size={14} />
+                  <span className="text-[10px] font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
+                    {label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
