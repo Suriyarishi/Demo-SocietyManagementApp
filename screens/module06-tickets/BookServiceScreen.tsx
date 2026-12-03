@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
-  CalendarCheck,
   Check,
   CheckCircle2,
   Home,
@@ -11,6 +10,8 @@ import {
 import { Button, Input } from '../../components/UIComponents';
 import { PromoTicket3D } from './home-services/HomeServices3DIcons';
 import { getServiceCategoryIcon3D, type CartServiceItem } from './home-services/homeServicesData';
+import { ServicePaymentPage, type ServicePaymentResult } from './home-services/ServicePaymentPage';
+import { useOptionalHomeServices } from './home-services/HomeServicesContext';
 import type { ExpressServiceItem } from './ExpressServicesScreen';
 
 interface BookServiceScreenProps {
@@ -45,12 +46,16 @@ export const BookServiceScreen: React.FC<BookServiceScreenProps> = ({
   onBack,
   onBookingConfirmed,
 }) => {
+  const ctx = useOptionalHomeServices();
+  const [step, setStep] = useState<'schedule' | 'payment'>('schedule');
   const [selectedDate, setSelectedDate] = useState<'today' | 'tomorrow' | 'day_after'>('today');
   const [selectedSlot, setSelectedSlot] = useState<string>('03:00 PM – 05:00 PM');
   const [instructions, setInstructions] = useState<string>('Please ring door bell twice, toddler sleeping.');
   const [promoCode, setPromoCode] = useState<string>(initialPromoCode);
-  const [isBooking, setIsBooking] = useState<boolean>(false);
-  const [confirmedPayload, setConfirmedPayload] = useState<any | null>(null);
+
+  // Stable booking reference & idempotency key per checkout session (Section 5)
+  const [sessionBookingRef] = useState<string>(() => `SRV-${Math.floor(1000 + Math.random() * 9000)}`);
+  const [idempotencyKey] = useState<string>(() => `idem_${Date.now()}`);
 
   const timeSlots = [
     '10:00 AM – 12:00 PM',
@@ -71,93 +76,105 @@ export const BookServiceScreen: React.FC<BookServiceScreenProps> = ({
 
   const ServiceIcon3D = getServiceCategoryIcon3D(service.category);
 
-  const displayTitle =
-    hasCartList && checkoutItems.length > 1
-      ? `${checkoutItems[0].title} + ${checkoutItems.length - 1} more`
-      : hasCartList
-      ? checkoutItems[0].title
-      : service.title;
+  const displayTitle = useMemo(
+    () =>
+      hasCartList && checkoutItems.length > 1
+        ? `${checkoutItems[0].title} + ${checkoutItems.length - 1} more`
+        : hasCartList
+        ? checkoutItems[0].title
+        : service.title,
+    [hasCartList, checkoutItems, service.title]
+  );
 
   const displayDate =
     selectedDate === 'today' ? 'Today' : selectedDate === 'tomorrow' ? 'Tomorrow' : 'Day After';
 
-  const handleConfirm = () => {
-    setIsBooking(true);
-    setTimeout(() => {
-      setIsBooking(false);
-      const payload = {
-        service,
-        checkoutItems,
-        title: displayTitle,
-        date: displayDate,
-        slot: selectedSlot,
-        instructions,
-        promoApplied: activePromoRule ? normalizedPromo : undefined,
-        amount: finalPayable,
-        itemsCount: hasCartList ? checkoutItems.length : 1,
-        bookingId: `SRV-${Math.floor(1000 + Math.random() * 9000)}`,
-      };
-      setConfirmedPayload(payload);
-    }, 550);
+  const handlePaymentComplete = (paymentRes: ServicePaymentResult) => {
+    const nowIso = new Date().toISOString();
+    if (ctx) {
+      ctx.upsertBookingEntity({
+        booking_id: `bk_${sessionBookingRef.toLowerCase()}`,
+        booking_reference: sessionBookingRef,
+        idempotency_key: idempotencyKey,
+        resident_id: ctx.residentProfile.resident_id,
+        resident_name: ctx.residentProfile.resident_name,
+        resident_phone: ctx.residentProfile.resident_phone,
+        society_id: ctx.activeSocietyId,
+        society_name: ctx.residentProfile.society_name,
+        flat_id: ctx.residentProfile.flat_id,
+        flat_number: unitLabel,
+        service_address: ctx.residentProfile.service_address,
+        access_instructions: instructions,
+        service_id: service.id,
+        service_name: displayTitle,
+        category_id: service.category,
+        subcategory_id: 'sub_express',
+        pricing_type: 'FIXED',
+        preferred_date: displayDate,
+        preferred_slot_id: `slot_${selectedDate}`,
+        preferred_slot_label: selectedSlot,
+        booking_status: 'CONFIRMED',
+        payment_id: paymentRes.paymentId,
+        payment_status: paymentRes.paymentStatus,
+        coupon_code: activePromoRule ? normalizedPromo : undefined,
+        base_amount: subtotal,
+        discount_amount: discountAmount,
+        tax_amount: 0,
+        inspection_fee: 0,
+        additional_amount: 0,
+        payable_amount: finalPayable,
+        status_history: [
+          {
+            audit_id: `aud_${Date.now()}`,
+            booking_id: `bk_${sessionBookingRef.toLowerCase()}`,
+            actor_id: ctx.residentProfile.resident_id,
+            actor_role: 'RESIDENT',
+            previous_status: null,
+            new_status: 'CONFIRMED',
+            reason: `Confirmed via ${paymentRes.paymentMethodLabel}`,
+            timestamp: nowIso,
+          },
+        ],
+        created_at: nowIso,
+        updated_at: nowIso,
+      });
+    }
+
+    onBookingConfirmed({
+      service,
+      checkoutItems,
+      title: displayTitle,
+      date: displayDate,
+      slot: selectedSlot,
+      instructions,
+      promoApplied: activePromoRule ? normalizedPromo : undefined,
+      amount: finalPayable,
+      itemsCount: hasCartList ? checkoutItems.length : 1,
+      bookingId: sessionBookingRef,
+      paymentId: paymentRes.paymentId,
+      paymentMethod: paymentRes.paymentMethod,
+      paymentStatus: paymentRes.paymentStatus,
+      gatewayReference: paymentRes.gatewayReference,
+    });
   };
 
-  // Dedicated Functional Confirmation State (Fixes abrupt bounce-back UX)
-  if (confirmedPayload) {
+  if (step === 'payment') {
     return (
-      <div className="w-full min-h-full flex flex-col justify-between bg-[#F8FAFC] dark:bg-[#070A11] p-5 pb-7 text-left animate-in fade-in duration-300">
-        <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 pt-6">
-          <div className="w-20 h-20 rounded-3xl bg-[#E8FBF0] dark:bg-[#0A2E18] border border-[#04BB49]/35 flex items-center justify-center shadow-lg shadow-[#04BB49]/15 animate-in zoom-in-95 duration-300">
-            <CalendarCheck size={38} className="text-[#04BB49]" strokeWidth={2.2} />
-          </div>
-
-          <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8FBF0] dark:bg-[#0A2E18] text-[#038334] dark:text-[#0ECD5A] text-[10.5px] font-extrabold uppercase tracking-wider">
-              <CheckCircle2 size={12} />
-              Booking Confirmed
-            </span>
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mt-2">
-              #{confirmedPayload.bookingId}
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-[270px] mx-auto">
-              Society technician dispatch is being matched. Gate entry pass will sync automatically once assigned.
-            </p>
-          </div>
-
-          <div className="w-full p-4 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 shadow-2xs text-left flex flex-col gap-2.5 text-xs mt-2">
-            <div className="flex justify-between gap-2">
-              <span className="text-slate-500 dark:text-slate-400">Service:</span>
-              <span className="font-bold text-slate-900 dark:text-white text-right">
-                {confirmedPayload.title}
-              </span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-slate-500 dark:text-slate-400">Flat Location:</span>
-              <span className="font-bold text-slate-900 dark:text-white text-right">
-                {unitLabel}
-              </span>
-            </div>
-            <div className="flex justify-between gap-2">
-              <span className="text-slate-500 dark:text-slate-400">Schedule:</span>
-              <span className="font-mono font-bold text-slate-900 dark:text-white text-right">
-                {confirmedPayload.date} • {confirmedPayload.slot}
-              </span>
-            </div>
-            <div className="pt-2 border-t border-slate-100 dark:border-white/10 flex justify-between gap-2">
-              <span className="font-bold text-slate-700 dark:text-slate-200">Payable Estimate:</span>
-              <span className="font-mono font-extrabold text-[#038334] dark:text-[#0ECD5A] text-sm">
-                ₹{confirmedPayload.amount.toLocaleString('en-IN')}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <Button
-          size="lg"
-          onClick={() => onBookingConfirmed(confirmedPayload)}
-        >
-          Done &amp; Return to Services
-        </Button>
-      </div>
+      <ServicePaymentPage
+        bookingReference={sessionBookingRef}
+        idempotencyKey={idempotencyKey}
+        serviceTitle={displayTitle}
+        unitLabel={unitLabel}
+        dateStr={displayDate}
+        slotStr={selectedSlot}
+        subtotal={subtotal}
+        discountAmount={discountAmount}
+        promoCode={activePromoRule ? normalizedPromo : undefined}
+        finalPayable={finalPayable}
+        onBack={() => setStep('schedule')}
+        onPaymentComplete={handlePaymentComplete}
+        onAbortAndReleaseSlot={onBack}
+      />
     );
   }
 
@@ -175,7 +192,7 @@ export const BookServiceScreen: React.FC<BookServiceScreenProps> = ({
             <ArrowLeft size={18} strokeWidth={2.3} />
           </button>
           <span className="text-[15px] font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Schedule &amp; Confirm
+            Schedule &amp; Summary
           </span>
           <div className="w-10" />
         </header>
@@ -274,7 +291,7 @@ export const BookServiceScreen: React.FC<BookServiceScreenProps> = ({
             </div>
           </div>
 
-          {/* 4. Promo Code Chips (Clean wrapped gap-2 layout — never squeezed) */}
+          {/* 4. Promo Code Chips */}
           <div className="p-4 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 flex flex-col gap-2.5">
             <div className="flex items-center justify-between text-xs">
               <span className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
@@ -352,16 +369,15 @@ export const BookServiceScreen: React.FC<BookServiceScreenProps> = ({
         </div>
       </div>
 
-      {/* Grounded Sticky Confirm Footer */}
+      {/* Grounded Sticky Proceed to Payment Footer */}
       <div className="sticky bottom-0 left-0 right-0 z-30 px-4 py-3 glass-dock border-t border-slate-200/80 dark:border-white/10">
         <Button
-          onClick={handleConfirm}
-          isLoading={isBooking}
+          onClick={() => setStep('payment')}
           icon={CheckCircle2}
           iconPosition="left"
           size="lg"
         >
-          Confirm Booking • ₹{finalPayable.toLocaleString('en-IN')}
+          Proceed to Pay • ₹{finalPayable.toLocaleString('en-IN')}
         </Button>
       </div>
     </div>

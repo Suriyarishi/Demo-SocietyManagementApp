@@ -320,3 +320,122 @@ export const HomeCleanBucket3D: React.FC<Icon3DProps> = ({ size = 28, className 
     </svg>
   );
 };
+
+export const UpiBolt3D: React.FC<Icon3DProps> = ({ size = 28, className = '' }) => {
+  const id = useSrvUid('upib');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#04BB49" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="56" rx="19" ry="3" fill="#04BB49" opacity="0.2" />
+      <circle cx="33.5" cy="33.5" r="21" fill="#027A2F" />
+      <circle cx="32" cy="32" r="21" fill={`url(#${id}_g)`} />
+      <circle cx="32" cy="32" r="15.5" fill="#FFFFFF" opacity="0.94" />
+      {/* Dual UPI directional chevrons */}
+      <path d="M24 22 L33 32 L24 42" stroke="#F59E0B" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M33 22 L42 32 L33 42" stroke="#04BB49" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+};
+
+export const CreditCard3D: React.FC<Icon3DProps> = ({ size = 28, className = '' }) => {
+  const id = useSrvUid('cc3d');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="10%" y1="10%" x2="90%" y2="90%">
+          <stop offset="0%" stopColor="#334155" />
+          <stop offset="100%" stopColor="#0F172A" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="55" rx="22" ry="3" fill="#0F172A" opacity="0.2" />
+      {/* Back Teal Card */}
+      <rect x="13" y="13" width="42" height="27" rx="6" fill="#04BB49" transform="rotate(-6 34 26)" />
+      {/* Front Navy Metallic Card */}
+      <rect x="9" y="21" width="46" height="30" rx="6.5" fill="#020617" transform="translate(1.5, 1.8)" />
+      <rect x="9" y="21" width="46" height="30" rx="6.5" fill={`url(#${id}_g)`} />
+      {/* Gold EMV Chip */}
+      <rect x="15" y="29" width="10" height="7.5" rx="2" fill="#FBBF24" />
+      <path d="M18 29 V36.5 M15 32.8 H25" stroke="#B45309" strokeWidth="1" />
+      {/* Card Highlight & Circles */}
+      <rect x="15" y="42" width="18" height="3" rx="1.5" fill="#94A3B8" opacity="0.7" />
+      <circle cx="43" cy="43" r="4" fill="#EF4444" opacity="0.9" />
+      <circle cx="47" cy="43" r="4" fill="#F59E0B" opacity="0.88" />
+    </svg>
+  );
+};
+
+export const BankBuilding3D: React.FC<Icon3DProps> = ({ size = 28, className = '' }) => {
+  const id = useSrvUid('bnk');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#60A5FA" />
+          <stop offset="100%" stopColor="#2563EB" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="56" rx="21" ry="3" fill="#1D4ED8" opacity="0.18" />
+      {/* Base Pedestal */}
+      <rect x="10" y="45" width="44" height="7" rx="3" fill="#1E40AF" transform="translate(1, 1.4)" />
+      <rect x="10" y="45" width="44" height="7" rx="3" fill={`url(#${id}_g)`} />
+      {/* Pillars */}
+      <rect x="15" y="27" width="6" height="18" rx="2" fill="#E2E8F0" />
+      <rect x="29" y="27" width="6" height="18" rx="2" fill="#E2E8F0" />
+      <rect x="43" y="27" width="6" height="18" rx="2" fill="#E2E8F0" />
+      {/* Pediment Roof */}
+      <path d="M9 26 L32 10 L55 26 Z" fill="#1E40AF" transform="translate(1, 1.4)" />
+      <path d="M9 26 L32 10 L55 26 Z" fill={`url(#${id}_g)`} />
+      <circle cx="32" cy="20" r="3.2" fill="#04BB49" />
+    </svg>
+  );
+};
+
+export const WalletPouch3D: React.FC<Icon3DProps> = ({ size = 28, className = '' }) => {
+  const id = useSrvUid('wlt');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="10%" y1="10%" x2="90%" y2="90%">
+          <stop offset="0%" stopColor="#818CF8" />
+          <stop offset="100%" stopColor="#4F46E5" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="56" rx="20" ry="3" fill="#4338CA" opacity="0.2" />
+      {/* Back Money Note */}
+      <rect x="18" y="13" width="28" height="15" rx="4" fill="#04BB49" transform="rotate(-7 32 20)" />
+      {/* Wallet Body */}
+      <rect x="10" y="20" width="43" height="31" rx="8" fill="#312E81" transform="translate(1.5, 1.8)" />
+      <rect x="10" y="20" width="43" height="31" rx="8" fill={`url(#${id}_g)`} />
+      {/* Clasp Flap */}
+      <rect x="37" y="30" width="18" height="11" rx="5.5" fill="#1E1B4B" />
+      <circle cx="43.5" cy="35.5" r="3" fill="#FBBF24" />
+    </svg>
+  );
+};
+
+export const CashRupee3D: React.FC<Icon3DProps> = ({ size = 28, className = '' }) => {
+  const id = useSrvUid('csh');
+  return (
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${id}_g`} x1="15%" y1="10%" x2="85%" y2="95%">
+          <stop offset="0%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#059669" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="32" cy="55" rx="21" ry="3" fill="#047857" opacity="0.2" />
+      {/* Back Note */}
+      <rect x="14" y="15" width="40" height="24" rx="5" fill="#A7F3D0" transform="rotate(-6 34 27)" />
+      {/* Front Note */}
+      <rect x="9" y="22" width="45" height="27" rx="5.5" fill="#065F46" transform="translate(1.5, 1.5)" />
+      <rect x="9" y="22" width="45" height="27" rx="5.5" fill={`url(#${id}_g)`} />
+      <circle cx="31.5" cy="35.5" r="8" fill="#ECFDF5" />
+      <path d="M28.5 31.5 H35 M28.5 34.5 H34 M28.5 31.5 C31.5 31.5 33 33 32.5 35 C32 36.8 30 37 28.5 37 L33.5 40.5" stroke="#047857" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+};
