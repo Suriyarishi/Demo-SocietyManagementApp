@@ -228,22 +228,20 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
           <button
             type="button"
             onClick={() => setActiveFilter('all')}
-            className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition-all text-center ${
-              activeFilter === 'all'
+            className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition-all text-center ${activeFilter === 'all'
                 ? 'bg-[#04BB49] text-white shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/5'
-            }`}
+              }`}
           >
             All Staff ({staffList.length})
           </button>
           <button
             type="button"
             onClick={() => setActiveFilter('in_campus')}
-            className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 ${
-              activeFilter === 'in_campus'
+            className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 ${activeFilter === 'in_campus'
                 ? 'bg-[#04BB49] text-white shadow-xs'
                 : 'text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
-            }`}
+              }`}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
             <span>In Campus ({inCampusCount})</span>
@@ -251,11 +249,10 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
           <button
             type="button"
             onClick={() => setActiveFilter('not_in_campus')}
-            className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 ${
-              activeFilter === 'not_in_campus'
+            className={`flex-1 py-1.5 px-2 rounded-xl text-[11px] font-bold transition-all flex items-center justify-center gap-1.5 ${activeFilter === 'not_in_campus'
                 ? 'bg-[#04BB49] text-white shadow-xs'
                 : 'text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/30'
-            }`}
+              }`}
           >
             <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
             <span>Not in yet ({notInCount})</span>
@@ -342,9 +339,8 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
                       />
                       {/* Presence Status Dot */}
                       <span
-                        className={`absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-slate-900 flex items-center justify-center ${
-                          isOnline ? 'bg-emerald-500' : 'bg-amber-400'
-                        }`}
+                        className={`absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-slate-900 flex items-center justify-center ${isOnline ? 'bg-emerald-500' : 'bg-amber-400'
+                          }`}
                         title={isOnline ? 'In campus' : 'Not in yet'}
                       />
                     </div>
@@ -363,11 +359,10 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
                       {/* Presence status with icon */}
                       <div className="flex items-center gap-1.5 mt-1">
                         <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                            isOnline
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${isOnline
                               ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60'
                               : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/60'
-                          }`}
+                            }`}
                         >
                           <Clock size={10} className="shrink-0" />
                           <span>{staff.statusText || (isOnline ? 'In Campus' : 'Not in yet')}</span>

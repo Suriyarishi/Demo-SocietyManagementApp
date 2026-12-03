@@ -530,3 +530,4 @@ export const CompassDirectory3D: React.FC<Icon3DProps> = ({ size = 18, className
     <circle cx="32" cy="31" r="2.2" fill="#FFFFFF" />
   </svg>
 );
+
