@@ -65,7 +65,10 @@ export const MobileDeviceFrame: React.FC<MobileDeviceFrameProps> = ({ children }
             </div>
 
             {/* Screen Content Viewport (Strictly below the status bar, perfectly contained) */}
-            <div className="w-full flex-1 overflow-hidden bg-slate-50 dark:bg-[#070A11] text-slate-900 dark:text-slate-100 relative flex flex-col">
+            <div
+              id="mobile-screen-viewport"
+              className="w-full flex-1 overflow-hidden bg-slate-50 dark:bg-[#070A11] text-slate-900 dark:text-slate-100 relative flex flex-col"
+            >
               {children}
             </div>
           </div>

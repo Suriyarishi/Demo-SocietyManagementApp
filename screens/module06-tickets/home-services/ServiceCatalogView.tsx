@@ -12,6 +12,7 @@ import {
 import { Button } from '../../../components/UIComponents';
 import { SearchOrb3D } from '../../../components/3d/Module3DIcons';
 import { CartBasket3D, PromoTicket3D, VipCrown3D } from './HomeServices3DIcons';
+import { PhoneBottomSheet } from './PhoneBottomSheet';
 import {
   CLEANING_PROPERTY_FILTERS,
   PACKAGE_TIERS_CATALOG,
@@ -327,54 +328,46 @@ export const ServiceCatalogView: React.FC<ServiceCatalogViewProps> = ({
         </div>
       )}
 
-      {/* Plan Inclusions Modal */}
+      {/* Plan Inclusions Bottom Sheet */}
       {detailPlan && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"
-          onClick={() => setDetailPlan(null)}
-        >
-          <div
-            className="w-full max-w-[340px] p-5 rounded-3xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-2xl flex flex-col gap-3 text-left"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block">
-                  {detailPlan.groupTitle}
-                </span>
-                <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
-                  {detailPlan.tierName} Plan
-                </h4>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDetailPlan(null)}
-                className="w-8 h-8 rounded-full bg-slate-100 dark:bg-obsidian-800 text-slate-500 flex items-center justify-center"
-                aria-label="Close Details"
-              >
-                <X size={15} />
-              </button>
+        <PhoneBottomSheet onClose={() => setDetailPlan(null)}>
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <span className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider block">
+                {detailPlan.groupTitle}
+              </span>
+              <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
+                {detailPlan.tierName} Plan
+              </h4>
             </div>
-
-            <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
-              {detailPlan.bullets.map((b) => (
-                <div key={b} className="p-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-850">
-                  ✓ {b}
-                </div>
-              ))}
-            </div>
-
-            <Button
-              size="md"
-              onClick={() => {
-                onAddOrIncrementPlan(detailPlan);
-                setDetailPlan(null);
-              }}
+            <button
+              type="button"
+              onClick={() => setDetailPlan(null)}
+              className="w-8 h-8 rounded-full bg-slate-100 dark:bg-obsidian-800 text-slate-500 flex items-center justify-center"
+              aria-label="Close Details"
             >
-              Add to Cart • ₹{detailPlan.price.toLocaleString('en-IN')}
-            </Button>
+              <X size={15} />
+            </button>
           </div>
-        </div>
+
+          <div className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+            {detailPlan.bullets.map((b) => (
+              <div key={b} className="p-2.5 rounded-xl bg-slate-50 dark:bg-obsidian-850">
+                ✓ {b}
+              </div>
+            ))}
+          </div>
+
+          <Button
+            size="md"
+            onClick={() => {
+              onAddOrIncrementPlan(detailPlan);
+              setDetailPlan(null);
+            }}
+          >
+            Add to Cart • ₹{detailPlan.price.toLocaleString('en-IN')}
+          </Button>
+        </PhoneBottomSheet>
       )}
     </div>
   );

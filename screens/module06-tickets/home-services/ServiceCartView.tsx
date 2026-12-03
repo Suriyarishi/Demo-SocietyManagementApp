@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, Minus, Plus, Trash2, X } from 'lucide-react';
 import { Button, Textarea } from '../../../components/UIComponents';
 import { CartBasket3D } from './HomeServices3DIcons';
+import { PhoneBottomSheet } from './PhoneBottomSheet';
 import { getServiceCategoryIcon3D, type CartServiceItem } from './homeServicesData';
 
 interface ServiceCartViewProps {
@@ -167,17 +168,10 @@ export const ServiceCartView: React.FC<ServiceCartViewProps> = ({
         </div>
       )}
 
-      {/* Customise Service Modal */}
+      {/* Customise Service Bottom Sheet */}
       {customisingItem && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"
-          onClick={() => setCustomisingItem(null)}
-        >
-          <form
-            onSubmit={saveCustomNote}
-            className="w-full max-w-[340px] p-5 rounded-3xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 shadow-2xl flex flex-col gap-3.5 text-left"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <PhoneBottomSheet onClose={() => setCustomisingItem(null)}>
+          <form onSubmit={saveCustomNote} className="flex flex-col gap-3.5 text-left">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                 Customise {customisingItem.title}
@@ -227,7 +221,7 @@ export const ServiceCartView: React.FC<ServiceCartViewProps> = ({
               Save Customisation
             </Button>
           </form>
-        </div>
+        </PhoneBottomSheet>
       )}
     </div>
   );
