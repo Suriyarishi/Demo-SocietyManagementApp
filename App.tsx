@@ -85,6 +85,14 @@ import { ExpressServicesScreen, ExpressServiceItem, EXPRESS_CATALOG } from './sc
 import { BookServiceScreen } from './screens/module06-tickets/BookServiceScreen';
 import { TicketSignoffScreen } from './screens/module06-tickets/TicketSignoffScreen';
 import {
+  INITIAL_CART_ITEMS,
+  INITIAL_BOOKINGS,
+  createServiceBookingRecord,
+  filterOutCheckedOutCartItems,
+  type CartServiceItem,
+  type ServiceBookingRecord,
+} from './screens/module06-tickets/home-services/homeServicesData';
+import {
   createTicketFromForm,
   appendTicketCommentRecord,
   updateTicketStatusRecord,
@@ -134,6 +142,10 @@ export function App() {
   const [selectedTicketId, setSelectedTicketId] = useState<string>(SAMPLE_TICKETS[0].id);
   const selectedTicket = tickets.find((t) => t.id === selectedTicketId) ?? tickets[0];
   const [selectedService, setSelectedService] = useState<ExpressServiceItem>(EXPRESS_CATALOG[0]);
+  const [serviceCart, setServiceCart] = useState<CartServiceItem[]>(INITIAL_CART_ITEMS);
+  const [serviceBookings, setServiceBookings] = useState<ServiceBookingRecord[]>(INITIAL_BOOKINGS);
+  const [checkoutCartItems, setCheckoutCartItems] = useState<CartServiceItem[]>([]);
+  const [checkoutPromoCode, setCheckoutPromoCode] = useState<string>('');
   const [selectedMarketplaceItem, setSelectedMarketplaceItem] = useState<MarketplaceItem>(SAMPLE_MARKETPLACE_ITEMS[0]);
   const [marketplaceItems, setMarketplaceItems] = useState<MarketplaceItem[]>(SAMPLE_MARKETPLACE_ITEMS);
   const [visitPassGiven, setVisitPassGiven] = useState<VisitPassRecord[]>([]);
@@ -283,6 +295,7 @@ export function App() {
             onOpenMarketplace={() => pushScreen('SCR_MKT_01')}
             onOpenSmartMeter={() => pushScreen('SCR_PAY_04')}
             onOpenItemizedBill={() => pushScreen('SCR_PAY_02')}
+            onOpenHomeServices={() => pushScreen('SCR_TICK_04')}
             onSelectExpressService={(srv) => {
               const matched = EXPRESS_CATALOG.find(
                 (item) =>
@@ -823,8 +836,32 @@ export function App() {
         {currentScreenId === 'SCR_TICK_04' && (
           <ExpressServicesScreen
             onBack={goBack}
+            unitLabel={activeFlat.unit}
+            cartItems={serviceCart}
+            onCartChange={setServiceCart}
+            bookings={serviceBookings}
             onSelectService={(service) => {
+              setCheckoutCartItems([]);
+              setCheckoutPromoCode('');
               setSelectedService(service);
+              pushScreen('SCR_TICK_05');
+            }}
+            onCheckoutCart={(items, promoCode) => {
+              setCheckoutCartItems(items);
+              setCheckoutPromoCode(promoCode || '');
+              const first = items[0];
+              if (first) {
+                setSelectedService({
+                  id: first.id,
+                  title: first.title,
+                  category: first.category,
+                  price: first.price,
+                  etaMinutes: 15,
+                  rating: 4.9,
+                  jobsCompleted: 320,
+                  description: first.bullets[0] || first.subtitle,
+                });
+              }
               pushScreen('SCR_TICK_05');
             }}
           />
@@ -833,10 +870,20 @@ export function App() {
         {currentScreenId === 'SCR_TICK_05' && (
           <BookServiceScreen
             service={selectedService}
+            checkoutItems={checkoutCartItems}
+            initialPromoCode={checkoutPromoCode}
+            unitLabel={activeFlat.unit}
             onBack={goBack}
             onBookingConfirmed={(bookingData) => {
-              showToast(`Service booked: Technician dispatched for ${bookingData.slot}`);
-              pushScreen('SCR_TICK_03');
+              const newBooking = createServiceBookingRecord(bookingData);
+              setServiceBookings((prev) => [newBooking, ...prev]);
+              if (checkoutCartItems.length > 0) {
+                setServiceCart((prev) => filterOutCheckedOutCartItems(prev, checkoutCartItems));
+                setCheckoutCartItems([]);
+              }
+              setCheckoutPromoCode('');
+              showToast(`Booked ${newBooking.title} • ${newBooking.slotStr}`);
+              goBack();
             }}
           />
         )}

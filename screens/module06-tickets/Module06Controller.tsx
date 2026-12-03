@@ -10,6 +10,14 @@ import {
   appendTicketCommentRecord,
   updateTicketStatusRecord,
 } from './ticketData';
+import {
+  INITIAL_CART_ITEMS,
+  INITIAL_BOOKINGS,
+  createServiceBookingRecord,
+  filterOutCheckedOutCartItems,
+  type CartServiceItem,
+  type ServiceBookingRecord,
+} from './home-services/homeServicesData';
 
 export const MODULE06_SCREENS = [
   { id: 'SCR_TICK_01', name: 'Helpdesk Hub', step: 1 },
@@ -35,6 +43,10 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
   const [selectedTicketId, setSelectedTicketId] = useState<string>(SAMPLE_TICKETS[0].id);
   const selectedTicket = tickets.find((t) => t.id === selectedTicketId) ?? tickets[0];
   const [selectedService, setSelectedService] = useState<ExpressServiceItem>(EXPRESS_CATALOG[0]);
+  const [serviceCart, setServiceCart] = useState<CartServiceItem[]>(INITIAL_CART_ITEMS);
+  const [serviceBookings, setServiceBookings] = useState<ServiceBookingRecord[]>(INITIAL_BOOKINGS);
+  const [checkoutCartItems, setCheckoutCartItems] = useState<CartServiceItem[]>([]);
+  const [checkoutPromoCode, setCheckoutPromoCode] = useState<string>('');
   const [toastMessage, setToastMessage] = useState<string>('');
 
   const showToast = (msg: string) => {
@@ -48,7 +60,28 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
   };
 
   const handleSelectService = (s: ExpressServiceItem) => {
+    setCheckoutCartItems([]);
+    setCheckoutPromoCode('');
     setSelectedService(s);
+    onScreenChange('SCR_TICK_05');
+  };
+
+  const handleCheckoutCart = (items: CartServiceItem[], promoCode?: string) => {
+    setCheckoutCartItems(items);
+    setCheckoutPromoCode(promoCode || '');
+    const first = items[0];
+    if (first) {
+      setSelectedService({
+        id: first.id,
+        title: first.title,
+        category: first.category,
+        price: first.price,
+        etaMinutes: 15,
+        rating: 4.9,
+        jobsCompleted: 320,
+        description: first.bullets[0] || first.subtitle,
+      });
+    }
     onScreenChange('SCR_TICK_05');
   };
 
@@ -61,8 +94,15 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
   };
 
   const handleBookingConfirmed = (bookingData: any) => {
-    showToast(`Service booked: Technician dispatched for ${bookingData.slot}`);
-    onScreenChange('SCR_TICK_01');
+    const newBooking = createServiceBookingRecord(bookingData);
+    setServiceBookings((prev) => [newBooking, ...prev]);
+    if (checkoutCartItems.length > 0) {
+      setServiceCart((prev) => filterOutCheckedOutCartItems(prev, checkoutCartItems));
+      setCheckoutCartItems([]);
+    }
+    setCheckoutPromoCode('');
+    showToast(`Service booked: ${newBooking.title} for ${newBooking.slotStr}`);
+    onScreenChange('SCR_TICK_04');
   };
 
   const handleFinishSignoff = (reviewData: any) => {
@@ -134,13 +174,19 @@ export const Module06Controller: React.FC<Module06ControllerProps> = ({
       {currentScreenId === 'SCR_TICK_04' && (
         <ExpressServicesScreen
           onBack={() => onScreenChange('SCR_TICK_01')}
+          cartItems={serviceCart}
+          onCartChange={setServiceCart}
+          bookings={serviceBookings}
           onSelectService={handleSelectService}
+          onCheckoutCart={handleCheckoutCart}
         />
       )}
 
       {currentScreenId === 'SCR_TICK_05' && (
         <BookServiceScreen
           service={selectedService}
+          checkoutItems={checkoutCartItems}
+          initialPromoCode={checkoutPromoCode}
           onBack={() => onScreenChange('SCR_TICK_04')}
           onBookingConfirmed={handleBookingConfirmed}
         />

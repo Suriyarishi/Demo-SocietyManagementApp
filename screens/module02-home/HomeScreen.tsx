@@ -99,6 +99,7 @@ interface HomeScreenProps {
   onOpenMarketplace?: () => void;
   onOpenSmartMeter?: () => void;
   onOpenItemizedBill?: () => void;
+  onOpenHomeServices?: () => void;
   onSelectExpressService?: (service: { title: string; category: string; basePrice: string; eta: string }) => void;
 }
 
@@ -123,6 +124,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenMarketplace,
   onOpenSmartMeter,
   onOpenItemizedBill,
+  onOpenHomeServices,
   onSelectExpressService,
 }) => {
   // Gate Knock Simulator State
@@ -693,7 +695,21 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
               TAB VIEW 4: SERVICES (7 ON-DEMAND CARE ACTIONS)
               ======================================================== */}
           {activeHubTab === 'services' && (
-            <div className="animate-in fade-in duration-200 py-1">
+            <div className="flex flex-col gap-2.5 animate-in fade-in duration-200 py-1">
+              <div className="flex items-center justify-between text-xs px-1">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#2E6555] dark:text-emerald-400">
+                  EXPRESS HOME SERVICES • 15m
+                </span>
+                <button
+                  type="button"
+                  onClick={onOpenHomeServices || (() => onNavigateTab('services'))}
+                  className="text-[11px] font-bold text-[#04BB49] dark:text-[#0ECD5A] hover:underline flex items-center gap-0.5"
+                >
+                  <span>All Services</span>
+                  <ArrowUpRight size={13} />
+                </button>
+              </div>
+
               <div className="grid grid-cols-4 gap-y-3.5 gap-x-2">
                 {/* 1. Full House Cleaning */}
                 <button
