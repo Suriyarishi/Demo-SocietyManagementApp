@@ -49,11 +49,13 @@ export interface SubCategoryOption {
   id: string;
   title: string;
   Icon3D: React.FC<Icon3DProps>;
-  targetCategoryId: ServiceMainCategoryId;
+  targetCategoryId: ServiceMainCategoryId | string;
+  subcategoryId?: string;
   defaultSubFilter?: string;
   etaMinutes?: number;
   quickPrice?: number;
   summaryText?: string;
+  imageUrl?: string;
 }
 
 export interface ServiceOfferItem {
@@ -77,18 +79,20 @@ export interface PackageTierPlan {
   bullets: string[];
   category: 'plumbing' | 'electrical' | 'carpentry' | 'appliance' | 'cleaning';
   etaMinutes: number;
+  imageUrl?: string;
 }
 
 export interface CartServiceItem {
   id: string;
   title: string;
   subtitle: string;
-  category: 'plumbing' | 'electrical' | 'carpentry' | 'appliance' | 'cleaning';
+  category: string;
   price: number;
   quantity: number;
   bullets: string[];
   customNote?: string;
   Icon3D?: React.FC<Icon3DProps>;
+  imageUrl?: string;
 }
 
 export interface ServiceBookingRecord {
@@ -100,6 +104,7 @@ export interface ServiceBookingRecord {
   status: 'Scheduled' | 'Completed';
   promoApplied?: string;
   itemsCount: number;
+  imageUrl?: string;
 }
 
 export const PRIMARY_SERVICE_CATEGORIES: ServiceGridCategory[] = [
@@ -164,41 +169,51 @@ export const HOME_CLEANING_SUBCATEGORIES: SubCategoryOption[] = [
     id: 'sc_full_house',
     title: 'Full House Cleaning',
     Icon3D: FlatHome3D,
-    targetCategoryId: 'home_cleaning',
+    targetCategoryId: 'cat_cleaning',
+    subcategoryId: 'sub_cl_full',
     defaultSubFilter: 'furnished_apt',
     quickPrice: 3379,
+    imageUrl: '/assets/home-services/deep-cleaning.jpg',
   },
   {
     id: 'sc_bathroom',
     title: 'Bathroom Cleaning',
     Icon3D: BathroomDroplet3D,
-    targetCategoryId: 'home_cleaning',
+    targetCategoryId: 'cat_cleaning',
+    subcategoryId: 'sub_cl_bath',
     defaultSubFilter: 'mini',
     quickPrice: 449,
+    imageUrl: '/assets/home-services/deep-cleaning.jpg',
   },
   {
     id: 'sc_kitchen',
     title: 'Kitchen Cleaning',
     Icon3D: KitchenStove3D,
-    targetCategoryId: 'home_cleaning',
+    targetCategoryId: 'cat_cleaning',
+    subcategoryId: 'sub_cl_kitchen',
     defaultSubFilter: 'mini',
     quickPrice: 899,
+    imageUrl: '/assets/home-services/deep-cleaning.jpg',
   },
   {
     id: 'sc_sofa',
-    title: 'Sofa Cleaning',
+    title: 'Sofa & Carpet Clean',
     Icon3D: SofaClean3D,
-    targetCategoryId: 'home_cleaning',
+    targetCategoryId: 'cat_sofa',
+    subcategoryId: 'sub_sf_sofa',
     defaultSubFilter: 'mini',
-    quickPrice: 549,
+    quickPrice: 699,
+    imageUrl: '/assets/home-services/sofa-carpet-clean.jpg',
   },
   {
     id: 'sc_room',
     title: 'Book By Room',
     Icon3D: BedroomRoom3D,
-    targetCategoryId: 'home_cleaning',
+    targetCategoryId: 'cat_cleaning',
+    subcategoryId: 'sub_cl_full',
     defaultSubFilter: 'book_room',
     quickPrice: 699,
+    imageUrl: '/assets/home-services/deep-cleaning.jpg',
   },
 ];
 
@@ -207,73 +222,84 @@ export const INSTANT_EXPERT_OPTIONS: SubCategoryOption[] = [
     id: 'exp_plumbing',
     title: 'Plumbing',
     Icon3D: PlumbingWrench3D,
-    targetCategoryId: 'plumbing_electric',
+    targetCategoryId: 'cat_plumbing',
     etaMinutes: 15,
     quickPrice: 149,
     summaryText: 'Tap repair, flush valve & leak fix',
+    imageUrl: '/assets/home-services/plumbing-repair.jpg',
   },
   {
     id: 'exp_electrician',
     title: 'Electrician',
     Icon3D: ElectricianTool3D,
-    targetCategoryId: 'plumbing_electric',
+    targetCategoryId: 'cat_electrical',
     etaMinutes: 15,
-    quickPrice: 48,
-    summaryText: 'Book an Electrician • Switchboard & fan check',
+    quickPrice: 149,
+    summaryText: 'Switchboard, fan & MCB diagnostics',
+    imageUrl: '/assets/home-services/electrical-repair.jpg',
   },
   {
     id: 'exp_carpentry',
     title: 'Carpentry',
     Icon3D: DrillCarpentry3D,
-    targetCategoryId: 'plumbing_electric',
+    targetCategoryId: 'cat_carpentry',
     etaMinutes: 15,
-    quickPrice: 199,
+    quickPrice: 299,
     summaryText: 'Door handle, hinge & wardrobe repair',
+    imageUrl: '/assets/home-services/carpentry-repair.jpg',
   },
   {
     id: 'exp_appliance',
     title: 'Appliance Repair',
     Icon3D: ApplianceCombo3D,
-    targetCategoryId: 'ac_geyser',
+    targetCategoryId: 'cat_appliance',
     etaMinutes: 15,
     quickPrice: 249,
-    summaryText: 'Washing machine, fridge & RO inspection',
+    summaryText: 'Washing machine, geyser & RO inspection',
+    imageUrl: '/assets/home-services/appliance-repair.jpg',
   },
   {
     id: 'exp_ac',
     title: 'AC Services',
     Icon3D: AcUnit3D,
-    targetCategoryId: 'ac_geyser',
+    targetCategoryId: 'cat_ac',
     etaMinutes: 15,
     quickPrice: 399,
     summaryText: 'Split AC foam jet service & gas check',
+    imageUrl: '/assets/home-services/ac-service.jpg',
   },
   {
     id: 'exp_bath',
     title: 'Bathroom Cleaning',
     Icon3D: BathroomDroplet3D,
-    targetCategoryId: 'home_cleaning',
+    targetCategoryId: 'cat_cleaning',
+    subcategoryId: 'sub_cl_bath',
     etaMinutes: 15,
     quickPrice: 449,
     summaryText: 'Hard-water stain removal & grouting scrub',
+    imageUrl: '/assets/home-services/deep-cleaning.jpg',
   },
   {
     id: 'exp_sofa',
     title: 'Sofa Cleaning',
     Icon3D: SofaClean3D,
-    targetCategoryId: 'home_cleaning',
+    targetCategoryId: 'cat_sofa',
+    subcategoryId: 'sub_sf_sofa',
     etaMinutes: 15,
-    quickPrice: 549,
+    quickPrice: 699,
     summaryText: 'Vacuum extraction & fabric shampooing',
+    imageUrl: '/assets/home-services/sofa-carpet-clean.jpg',
   },
   {
     id: 'exp_kitchen',
     title: 'Kitchen Cleaning',
     Icon3D: KitchenStove3D,
-    targetCategoryId: 'home_cleaning',
+    targetCategoryId: 'cat_cleaning',
+    subcategoryId: 'sub_cl_kitchen',
     etaMinutes: 15,
     quickPrice: 899,
     summaryText: 'Chimney degreasing & hob sanitization',
+    imageUrl: '/assets/home-services/deep-cleaning.jpg',
   },
 ];
 
@@ -481,51 +507,46 @@ export const INITIAL_CART_ITEMS: CartServiceItem[] = [
     title: 'Electrician Service',
     subtitle: '15-min doorstep arrival',
     category: 'electrical',
-    price: 48,
+    price: 149,
     quantity: 1,
     bullets: ['Book an Electrician', 'Inspection, switchboard & MCB diagnostics'],
     Icon3D: ElectricianTool3D,
+    imageUrl: '/assets/home-services/electrical-repair.jpg',
   },
 ];
 
 export const INITIAL_BOOKINGS: ServiceBookingRecord[] = [
   {
     id: 'SRV-8412',
-    title: 'Geyser & AC Seasonal Checkup',
+    title: 'AC No-Cooling & Water Leak Inspection',
     dateStr: 'Today',
-    slotStr: '04:00 PM – 05:00 PM',
-    amount: 349,
+    slotStr: '03:00 PM – 05:00 PM',
+    amount: 353,
     status: 'Scheduled',
     itemsCount: 1,
+    imageUrl: '/assets/home-services/ac-service.jpg',
   },
   {
     id: 'SRV-7904',
     title: 'Bathroom Deep Scrubbing (Mini)',
     dateStr: '24 Nov 2026',
     slotStr: '10:00 AM – 11:00 AM',
-    amount: 449,
+    amount: 477,
     status: 'Completed',
     promoApplied: 'NEWCLEAN10',
     itemsCount: 1,
+    imageUrl: '/assets/home-services/deep-cleaning.jpg',
   },
 ];
 
-export function getServiceCategoryIcon3D(
-  cat: 'plumbing' | 'electrical' | 'carpentry' | 'appliance' | 'cleaning'
-): React.FC<Icon3DProps> {
-  switch (cat) {
-    case 'plumbing':
-      return PlumbingWrench3D;
-    case 'electrical':
-      return MeterRecharge3D;
-    case 'carpentry':
-      return CarpentryHammer3D;
-    case 'appliance':
-      return ApplianceCombo3D;
-    case 'cleaning':
-    default:
-      return HomeCleanBucket3D;
-  }
+export function getServiceCategoryIcon3D(cat: string): React.FC<Icon3DProps> {
+  const key = cat.toLowerCase();
+  if (key.includes('plumb') || key.includes('instant')) return PlumbingWrench3D;
+  if (key.includes('elect')) return MeterRecharge3D;
+  if (key.includes('carp')) return CarpentryHammer3D;
+  if (key.includes('app')) return ApplianceCombo3D;
+  if (key.includes('ac')) return AcUnit3D;
+  return HomeCleanBucket3D;
 }
 
 export function createServiceBookingRecord(bookingData: {
@@ -537,6 +558,7 @@ export function createServiceBookingRecord(bookingData: {
   amount?: number;
   promoApplied?: string;
   itemsCount?: number;
+  imageUrl?: string;
 }): ServiceBookingRecord {
   return {
     id: bookingData.bookingId || `SRV-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -547,6 +569,7 @@ export function createServiceBookingRecord(bookingData: {
     status: 'Scheduled',
     promoApplied: bookingData.promoApplied,
     itemsCount: bookingData.itemsCount ?? 1,
+    imageUrl: bookingData.imageUrl,
   };
 }
 

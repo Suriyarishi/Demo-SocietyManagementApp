@@ -88,6 +88,7 @@ export const ServiceCartView: React.FC<ServiceCartViewProps> = ({
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-start gap-3 min-w-0 flex-1">
                         <ServiceImageThumb
+                          src={item.imageUrl}
                           hint={`${item.category} ${item.title}`}
                           alt={item.title}
                           className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"

@@ -64,7 +64,8 @@ export const ServiceSubCategorySheet: React.FC<ServiceSubCategorySheetProps> = (
             className="p-2 rounded-2xl bg-slate-50/90 hover:bg-[#E8FBF0]/60 dark:bg-white/[0.04] dark:hover:bg-[#0A2E18]/50 border border-slate-200/70 hover:border-[#04BB49]/50 dark:border-white/10 flex flex-col items-center justify-between gap-2 text-center transition-all press-scale min-h-[112px]"
           >
             <ServiceImageThumb
-              hint={`${opt.title} ${opt.targetCategoryId}`}
+              src={opt.imageUrl}
+              hint={`${opt.targetCategoryId} ${opt.title}`}
               alt={opt.title}
               className="w-full aspect-[4/3] rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200/50 dark:border-white/10 overflow-hidden"
               fallback={<Icon3D size={28} />}

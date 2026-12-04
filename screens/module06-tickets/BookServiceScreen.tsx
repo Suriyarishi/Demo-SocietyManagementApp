@@ -10,7 +10,7 @@ import {
 import { Button, Input } from '../../components/UIComponents';
 import { PromoTicket3D } from './home-services/HomeServices3DIcons';
 import { getServiceCategoryIcon3D, type CartServiceItem } from './home-services/homeServicesData';
-import { ServiceImageThumb } from './home-services/ServiceImageThumb';
+import { ServiceImageThumb, resolveServiceImageUrl } from './home-services/ServiceImageThumb';
 import { ServicePaymentPage, type ServicePaymentResult } from './home-services/ServicePaymentPage';
 import { useOptionalHomeServices } from './home-services/HomeServicesContext';
 import type { ExpressServiceItem } from './ExpressServicesScreen';
@@ -90,6 +90,10 @@ export const BookServiceScreen: React.FC<BookServiceScreenProps> = ({
   const displayDate =
     selectedDate === 'today' ? 'Today' : selectedDate === 'tomorrow' ? 'Tomorrow' : 'Day After';
 
+  const bookingImageUrl =
+    (hasCartList ? checkoutItems[0]?.imageUrl : service.imageUrl) ||
+    resolveServiceImageUrl(`${service.category} ${displayTitle}`);
+
   const handlePaymentComplete = (paymentRes: ServicePaymentResult) => {
     const nowIso = new Date().toISOString();
     if (ctx) {
@@ -151,6 +155,7 @@ export const BookServiceScreen: React.FC<BookServiceScreenProps> = ({
       promoApplied: activePromoRule ? normalizedPromo : undefined,
       amount: finalPayable,
       itemsCount: hasCartList ? checkoutItems.length : 1,
+      imageUrl: bookingImageUrl,
       bookingId: sessionBookingRef,
       paymentId: paymentRes.paymentId,
       paymentMethod: paymentRes.paymentMethod,
@@ -204,6 +209,7 @@ export const BookServiceScreen: React.FC<BookServiceScreenProps> = ({
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-3 min-w-0">
                 <ServiceImageThumb
+                  src={bookingImageUrl}
                   hint={`${service.category} ${displayTitle}`}
                   alt={displayTitle}
                   className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"

@@ -71,6 +71,7 @@ export interface ServiceCategoryRecord {
   category_name: string;
   category_description?: string;
   category_icon_key?: string;
+  image_url?: string;
   display_order: number;
   is_active: boolean;
   /** True for optional operator catalogue groups (Rental/Legal, Festive, Instant) */
@@ -89,6 +90,7 @@ export interface ServiceSubcategoryRecord {
   category_id: string;
   subcategory_name: string;
   description?: string;
+  image_url?: string;
   is_active: boolean;
   display_order: number;
 }
@@ -100,6 +102,7 @@ export interface ServiceCatalogueRecord {
   subcategory_id: string;
   service_name: string;
   service_description: string;
+  image_url?: string;
   included_items: string[];
   excluded_items: string[];
   estimated_duration_minutes?: number;

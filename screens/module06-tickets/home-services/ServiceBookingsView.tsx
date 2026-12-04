@@ -97,6 +97,7 @@ export const ServiceBookingsView: React.FC<ServiceBookingsViewProps> = ({
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
                       <ServiceImageThumb
+                        src={bk.imageUrl}
                         hint={bk.title}
                         alt={bk.title}
                         className="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"

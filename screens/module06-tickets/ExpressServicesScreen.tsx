@@ -43,7 +43,11 @@ import { ServiceCatalogView } from './home-services/ServiceCatalogView';
 import { ServiceCartView } from './home-services/ServiceCartView';
 import { ServiceBookingsView } from './home-services/ServiceBookingsView';
 import { PhoneBottomSheet } from './home-services/PhoneBottomSheet';
-import { ServiceImageThumb, SERVICE_IMAGE_URLS } from './home-services/ServiceImageThumb';
+import {
+  ServiceImageThumb,
+  SERVICE_IMAGE_URLS,
+  resolveServiceImageUrl,
+} from './home-services/ServiceImageThumb';
 import {
   HomeServicesProvider,
   useOptionalHomeServices,
@@ -67,6 +71,7 @@ export interface ExpressServiceItem {
   rating: number;
   jobsCompleted: number;
   description: string;
+  imageUrl?: string;
 }
 
 export const EXPRESS_CATALOG: ExpressServiceItem[] = [
@@ -239,7 +244,13 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
   const [activeSheet, setActiveSheet] = useState<
     'instant' | 'cleaning' | 'all_categories' | 'alerts' | 'role' | null
   >(null);
-  const [catalogConfig, setCatalogConfig] = useState<{ title: string; propertyFilter: string }>({
+  const [catalogConfig, setCatalogConfig] = useState<{
+    categoryId: string;
+    title: string;
+    subcategoryId?: string;
+    propertyFilter: string;
+  }>({
+    categoryId: 'cat_cleaning',
     title: 'Full House Cleaning',
     propertyFilter: 'all',
   });
@@ -335,17 +346,25 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
     showToast(`Promo ${code} copied & applied for checkout`);
   };
 
+  const openCategoryCatalog = (
+    categoryId: string,
+    title: string,
+    subcategoryId?: string,
+    propertyFilter = 'all'
+  ) => {
+    setActiveSheet(null);
+    setCatalogConfig({ categoryId, title, subcategoryId, propertyFilter });
+    setActiveView('catalog');
+  };
+
   const handleSelectDomainService = (srv: ServiceCatalogueRecord) => {
-    onSelectService({
-      id: srv.service_id,
-      title: srv.service_name,
-      category: mapDomainCategoryToExpress(srv.category_id),
-      price: srv.base_price && srv.base_price > 0 ? srv.base_price : srv.inspection_fee ?? 199,
-      etaMinutes: srv.category_id === 'grp_instant' ? 15 : Math.min(45, srv.estimated_duration_minutes ?? 30),
-      rating: srv.rating ?? 4.8,
-      jobsCompleted: 210,
-      description: srv.service_description,
-    });
+    const matchedCat = activeSocietyCategories.find((c) => c.category_id === srv.category_id);
+    openCategoryCatalog(
+      srv.category_id,
+      matchedCat?.category_name || srv.service_name,
+      srv.subcategory_id,
+      'all'
+    );
   };
 
   const handleAddOrIncrementPlan = (plan: PackageTierPlan) => {
@@ -366,10 +385,56 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
           price: plan.price,
           quantity: 1,
           bullets: plan.bullets.slice(0, 2),
+          imageUrl: plan.imageUrl || SERVICE_IMAGE_URLS.cleaning,
         },
       ];
     });
     showToast(`Added ${plan.tierName} plan to My Cart`);
+  };
+
+  const handleAddOrIncrementService = (srv: ServiceCatalogueRecord) => {
+    const unitPrice =
+      srv.base_price && srv.base_price > 0
+        ? srv.base_price
+        : srv.inspection_fee && srv.inspection_fee > 0
+        ? srv.inspection_fee
+        : 199;
+    const priceTag =
+      srv.pricing_type === 'FIXED'
+        ? 'Fixed Rate'
+        : srv.pricing_type === 'INSPECTION_REQUIRED'
+        ? 'Inspection Visit'
+        : srv.pricing_type === 'STARTING_FROM'
+        ? 'Starting Package'
+        : 'Custom Quote';
+    const resolvedImg =
+      srv.image_url || resolveServiceImageUrl(`${srv.category_id} ${srv.service_name}`);
+
+    setCartItems((prev) => {
+      const existing = prev.find((item) => item.id === srv.service_id);
+      if (existing) {
+        return prev.map((item) =>
+          item.id === srv.service_id ? { ...item, quantity: item.quantity + 1 } : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          id: srv.service_id,
+          title: srv.service_name,
+          subtitle: `${priceTag} • ${srv.estimated_duration_minutes} mins`,
+          category: mapDomainCategoryToExpress(srv.category_id),
+          price: unitPrice,
+          quantity: 1,
+          bullets: (srv.included_items && srv.included_items.length > 0
+            ? srv.included_items
+            : [srv.service_description]
+          ).slice(0, 2),
+          imageUrl: resolvedImg,
+        },
+      ];
+    });
+    showToast(`Added ${srv.service_name} to My Cart`);
   };
 
   const handleDecrementPlan = (planId: string) => {
@@ -384,16 +449,23 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
 
   const handleAddSubOptionToCartOrCatalog = (opt: SubCategoryOption) => {
     setActiveSheet(null);
-    if (opt.targetCategoryId === 'home_cleaning') {
-      setCatalogConfig({
-        title: opt.title,
-        propertyFilter: opt.defaultSubFilter || 'all',
-      });
-      setActiveView('catalog');
+    if (!opt.quickPrice || opt.targetCategoryId === 'home_cleaning') {
+      const targetCat =
+        opt.targetCategoryId === 'home_cleaning' ? 'cat_cleaning' : opt.targetCategoryId;
+      const targetTitle =
+        targetCat === 'cat_sofa' ? 'Sofa & Carpet Clean' : opt.title;
+      openCategoryCatalog(
+        targetCat,
+        targetTitle,
+        opt.subcategoryId,
+        opt.defaultSubFilter || 'all'
+      );
       return;
     }
 
     const cartId = `cart_${opt.id}`;
+    const resolvedImg =
+      opt.imageUrl || resolveServiceImageUrl(`${opt.targetCategoryId} ${opt.title}`);
     setCartItems((prev) => {
       const exists = prev.find((i) => i.id === cartId);
       if (exists) return prev;
@@ -403,18 +475,12 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
           id: cartId,
           title: `${opt.title} Service`,
           subtitle: `${opt.etaMinutes || 15}-min doorstep arrival`,
-          category:
-            opt.id.includes('elec')
-              ? 'electrical'
-              : opt.id.includes('carp')
-              ? 'carpentry'
-              : opt.id.includes('app') || opt.id.includes('ac')
-              ? 'appliance'
-              : 'plumbing',
+          category: mapDomainCategoryToExpress(opt.targetCategoryId),
           price: opt.quickPrice ?? 149,
           quantity: 1,
           bullets: [opt.summaryText || `Book ${opt.title} specialist`, '30-day rework warranty'],
           Icon3D: opt.Icon3D,
+          imageUrl: resolvedImg,
         },
       ];
     });
@@ -432,8 +498,7 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
       setActiveSheet('instant');
       return;
     }
-    setCatalogConfig({ title: cat.category_name, propertyFilter: 'all' });
-    setActiveView('catalog');
+    openCategoryCatalog(cat.category_id, cat.category_name);
   };
 
   const handleTriggerCheckout = (checkoutItems: CartServiceItem[]) => {
@@ -449,12 +514,13 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
           checkoutItems.length > 1
             ? `${first.title} + ${checkoutItems.length - 1} more`
             : first.title,
-        category: first.category,
+        category: mapDomainCategoryToExpress(first.category),
         price: checkoutItems.reduce((s, i) => s + i.price * i.quantity, 0),
         etaMinutes: 15,
         rating: 4.9,
         jobsCompleted: 320,
         description: first.bullets[0] || first.subtitle,
+        imageUrl: first.imageUrl || resolveServiceImageUrl(`${first.category} ${first.title}`),
       });
     }
   };
@@ -464,7 +530,9 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
   if (activeView === 'catalog') {
     return (
       <ServiceCatalogView
+        categoryId={catalogConfig.categoryId}
         categoryTitle={catalogConfig.title}
+        initialSubcategoryId={catalogConfig.subcategoryId}
         initialPropertyFilter={catalogConfig.propertyFilter}
         unitLabel={residentProfile.flat_number || unitLabel}
         cartItems={cartItems}
@@ -472,6 +540,7 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
         onOpenCart={() => setActiveView('cart')}
         onAddOrIncrementPlan={handleAddOrIncrementPlan}
         onDecrementPlan={handleDecrementPlan}
+        onAddOrIncrementService={handleAddOrIncrementService}
         onCopyPromo={handleCopyPromo}
       />
     );
@@ -734,6 +803,7 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <ServiceImageThumb
+                        src={srv.image_url}
                         hint={`${srv.category_id} ${srv.service_name}`}
                         alt={srv.service_name}
                         className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"
@@ -878,10 +948,13 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
                     sub: '3h 45m • ★ 4.8',
                     price: 3379,
                     src: SERVICE_IMAGE_URLS.cleaning,
-                    onTap: () => {
-                      setCatalogConfig({ title: 'Full House Cleaning', propertyFilter: 'furnished_apt' });
-                      setActiveView('catalog');
-                    },
+                    onTap: () =>
+                      openCategoryCatalog(
+                        'cat_cleaning',
+                        'Home Cleaning',
+                        'sub_cl_full',
+                        'furnished_apt'
+                      ),
                   },
                   {
                     id: 'feat_ac',
@@ -889,17 +962,33 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
                     sub: '60 mins • ★ 4.9',
                     price: 549,
                     src: SERVICE_IMAGE_URLS.ac,
+                    onTap: () => openCategoryCatalog('cat_ac', 'AC Services', 'sub_ac_service'),
+                  },
+                  {
+                    id: 'feat_pest',
+                    title: 'Cockroach & Gel Control',
+                    sub: '45 mins • ★ 4.8',
+                    price: 799,
+                    src: SERVICE_IMAGE_URLS.pest,
+                    onTap: () => openCategoryCatalog('cat_pest', 'Pest Control', 'sub_ps_general'),
+                  },
+                  {
+                    id: 'feat_sofa',
+                    title: '3-Seater Sofa Shampoo',
+                    sub: '45 mins • ★ 4.8',
+                    price: 549,
+                    src: SERVICE_IMAGE_URLS.sofa,
                     onTap: () =>
-                      onSelectService({
-                        id: 'srv_ac_foam',
-                        title: 'Split AC Foam-Jet Deep Service',
-                        category: 'appliance',
-                        price: 549,
-                        etaMinutes: 30,
-                        rating: 4.9,
-                        jobsCompleted: 312,
-                        description: 'Anti-rust foam coil clean & high-pressure indoor blower wash.',
-                      }),
+                      openCategoryCatalog('cat_sofa', 'Sofa & Carpet Clean', 'sub_sf_sofa'),
+                  },
+                  {
+                    id: 'feat_paint',
+                    title: '1-BHK & Wall Painting',
+                    sub: '1 day • ★ 4.8',
+                    price: 2499,
+                    src: SERVICE_IMAGE_URLS.painting,
+                    onTap: () =>
+                      openCategoryCatalog('cat_painting', 'Home Painting', 'sub_pt_interior'),
                   },
                   {
                     id: 'feat_plumb',
@@ -907,15 +996,7 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
                     sub: '15m Express • ★ 4.9',
                     price: 149,
                     src: SERVICE_IMAGE_URLS.plumbing,
-                    onTap: () => onSelectService(EXPRESS_CATALOG[0]),
-                  },
-                  {
-                    id: 'feat_carp',
-                    title: 'Smart Lock & Hinges',
-                    sub: '20m Express • ★ 4.9',
-                    price: 299,
-                    src: SERVICE_IMAGE_URLS.carpentry,
-                    onTap: () => onSelectService(EXPRESS_CATALOG[2]),
+                    onTap: () => openCategoryCatalog('cat_plumbing', 'Plumbing', 'sub_pl_taps'),
                   },
                 ].map((card) => (
                   <button
@@ -1016,10 +1097,7 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
                 </h2>
                 <button
                   type="button"
-                  onClick={() => {
-                    setCatalogConfig({ title: 'Full House Cleaning', propertyFilter: 'all' });
-                    setActiveView('catalog');
-                  }}
+                  onClick={() => openCategoryCatalog('cat_cleaning', 'Full House Cleaning')}
                   className="text-xs font-bold text-[#038334] dark:text-[#0ECD5A] flex items-center gap-0.5"
                 >
                   <span>Deep Cleaning</span>
@@ -1202,9 +1280,13 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
                   className="p-3 rounded-2xl bg-slate-50/90 hover:bg-[#E8FBF0]/60 dark:bg-white/[0.04] dark:hover:bg-[#0A2E18]/40 border border-slate-200/70 dark:border-white/10 flex items-center justify-between gap-3 text-left press-scale"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200/60 dark:border-white/10 flex items-center justify-center shrink-0">
-                      <Icon3D size={26} />
-                    </div>
+                    <ServiceImageThumb
+                      src={cat.image_url}
+                      hint={cat.category_id}
+                      alt={cat.category_name}
+                      className="w-12 h-12 rounded-xl bg-white dark:bg-[#0F172A] border border-slate-200/70 dark:border-white/10 overflow-hidden shrink-0"
+                      fallback={<Icon3D size={24} />}
+                    />
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">

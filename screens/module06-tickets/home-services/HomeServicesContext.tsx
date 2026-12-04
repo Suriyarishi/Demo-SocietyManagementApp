@@ -45,7 +45,7 @@ import {
   transitionBookingRecord,
 } from './serviceEngine';
 
-const STORE_STORAGE_KEY = 'huntlockdoor_services_module_v1';
+const STORE_STORAGE_KEY = 'huntlockdoor_services_module_v2';
 
 interface HomeServicesStoreSnapshot {
   actorRole: ServiceActorRole;
