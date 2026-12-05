@@ -25,7 +25,7 @@ export interface IntercomContact {
   priority: 'high' | 'normal';
 }
 
-const INTERCOM_CONTACTS: IntercomContact[] = [
+export const INTERCOM_CONTACTS: IntercomContact[] = [
   {
     id: 'int_01',
     title: 'Gate 1 Security Kiosk (Main Gate)',

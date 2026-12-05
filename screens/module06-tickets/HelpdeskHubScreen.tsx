@@ -37,6 +37,7 @@ interface HelpdeskHubScreenProps {
   onRaiseTicket: () => void;
   onSelectTicket: (ticket: MaintenanceTicket) => void;
   onOpenExpressServices: () => void;
+  onOpenSearch?: () => void;
 }
 
 export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
@@ -45,6 +46,7 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
   onRaiseTicket,
   onSelectTicket,
   onOpenExpressServices,
+  onOpenSearch,
 }) => {
   const [scopeTab, setScopeTab] = useState<'personal' | 'common' | 'all'>('personal');
   const [statusFilter, setStatusFilter] = useState<string>('all');
@@ -113,14 +115,27 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenExpressServices}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill text-xs font-bold text-cobalt-600 dark:text-cobalt-400 hover:scale-105 transition-all press-scale shadow-sm shrink-0"
-          >
-            <CleaningSparkle3D size={16} />
-            <span className="text-[11px]">Home Services</span>
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {onOpenSearch && (
+              <button
+                type="button"
+                onClick={onOpenSearch}
+                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-[#E8FBF0] dark:bg-obsidian-800 dark:hover:bg-[#0A2E18] border border-slate-200 dark:border-obsidian-700 flex items-center justify-center press-scale shrink-0"
+                title="Search tickets & services"
+                aria-label="Search Helpdesk"
+              >
+                <SearchOrb3D size={16} />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onOpenExpressServices}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill text-xs font-bold text-cobalt-600 dark:text-cobalt-400 hover:scale-105 transition-all press-scale shadow-sm shrink-0"
+            >
+              <CleaningSparkle3D size={16} />
+              <span className="text-[11px]">Home Services</span>
+            </button>
+          </div>
         </div>
 
         {/* ========================================================

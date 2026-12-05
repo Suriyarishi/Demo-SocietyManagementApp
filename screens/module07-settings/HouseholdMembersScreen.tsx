@@ -37,6 +37,39 @@ export interface ResidentVehicle {
   fastagSyncStatus: 'synced' | 'pending';
 }
 
+export const INITIAL_HOUSEHOLD_MEMBERS: FamilyMember[] = [
+  {
+    id: 'mem_01',
+    name: 'Suriya K',
+    relation: 'Self (Primary Owner)',
+    phone: '+91 98765 43210',
+    role: 'Admin',
+    avatarInitials: 'SK',
+    hasAppAccess: true,
+    canApproveGuests: true,
+  },
+  {
+    id: 'mem_02',
+    name: 'Pooja Suriya',
+    relation: 'Spouse',
+    phone: '+91 98450 11223',
+    role: 'Co-Resident',
+    avatarInitials: 'PS',
+    hasAppAccess: true,
+    canApproveGuests: true,
+  },
+  {
+    id: 'mem_03',
+    name: 'Aarav Suriya',
+    relation: 'Child (Minor)',
+    phone: 'No phone registered',
+    role: 'Minor Dependent',
+    avatarInitials: 'AS',
+    hasAppAccess: false,
+    canApproveGuests: false,
+  },
+];
+
 interface HouseholdMembersScreenProps {
   onBack: () => void;
 }
@@ -46,38 +79,7 @@ export const HouseholdMembersScreen: React.FC<HouseholdMembersScreenProps> = ({ 
   const [toastMsg, setToastMsg] = useState<string>('');
 
   // Sample Household Members
-  const [members, setMembers] = useState<FamilyMember[]>([
-    {
-      id: 'mem_01',
-      name: 'Suriya K',
-      relation: 'Self (Primary Owner)',
-      phone: '+91 98765 43210',
-      role: 'Admin',
-      avatarInitials: 'SK',
-      hasAppAccess: true,
-      canApproveGuests: true,
-    },
-    {
-      id: 'mem_02',
-      name: 'Pooja Suriya',
-      relation: 'Spouse',
-      phone: '+91 98450 11223',
-      role: 'Co-Resident',
-      avatarInitials: 'PS',
-      hasAppAccess: true,
-      canApproveGuests: true,
-    },
-    {
-      id: 'mem_03',
-      name: 'Aarav Suriya',
-      relation: 'Child (Minor)',
-      phone: 'No phone registered',
-      role: 'Minor Dependent',
-      avatarInitials: 'AS',
-      hasAppAccess: false,
-      canApproveGuests: false,
-    },
-  ]);
+  const [members, setMembers] = useState<FamilyMember[]>(INITIAL_HOUSEHOLD_MEMBERS);
 
   // Sample Vehicles
   const [vehicles, setVehicles] = useState<ResidentVehicle[]>([

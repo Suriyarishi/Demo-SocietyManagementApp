@@ -72,7 +72,7 @@ export interface BookingEntity {
   category: string;
 }
 
-const INITIAL_AMENITIES: AmenityItem[] = [
+export const INITIAL_AMENITIES: AmenityItem[] = [
   {
     id: 'amn_badminton',
     name: 'Synthetic Badminton Courts (1 & 2)',
@@ -192,7 +192,7 @@ const INITIAL_AMENITIES: AmenityItem[] = [
   },
 ];
 
-const INITIAL_CLASSES: ClassItem[] = [
+export const INITIAL_CLASSES: ClassItem[] = [
   {
     id: 'cls_yoga',
     title: 'Morning Hatha Yoga & Pranayama',

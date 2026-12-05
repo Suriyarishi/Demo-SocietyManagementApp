@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   AlertTriangle,
@@ -137,6 +137,13 @@ export const EXPRESS_CATALOG: ExpressServiceItem[] = [
   },
 ];
 
+export interface ExpressCatalogTarget {
+  categoryId: string;
+  title: string;
+  subcategoryId?: string;
+  propertyFilter?: string;
+}
+
 interface ExpressServicesScreenProps {
   onBack: () => void;
   onSelectService: (service: ExpressServiceItem) => void;
@@ -148,6 +155,7 @@ interface ExpressServicesScreenProps {
   onOpenFlatSwitcher?: () => void;
   onOpenHelpdesk?: () => void;
   onOpenGateHub?: () => void;
+  initialCatalogTarget?: ExpressCatalogTarget | null;
 }
 
 const ROLE_OPTIONS: { id: ServiceActorRole; label: string; desc: string }[] = [
@@ -209,6 +217,7 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
   onOpenFlatSwitcher,
   onOpenHelpdesk,
   onOpenGateHub,
+  initialCatalogTarget = null,
 }) => {
   const ctx = useOptionalHomeServices();
   if (!ctx) return null;
@@ -240,7 +249,9 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
     else setInternalCart(next);
   };
 
-  const [activeView, setActiveView] = useState<'hub' | 'catalog' | 'cart' | 'bookings'>('hub');
+  const [activeView, setActiveView] = useState<'hub' | 'catalog' | 'cart' | 'bookings'>(
+    initialCatalogTarget ? 'catalog' : 'hub'
+  );
   const [activeSheet, setActiveSheet] = useState<
     'instant' | 'cleaning' | 'all_categories' | 'alerts' | 'role' | null
   >(null);
@@ -250,10 +261,23 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
     subcategoryId?: string;
     propertyFilter: string;
   }>({
-    categoryId: 'cat_cleaning',
-    title: 'Full House Cleaning',
-    propertyFilter: 'all',
+    categoryId: initialCatalogTarget?.categoryId || 'cat_cleaning',
+    title: initialCatalogTarget?.title || 'Full House Cleaning',
+    subcategoryId: initialCatalogTarget?.subcategoryId,
+    propertyFilter: initialCatalogTarget?.propertyFilter || 'all',
   });
+
+  useEffect(() => {
+    if (initialCatalogTarget) {
+      setCatalogConfig({
+        categoryId: initialCatalogTarget.categoryId,
+        title: initialCatalogTarget.title,
+        subcategoryId: initialCatalogTarget.subcategoryId,
+        propertyFilter: initialCatalogTarget.propertyFilter || 'all',
+      });
+      setActiveView('catalog');
+    }
+  }, [initialCatalogTarget]);
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [appliedPromo, setAppliedPromo] = useState<string>('');

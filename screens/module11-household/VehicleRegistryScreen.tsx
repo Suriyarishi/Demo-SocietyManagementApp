@@ -24,31 +24,33 @@ export interface ResidentVehicleItem {
   barrierSync: boolean;
 }
 
+export const INITIAL_VEHICLES: ResidentVehicleItem[] = [
+  {
+    id: 'veh_01',
+    plateNumber: 'KA-05-MQ-3819',
+    type: 'Car (4W)',
+    model: 'Tata Nexon EV (Dark Edition)',
+    parkingSlot: 'Basement 1 - Slot #B1-142',
+    rfidTag: 'RFID-FASTAG-984210',
+    barrierSync: true,
+  },
+  {
+    id: 'veh_02',
+    plateNumber: 'KA-03-JJ-8210',
+    type: 'Bike (2W)',
+    model: 'Ather 450X (Gen 3 White)',
+    parkingSlot: 'Basement 1 - Slot #2W-88',
+    rfidTag: 'RFID-BARRIER-33120',
+    barrierSync: true,
+  },
+];
+
 interface VehicleRegistryScreenProps {
   onBack: () => void;
 }
 
 export const VehicleRegistryScreen: React.FC<VehicleRegistryScreenProps> = ({ onBack }) => {
-  const [vehicles, setVehicles] = useState<ResidentVehicleItem[]>([
-    {
-      id: 'veh_01',
-      plateNumber: 'KA-05-MQ-3819',
-      type: 'Car (4W)',
-      model: 'Tata Nexon EV (Dark Edition)',
-      parkingSlot: 'Basement 1 - Slot #B1-142',
-      rfidTag: 'RFID-FASTAG-984210',
-      barrierSync: true,
-    },
-    {
-      id: 'veh_02',
-      plateNumber: 'KA-03-JJ-8210',
-      type: 'Bike (2W)',
-      model: 'Ather 450X (Gen 3 White)',
-      parkingSlot: 'Basement 1 - Slot #2W-88',
-      rfidTag: 'RFID-BARRIER-33120',
-      barrierSync: true,
-    },
-  ]);
+  const [vehicles, setVehicles] = useState<ResidentVehicleItem[]>(INITIAL_VEHICLES);
 
   const [guestPassesRemaining, setGuestPassesRemaining] = useState<number>(2);
   const [showAddModal, setShowAddModal] = useState<boolean>(false);

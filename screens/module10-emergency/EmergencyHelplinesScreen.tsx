@@ -28,7 +28,7 @@ export interface HelplineItem {
   priority: 'high' | 'normal';
 }
 
-const HELPLINES: HelplineItem[] = [
+export const HELPLINES: HelplineItem[] = [
   {
     id: 'hl_01',
     name: 'Manipal Hospital Whitefield (Trauma & ICU)',

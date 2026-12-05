@@ -38,19 +38,23 @@ export interface TicketFormData {
 interface CreateTicketScreenProps {
   onBack: () => void;
   defaultLocation?: string;
+  initialDescription?: string;
   onSubmitTicket: (data: TicketFormData) => void;
 }
 
 export const CreateTicketScreen: React.FC<CreateTicketScreenProps> = ({
   onBack,
   defaultLocation = 'TOWER-10-G003',
+  initialDescription,
   onSubmitTicket,
 }) => {
   const [scope, setScope] = useState<TicketScope>('personal');
   const [category, setCategory] = useState<TicketCategory>('plumbing');
   const [location, setLocation] = useState<string>(defaultLocation);
   const [description, setDescription] = useState<string>(
-    'Water leakage near the master bathroom inlet valve. Please send a plumber to inspect and replace the washer.'
+    initialDescription && initialDescription.trim().length > 0
+      ? initialDescription.trim()
+      : 'Water leakage near the master bathroom inlet valve. Please send a plumber to inspect and replace the washer.'
   );
   const [descriptionError, setDescriptionError] = useState<string>('');
   const [isUrgent, setIsUrgent] = useState<boolean>(false);

@@ -19,7 +19,7 @@ export interface DirectoryStaffItem extends DomesticStaffMember {
   verifiedBadge?: string;
 }
 
-const DIRECTORY_CATEGORIES = [
+export const DIRECTORY_CATEGORIES = [
   { id: 'cat_cook', name: 'Cook', count: 9, icon: '👨‍🍳' },
   { id: 'cat_maid', name: 'Maid', count: 706, icon: '🧹' },
   { id: 'cat_car_cleaner', name: 'Car Cleaner', count: 16, icon: '🚗' },
@@ -40,7 +40,7 @@ const DIRECTORY_CATEGORIES = [
   { id: 'cat_newspaper', name: 'Newspaper', count: 1, icon: '🗞️' },
 ];
 
-const DIRECTORY_STAFF_CARDS: DirectoryStaffItem[] = [
+export const DIRECTORY_STAFF_CARDS: DirectoryStaffItem[] = [
   // Cooks
   {
     id: 'dir_cook_01',

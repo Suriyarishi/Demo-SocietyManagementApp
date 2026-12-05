@@ -1,236 +1,425 @@
-import React, { useState } from 'react';
+import React, { useDeferredValue, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ChevronRight, Mic, Sparkles, X } from 'lucide-react';
+import { useOptionalHomeServices } from '../module06-tickets/home-services/HomeServicesContext';
+import type { ServiceBookingRecord } from '../module06-tickets/home-services/homeServicesData';
+import type { MaintenanceTicket } from '../module06-tickets/ticketData';
+import type { MarketplaceItem } from '../module09-marketplace/MarketplaceHubScreen';
+import type { FlatEntity } from './MultiFlatSelectorSheet';
+import { PhoneBottomSheet } from '../module06-tickets/home-services/PhoneBottomSheet';
+import { SearchEmptyState } from './search/SearchEmptyState';
+import { SearchEntityIcon3D } from './search/SearchModule3DGraphics';
+import { SearchPreLaunchpad } from './search/SearchPreLaunchpad';
+import { SearchResultCard } from './search/SearchResultCard';
 import {
-  ArrowLeft,
-  Search,
-  User,
-  Package,
-  Bell,
-  PhoneCall,
-  Wrench,
-  ChevronRight,
-  Clock,
-  X
-} from 'lucide-react';
-import { Badge } from '../../components/UIComponents';
+  buildSmartQuickActions,
+  clearAllRecentSearches,
+  executeUniversalSearch,
+  loadRecentSearches,
+  removeRecentSearch,
+  saveRecentSearch,
+} from './search/searchEngine';
+import { buildUnifiedSearchRegistry } from './search/searchRegistry';
+import { VOICE_PROMPT_PRESETS } from './search/searchSynonyms';
+import {
+  SEARCH_SCOPE_TABS,
+  type RankedSearchResult,
+  type SearchNavigationAction,
+  type SearchScope,
+} from './search/searchTypes';
 
-interface SearchResultItem {
+export interface LegacySearchResultItem {
   id: string;
-  category: 'visitor' | 'staff' | 'notice' | 'contact' | 'ticket';
+  category: string;
   title: string;
   subtitle: string;
-  badgeText: string;
-  badgeVariant: 'emerald' | 'cobalt' | 'amber' | 'crimson' | 'neutral';
   actionLabel?: string;
-  actionPayload?: string;
 }
-
-const SEARCH_DATABASE: SearchResultItem[] = [
-  {
-    id: 'res_01',
-    category: 'visitor',
-    title: 'Swiggy Food Delivery',
-    subtitle: 'Expected at Gate 1 • Pre-approved',
-    badgeText: 'Gate Pass',
-    badgeVariant: 'emerald',
-    actionLabel: 'View PIN',
-  },
-  {
-    id: 'res_02',
-    category: 'staff',
-    title: 'Lakshmi R (Cook)',
-    subtitle: 'Inside Campus since 7:45 AM • Gate 2',
-    badgeText: 'Daily Help',
-    badgeVariant: 'cobalt',
-    actionLabel: 'Call',
-  },
-  {
-    id: 'res_03',
-    category: 'notice',
-    title: 'Scheduled Water Tank Cleaning',
-    subtitle: 'Tower 1 & 2 • Tomorrow 9:00 AM – 1:00 PM',
-    badgeText: 'Notice',
-    badgeVariant: 'amber',
-    actionLabel: 'Read',
-  },
-  {
-    id: 'res_04',
-    category: 'contact',
-    title: 'Main Gate Security Kiosk',
-    subtitle: '24x7 Emergency Guard Station • Gate 1',
-    badgeText: 'Helpline',
-    badgeVariant: 'crimson',
-    actionLabel: 'Dial',
-  },
-  {
-    id: 'res_05',
-    category: 'ticket',
-    title: 'Master Bathroom Geyser MCB Trip',
-    subtitle: 'Ticket #HNT-409 • Technician Assigned (Rajesh)',
-    badgeText: 'Helpdesk',
-    badgeVariant: 'neutral',
-    actionLabel: 'Track',
-  },
-  {
-    id: 'res_06',
-    category: 'staff',
-    title: 'Ramesh K (Personal Driver)',
-    subtitle: 'RFID Registered • Vehicle KA-04-MB-8291',
-    badgeText: 'Daily Help',
-    badgeVariant: 'cobalt',
-    actionLabel: 'Profile',
-  },
-];
 
 interface GlobalSearchScreenProps {
   onBack: () => void;
-  onSelectResult: (item: SearchResultItem) => void;
+  initialScope?: SearchScope;
+  activeFlat?: FlatEntity;
+  tickets?: MaintenanceTicket[];
+  marketplaceItems?: MarketplaceItem[];
+  serviceBookings?: ServiceBookingRecord[];
+  onNavigateAction?: (action: SearchNavigationAction, title: string) => void;
+  onSelectResult?: (item: LegacySearchResultItem) => void;
 }
 
 export const GlobalSearchScreen: React.FC<GlobalSearchScreenProps> = ({
   onBack,
+  initialScope = 'All',
+  activeFlat,
+  tickets,
+  marketplaceItems,
+  serviceBookings,
+  onNavigateAction,
   onSelectResult,
 }) => {
+  const homeServicesCtx = useOptionalHomeServices();
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const [query, setQuery] = useState<string>('');
-  const [selectedFilter, setSelectedFilter] = useState<string>('All');
+  const deferredQuery = useDeferredValue(query);
+  const [selectedScope, setSelectedScope] = useState<SearchScope>(initialScope);
+  const [recentSearches, setRecentSearches] = useState<string[]>(() => loadRecentSearches());
+  const [showVoiceSheet, setShowVoiceSheet] = useState<boolean>(false);
 
-  const filters = ['All', 'Visitors', 'Staff', 'Notices', 'Emergency', 'Tickets'];
+  const effectiveBookings = useMemo<ServiceBookingRecord[] | undefined>(() => {
+    if (serviceBookings) return serviceBookings;
+    if (!homeServicesCtx?.bookings) return undefined;
+    return homeServicesCtx.bookings.map((b) => ({
+      id: b.booking_reference || b.booking_id,
+      title: b.service_name,
+      dateStr: b.preferred_date,
+      slotStr: b.preferred_slot_label,
+      amount: b.payable_amount,
+      status: b.booking_status === 'COMPLETED' ? 'Completed' : 'Scheduled',
+      itemsCount: 1,
+    }));
+  }, [serviceBookings, homeServicesCtx?.bookings]);
 
-  const filteredResults = SEARCH_DATABASE.filter((item) => {
-    const matchesFilter =
-      selectedFilter === 'All' ||
-      (selectedFilter === 'Visitors' && item.category === 'visitor') ||
-      (selectedFilter === 'Staff' && item.category === 'staff') ||
-      (selectedFilter === 'Notices' && item.category === 'notice') ||
-      (selectedFilter === 'Emergency' && item.category === 'contact') ||
-      (selectedFilter === 'Tickets' && item.category === 'ticket');
+  const unifiedRecords = useMemo(
+    () =>
+      buildUnifiedSearchRegistry({
+        activeFlat,
+        tickets,
+        marketplaceItems,
+        serviceBookings: effectiveBookings,
+        serviceCategories: homeServicesCtx?.activeSocietyCategories,
+        serviceSubcategories: homeServicesCtx?.subcategories,
+        serviceCatalog: homeServicesCtx?.services,
+      }),
+    [
+      activeFlat,
+      tickets,
+      marketplaceItems,
+      effectiveBookings,
+      homeServicesCtx?.activeSocietyCategories,
+      homeServicesCtx?.subcategories,
+      homeServicesCtx?.services,
+    ]
+  );
 
-    const matchesQuery =
-      item.title.toLowerCase().includes(query.toLowerCase()) ||
-      item.subtitle.toLowerCase().includes(query.toLowerCase());
+  const searchOutput = useMemo(
+    () => executeUniversalSearch(unifiedRecords, deferredQuery, selectedScope),
+    [unifiedRecords, deferredQuery, selectedScope]
+  );
 
-    return matchesFilter && matchesQuery;
-  });
+  const quickActions = useMemo(() => {
+    const openTickets = (tickets ?? []).filter(
+      (t) => t.status !== 'resolved' && t.status !== 'auto_closed'
+    ).length;
+    return buildSmartQuickActions({
+      openTicketCount: openTickets,
+      expectedVisitorCount: 2,
+      activeUnitLabel: activeFlat?.unit || 'Tower 2 - Flat 1204',
+    });
+  }, [tickets, activeFlat]);
+
+  const handleDispatchNavigation = (action: SearchNavigationAction, title: string, queryUsed?: string) => {
+    if (queryUsed && queryUsed.trim().length >= 2) {
+      setRecentSearches(saveRecentSearch(queryUsed));
+    }
+    if (onNavigateAction) {
+      onNavigateAction(action, title);
+      return;
+    }
+    if (onSelectResult) {
+      onSelectResult({
+        id: title,
+        category: action.type,
+        title,
+        subtitle: '',
+      });
+    }
+  };
+
+  const handlePickResult = (result: RankedSearchResult) => {
+    handleDispatchNavigation(result.record.navigation, result.record.title, query || result.record.title);
+  };
+
+  const handleApplyQueryChip = (nextQuery: string) => {
+    setQuery(nextQuery);
+    setSelectedScope('All');
+    setRecentSearches(saveRecentSearch(nextQuery));
+  };
+
+  const handleClearInput = () => {
+    setQuery('');
+    inputRef.current?.focus();
+  };
+
+  const isBrowseMode = query.trim().length === 0 && selectedScope === 'All';
+
+  const visibleScopeTabs = useMemo(() => {
+    if (!query.trim()) return SEARCH_SCOPE_TABS;
+    return SEARCH_SCOPE_TABS.filter(
+      (tab) => tab.id === 'All' || tab.id === selectedScope || searchOutput.scopeCounts[tab.id] > 0
+    );
+  }, [query, selectedScope, searchOutput.scopeCounts]);
+
+  const unitLabel = activeFlat?.unit || 'Tower 2 - Flat 1204';
+  const societyName = activeFlat?.societyName || 'Prestige Lakeside Habitat';
 
   return (
-    <div className="w-full min-h-full flex flex-col justify-between p-4 pb-28 text-left animate-in fade-in duration-200">
-      <div className="flex flex-col gap-4">
-        {/* Header & Search Bar */}
-        <div className="flex items-center gap-3">
+    <div className="w-full min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#070A11] text-left pb-28 animate-in fade-in duration-200">
+      {/* Sticky Minimal Liquid-Glass Search Header */}
+      <header className="sticky top-0 z-30 glass-dock border-b border-slate-200/80 dark:border-white/10 px-3.5 pt-3 pb-2.5 flex flex-col gap-2.5">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={onBack}
-            className="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-900 dark:hover:bg-obsidian-850 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-obsidian-800 shrink-0"
+            className="w-10 h-10 rounded-xl bg-white dark:bg-white/10 border border-slate-200/80 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-slate-200 press-scale shrink-0 cursor-pointer"
+            aria-label="Back"
           >
-            <ArrowLeft size={18} strokeWidth={2.4} />
+            <ArrowLeft size={18} strokeWidth={2.3} />
           </button>
 
-          <div className="relative flex-1 flex items-center h-[54px] rounded-2xl border border-slate-300/80 dark:border-obsidian-750 bg-slate-50/90 dark:bg-obsidian-900/90 hover:bg-slate-100/70 focus-within:bg-white dark:focus-within:bg-obsidian-900 focus-within:border-cobalt-600 dark:focus-within:border-cobalt-500 focus-within:ring-4 focus-within:ring-cobalt-500/15 shadow-2xs transition-all group">
-            <div className="w-9 h-9 rounded-xl bg-white dark:bg-obsidian-800 text-slate-500 dark:text-slate-400 border border-slate-200/90 dark:border-obsidian-700 shadow-2xs flex items-center justify-center shrink-0 ml-2 mr-2.5 group-focus-within:text-cobalt-600 dark:group-focus-within:text-cobalt-400 pointer-events-none transition-colors">
-              <Search size={16} />
+          {/* 48px Thumb-Friendly Omni-Search Input */}
+          <div className="relative flex-1 h-12 rounded-2xl border border-slate-300/80 dark:border-white/15 bg-white dark:bg-[#0B0F19] focus-within:border-[#04BB49] dark:focus-within:border-[#0ECD5A] focus-within:ring-4 focus-within:ring-[#04BB49]/15 shadow-2xs flex items-center transition-all">
+            <div className="w-8 h-8 rounded-xl bg-[#E8FBF0] dark:bg-[#0A2E18] flex items-center justify-center ml-2 mr-2 shrink-0 pointer-events-none">
+              <SearchEntityIcon3D iconKey="search" size={17} />
             </div>
+
             <input
-              type="text"
+              ref={inputRef}
+              type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search visitors, staff, notices, contacts..."
-              className="w-full h-full pr-8 bg-transparent text-slate-900 dark:text-slate-100 placeholder:text-slate-400 text-sm font-semibold outline-none"
+              placeholder="Search services, bills, PINs, staff..."
+              className="w-full h-full pr-2 bg-transparent text-slate-900 dark:text-white placeholder:text-slate-400 text-[13.5px] font-semibold outline-none"
               autoFocus
             />
-            {query && (
+
+            {query ? (
               <button
                 type="button"
-                onClick={() => setQuery('')}
-                className="mr-3 px-2 py-0.5 rounded-md text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 bg-slate-200/60 dark:bg-obsidian-800"
+                onClick={handleClearInput}
+                className="w-8 h-8 mr-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-600 dark:text-slate-200 flex items-center justify-center press-scale shrink-0 cursor-pointer"
+                aria-label="Clear search text"
               >
-                Clear
+                <X size={14} strokeWidth={2.4} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowVoiceSheet(true)}
+                className="w-8 h-8 mr-1.5 rounded-xl bg-slate-100 hover:bg-[#E8FBF0] dark:bg-white/10 dark:hover:bg-[#0A2E18] text-slate-600 hover:text-[#038334] dark:text-slate-300 dark:hover:text-[#0ECD5A] flex items-center justify-center press-scale shrink-0 cursor-pointer"
+                aria-label="Voice search presets"
+              >
+                <Mic size={15} strokeWidth={2.2} />
               </button>
             )}
           </div>
         </div>
 
-        {/* Filter Chips */}
+        {/* Sticky Horizontal Scope Chips (Hick's Law Progressive Filtering) */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-          {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setSelectedFilter(f)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
-                selectedFilter === f
-                  ? 'bg-cobalt-600 text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-obsidian-900 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-obsidian-850'
-              }`}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
-
-        {/* Quick Suggestion Chips */}
-        {!query && (
-          <div className="flex items-center gap-1.5 flex-wrap px-0.5 pt-0.5">
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mr-0.5">Quick:</span>
-            {['Swiggy', 'Security Kiosk', 'Water Tank', 'Lakshmi', 'Geyser'].map((s) => (
+          {visibleScopeTabs.map((tab) => {
+            const isSelected = selectedScope === tab.id;
+            const count = searchOutput.scopeCounts[tab.id];
+            return (
               <button
-                key={s}
+                key={tab.id}
                 type="button"
-                onClick={() => setQuery(s)}
-                className="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-850 dark:hover:bg-obsidian-800 text-[11px] font-semibold text-slate-700 dark:text-slate-300 transition-colors border border-slate-200/60 dark:border-obsidian-750"
+                onClick={() => setSelectedScope(tab.id)}
+                className={`h-9 px-3 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-all press-scale shrink-0 cursor-pointer ${
+                  isSelected
+                    ? 'bg-slate-900 dark:bg-[#04BB49] text-white shadow-xs'
+                    : 'bg-white dark:bg-[#0B0F19] text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-white/10 hover:border-[#04BB49]/50'
+                }`}
               >
-                {s}
+                <span>{tab.label}</span>
+                {tab.id !== 'All' && (
+                  <span
+                    className={`text-[10px] font-mono font-extrabold px-1.5 py-0.2 rounded-full ${
+                      isSelected
+                        ? 'bg-white/20 text-white'
+                        : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </header>
+
+      {/* Main Content Stream */}
+      <main className="px-4 pt-4 flex flex-col gap-5">
+        {isBrowseMode ? (
+          <SearchPreLaunchpad
+            unitLabel={unitLabel}
+            societyName={societyName}
+            recentSearches={recentSearches}
+            quickActions={quickActions}
+            onPickQuery={handleApplyQueryChip}
+            onRemoveRecent={(q) => setRecentSearches(removeRecentSearch(q))}
+            onClearRecent={() => setRecentSearches(clearAllRecentSearches())}
+            onSelectQuickAction={(nav) => handleDispatchNavigation(nav, 'Quick Jump')}
+            onSelectScope={(scope) => setSelectedScope(scope)}
+            onOpenVoiceSheet={() => setShowVoiceSheet(true)}
+          />
+        ) : searchOutput.totalCount === 0 ? (
+          <SearchEmptyState
+            query={query}
+            activeScopeLabel={selectedScope}
+            isScopedFilterActive={selectedScope !== 'All'}
+            spellingSuggestions={searchOutput.spellingSuggestions}
+            onApplySuggestion={handleApplyQueryChip}
+            onResetScopeToAll={() => setSelectedScope('All')}
+            onRaiseTicket={() =>
+              handleDispatchNavigation(
+                {
+                  type: 'create_ticket',
+                  prefillDescription: query.trim()
+                    ? `Resident request: ${query.trim()}`
+                    : 'General flat inspection request',
+                },
+                'Raise Helpdesk Ticket'
+              )
+            }
+            onBrowseHomeServices={() =>
+              handleDispatchNavigation(
+                { type: 'screen', screenId: 'SCR_TICK_04' },
+                'Home Services'
+              )
+            }
+          />
+        ) : selectedScope === 'All' ? (
+          <div className="flex flex-col gap-5">
+            {/* Best Match Spotlight Card */}
+            {searchOutput.bestMatch && (
+              <section className="flex flex-col gap-2">
+                <div className="flex items-center gap-1.5 px-0.5">
+                  <Sparkles size={12} className="text-[#04BB49] dark:text-[#0ECD5A]" />
+                  <span className="text-[11px] font-extrabold text-[#038334] dark:text-[#0ECD5A] uppercase tracking-wider">
+                    Best Match
+                  </span>
+                </div>
+                <SearchResultCard
+                  result={searchOutput.bestMatch}
+                  isTopMatch
+                  onSelect={handlePickResult}
+                />
+              </section>
+            )}
+
+            {/* Chunked Category Groups (Miller's Law: <= 3 cards per bucket) */}
+            {searchOutput.groupedBuckets.map((bucket) => (
+              <section key={bucket.scope} className="flex flex-col gap-2">
+                <div className="flex items-center justify-between px-0.5">
+                  <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    {bucket.label} · {bucket.totalCount}
+                  </span>
+                  {bucket.totalCount > bucket.items.length && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedScope(bucket.scope)}
+                      className="text-xs font-extrabold text-[#038334] dark:text-[#0ECD5A] flex items-center gap-0.5 cursor-pointer"
+                    >
+                      <span>See all ({bucket.totalCount})</span>
+                      <ChevronRight size={13} />
+                    </button>
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  {bucket.items.map((item) => (
+                    <SearchResultCard
+                      key={item.record.id}
+                      result={item}
+                      onSelect={handlePickResult}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          /* Scoped Module Full List */
+          <section className="flex flex-col gap-2.5">
+            <div className="flex items-center justify-between px-0.5">
+              <span className="text-[11px] font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                {SEARCH_SCOPE_TABS.find((t) => t.id === selectedScope)?.label} ({searchOutput.totalCount})
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedScope('All')}
+                className="text-xs font-bold text-[#038334] dark:text-[#0ECD5A] cursor-pointer"
+              >
+                All Modules
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              {searchOutput.scopedResults.map((item) => (
+                <SearchResultCard
+                  key={item.record.id}
+                  result={item}
+                  onSelect={handlePickResult}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+
+      {/* Voice Search Intent Bottom Sheet */}
+      {showVoiceSheet && (
+        <PhoneBottomSheet onClose={() => setShowVoiceSheet(false)}>
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <div className="w-10 h-10 rounded-2xl bg-[#E8FBF0] dark:bg-[#0A2E18] flex items-center justify-center shrink-0">
+                <SearchEntityIcon3D iconKey="voice" size={22} />
+              </div>
+              <div>
+                <h3 className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+                  Try Spoken Shortcuts
+                </h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Tap a natural symptom or command to search all modules
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowVoiceSheet(false)}
+              className="w-9 h-9 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-200 flex items-center justify-center press-scale cursor-pointer"
+              aria-label="Close voice presets"
+            >
+              <X size={16} />
+            </button>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            {VOICE_PROMPT_PRESETS.map((preset) => (
+              <button
+                key={preset.id}
+                type="button"
+                onClick={() => {
+                  setShowVoiceSheet(false);
+                  handleApplyQueryChip(preset.query);
+                }}
+                className="p-3.5 rounded-2xl bg-slate-50 hover:bg-[#E8FBF0]/70 dark:bg-white/[0.04] dark:hover:bg-[#0A2E18]/50 border border-slate-200/80 dark:border-white/10 text-left flex items-center justify-between gap-3 press-scale cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <span className="text-xs font-extrabold text-slate-900 dark:text-white block">
+                    {preset.spokenText}
+                  </span>
+                  <span className="text-[11px] font-medium text-[#038334] dark:text-[#0ECD5A] block mt-0.5">
+                    Matches → {preset.intentLabel}
+                  </span>
+                </div>
+                <ChevronRight size={15} className="text-slate-400 shrink-0" />
               </button>
             ))}
           </div>
-        )}
-
-        {/* Results Stream */}
-        <div className="flex flex-col gap-2 max-h-[520px] overflow-y-auto no-scrollbar pr-0.5 mt-1">
-          {filteredResults.length > 0 ? (
-            filteredResults.map((item) => (
-              <div
-                key={item.id}
-                onClick={() => onSelectResult(item)}
-                className="p-3.5 rounded-xl border border-slate-200 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 hover:border-cobalt-500/60 dark:hover:border-cobalt-500/60 transition-all cursor-pointer flex items-center justify-between gap-3 shadow-ambient"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-obsidian-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shrink-0">
-                    {item.category === 'visitor' && <Package size={18} />}
-                    {item.category === 'staff' && <User size={18} />}
-                    {item.category === 'notice' && <Bell size={18} />}
-                    {item.category === 'contact' && <PhoneCall size={18} />}
-                    {item.category === 'ticket' && <Wrench size={18} />}
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-tight">
-                        {item.title}
-                      </h4>
-                      <Badge variant={item.badgeVariant} size="sm">
-                        {item.badgeText}
-                      </Badge>
-                    </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                </div>
-
-                {item.actionLabel && (
-                  <span className="text-xs font-bold text-cobalt-600 dark:text-cobalt-400 shrink-0 px-2 py-1 rounded-md bg-cobalt-50 dark:bg-cobalt-950/60">
-                    {item.actionLabel}
-                  </span>
-                )}
-              </div>
-            ))
-          ) : (
-            <div className="p-8 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200 dark:border-obsidian-800 text-center flex flex-col items-center gap-2">
-              <Search size={28} className="text-slate-400" />
-              <p className="text-sm font-bold text-slate-800 dark:text-slate-200">No results found</p>
-              <p className="text-xs text-slate-500">Try searching for "Swiggy", "Guard", "Cook", or "Water".</p>
-            </div>
-          )}
-        </div>
-      </div>
+        </PhoneBottomSheet>
+      )}
     </div>
   );
 };

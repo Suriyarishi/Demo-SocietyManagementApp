@@ -34,10 +34,12 @@ import {
   NoticesMegaphone3D,
   PinlessPhone3D,
   MarketplaceStore3D,
+  SearchOrb3D,
 } from '../../components/3d/Module3DIcons';
 
 interface SocietyHubScreenProps {
   onBack?: () => void;
+  onOpenSearch?: () => void;
   onOpenDailyStaff: () => void;
   onOpenGatePass: () => void;
   onOpenAmenities: () => void;
@@ -50,6 +52,7 @@ interface SocietyHubScreenProps {
 
 export const SocietyHubScreen: React.FC<SocietyHubScreenProps> = ({
   onBack,
+  onOpenSearch,
   onOpenDailyStaff,
   onOpenGatePass,
   onOpenAmenities,
@@ -148,14 +151,27 @@ export const SocietyHubScreen: React.FC<SocietyHubScreenProps> = ({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenDirectory}
-            className="h-8 px-2.5 rounded-xl bg-crimson-50 hover:bg-crimson-100 dark:bg-crimson-950/60 dark:hover:bg-crimson-900/60 border border-crimson-200 dark:border-crimson-800/40 text-crimson-600 dark:text-crimson-400 text-xs font-bold flex items-center gap-1 transition-colors shrink-0"
-          >
-            <span>Directory</span>
-            <ArrowUpRight size={13} />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            {onOpenSearch && (
+              <button
+                type="button"
+                onClick={onOpenSearch}
+                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-[#E8FBF0] dark:bg-obsidian-800 dark:hover:bg-[#0A2E18] border border-slate-200 dark:border-obsidian-700 flex items-center justify-center press-scale shrink-0"
+                title="Search notices, amenities & contacts"
+                aria-label="Search Society"
+              >
+                <SearchOrb3D size={16} />
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onOpenDirectory}
+              className="h-8 px-2.5 rounded-xl bg-crimson-50 hover:bg-crimson-100 dark:bg-crimson-950/60 dark:hover:bg-crimson-900/60 border border-crimson-200 dark:border-crimson-800/40 text-crimson-600 dark:text-crimson-400 text-xs font-bold flex items-center gap-1 transition-colors shrink-0"
+            >
+              <span>Directory</span>
+              <ArrowUpRight size={13} />
+            </button>
+          </div>
         </div>
 
         {/* 8 Feature Action Grid (Matching User Reference Image) */}

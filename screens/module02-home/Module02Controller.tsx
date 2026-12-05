@@ -98,9 +98,39 @@ export const Module02Controller: React.FC<Module02ControllerProps> = ({
       {/* Screen 2: Global Search */}
       {currentScreenId === 'SCR_HOME_02' && (
         <GlobalSearchScreen
+          activeFlat={activeFlat}
           onBack={() => onScreenChange('SCR_HOME_01')}
-          onSelectResult={(item) => {
-            alert(`Selected: ${item.title} (${item.subtitle})`);
+          onNavigateAction={(action) => {
+            if (action.type === 'screen' && onSwitchToModule) {
+              if (action.screenId.startsWith('SCR_GATE_')) onSwitchToModule('m03', action.screenId);
+              else if (action.screenId.startsWith('SCR_STAFF_')) onSwitchToModule('m04', action.screenId);
+              else if (action.screenId.startsWith('SCR_PAY_')) onSwitchToModule('m05', action.screenId);
+              else if (action.screenId.startsWith('SCR_TICK_')) onSwitchToModule('m06', action.screenId);
+              else onScreenChange(action.screenId);
+              return;
+            }
+            if (action.type === 'flat_switcher') {
+              setShowFlatSheet(true);
+              return;
+            }
+            if (onSwitchToModule) {
+              if (action.type === 'service_category' || action.type === 'ticket' || action.type === 'create_ticket') {
+                onSwitchToModule('m06', 'SCR_TICK_01');
+                return;
+              }
+              if (action.type === 'visitor') {
+                onSwitchToModule('m03', 'SCR_GATE_01');
+                return;
+              }
+              if (action.type === 'staff') {
+                onSwitchToModule('m04', 'SCR_STAFF_01');
+                return;
+              }
+              if (action.type === 'payment') {
+                onSwitchToModule('m05', 'SCR_PAY_01');
+                return;
+              }
+            }
             onScreenChange('SCR_HOME_01');
           }}
         />

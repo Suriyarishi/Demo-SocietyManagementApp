@@ -26,7 +26,7 @@ export interface ActivityEvent {
   statusVariant: 'emerald' | 'cobalt' | 'neutral' | 'amber';
 }
 
-const SAMPLE_ACTIVITIES: ActivityEvent[] = [
+export const SAMPLE_ACTIVITIES: ActivityEvent[] = [
   {
     id: 'act_01',
     category: 'delivery',

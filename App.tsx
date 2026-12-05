@@ -13,6 +13,7 @@ import { ProvisionalAccessScreen } from './screens/module01-auth/ProvisionalAcce
 // Module 02: Home Hub
 import { HomeScreen } from './screens/module02-home/HomeScreen';
 import { GlobalSearchScreen } from './screens/module02-home/GlobalSearchScreen';
+import type { SearchNavigationAction, SearchScope } from './screens/module02-home/search/searchTypes';
 import { MultiFlatSelectorSheet, FlatEntity, USER_FLATS } from './screens/module02-home/MultiFlatSelectorSheet';
 import { ActivityTimelineScreen } from './screens/module02-home/ActivityTimelineScreen';
 
@@ -62,7 +63,7 @@ import { VisitorDetailScreen } from './screens/module03-gate/VisitorDetailScreen
 // Module 04: Daily Staff
 import { StaffDashboardScreen, DomesticStaffMember, SAMPLE_HOUSEHOLD_STAFF } from './screens/module04-staff/StaffDashboardScreen';
 import { StaffProfileAttendanceScreen } from './screens/module04-staff/StaffProfileAttendanceScreen';
-import { CommunityStaffDirectoryScreen } from './screens/module04-staff/CommunityStaffDirectoryScreen';
+import { CommunityStaffDirectoryScreen, DIRECTORY_STAFF_CARDS } from './screens/module04-staff/CommunityStaffDirectoryScreen';
 import { AddStaffScreen } from './screens/module04-staff/AddStaffScreen';
 import { StaffSalaryLedgerScreen } from './screens/module04-staff/StaffSalaryLedgerScreen';
 import { StaffPaymentScreen, StaffTransaction } from './screens/module04-staff/StaffPaymentScreen';
@@ -81,7 +82,7 @@ import { AccountLedgerScreen } from './screens/module05-payments/AccountLedgerSc
 import { HelpdeskHubScreen, MaintenanceTicket, SAMPLE_TICKETS } from './screens/module06-tickets/HelpdeskHubScreen';
 import { CreateTicketScreen, TicketFormData } from './screens/module06-tickets/CreateTicketScreen';
 import { TicketDetailSlaScreen } from './screens/module06-tickets/TicketDetailSlaScreen';
-import { ExpressServicesScreen, ExpressServiceItem, EXPRESS_CATALOG } from './screens/module06-tickets/ExpressServicesScreen';
+import { ExpressServicesScreen, ExpressServiceItem, EXPRESS_CATALOG, ExpressCatalogTarget } from './screens/module06-tickets/ExpressServicesScreen';
 import { BookServiceScreen } from './screens/module06-tickets/BookServiceScreen';
 import { TicketSignoffScreen } from './screens/module06-tickets/TicketSignoffScreen';
 import {
@@ -147,6 +148,9 @@ export function App() {
   const [serviceBookings, setServiceBookings] = useState<ServiceBookingRecord[]>(INITIAL_BOOKINGS);
   const [checkoutCartItems, setCheckoutCartItems] = useState<CartServiceItem[]>([]);
   const [checkoutPromoCode, setCheckoutPromoCode] = useState<string>('');
+  const [searchInitialScope, setSearchInitialScope] = useState<SearchScope>('All');
+  const [searchTicketDraft, setSearchTicketDraft] = useState<string>('');
+  const [serviceCatalogTarget, setServiceCatalogTarget] = useState<ExpressCatalogTarget | null>(null);
   const [selectedMarketplaceItem, setSelectedMarketplaceItem] = useState<MarketplaceItem>(SAMPLE_MARKETPLACE_ITEMS[0]);
   const [marketplaceItems, setMarketplaceItems] = useState<MarketplaceItem[]>(SAMPLE_MARKETPLACE_ITEMS);
   const [visitPassGiven, setVisitPassGiven] = useState<VisitPassRecord[]>([]);
@@ -191,6 +195,7 @@ export function App() {
         resetTo('SCR_HOME_01');
         break;
       case 'search':
+        setSearchInitialScope('All');
         resetTo('SCR_HOME_02');
         break;
       case 'society':
@@ -274,7 +279,10 @@ export function App() {
           <HomeScreen
             activeFlat={activeFlat}
             onOpenFlatSwitcher={() => setShowFlatSheet(true)}
-            onOpenSearch={() => pushScreen('SCR_HOME_02')}
+            onOpenSearch={() => {
+              setSearchInitialScope('All');
+              pushScreen('SCR_HOME_02');
+            }}
             onOpenProfileSettings={() => pushScreen('SCR_SETT_01')}
             onOpenActivityHistory={() => pushScreen('SCR_HOME_04')}
             onNavigateTab={(tab) => {
@@ -297,7 +305,10 @@ export function App() {
             onOpenMarketplace={() => pushScreen('SCR_MKT_01')}
             onOpenSmartMeter={() => pushScreen('SCR_PAY_04')}
             onOpenItemizedBill={() => pushScreen('SCR_PAY_02')}
-            onOpenHomeServices={() => pushScreen('SCR_TICK_04')}
+            onOpenHomeServices={() => {
+              setServiceCatalogTarget(null);
+              pushScreen('SCR_TICK_04');
+            }}
             onSelectExpressService={(srv) => {
               const matched = EXPRESS_CATALOG.find(
                 (item) =>
@@ -335,6 +346,10 @@ export function App() {
         {currentScreenId === 'SCR_SOC_01' && (
           <SocietyHubScreen
             onBack={navStack.length > 1 ? goBack : undefined}
+            onOpenSearch={() => {
+              setSearchInitialScope('Society');
+              pushScreen('SCR_HOME_02');
+            }}
             onOpenDailyStaff={() => pushScreen('SCR_STAFF_01')}
             onOpenGatePass={() => pushScreen('SCR_SOC_07')}
             onOpenAmenities={() => pushScreen('SCR_SOC_02')}
@@ -506,14 +521,80 @@ export function App() {
 
         {currentScreenId === 'SCR_HOME_02' && (
           <GlobalSearchScreen
+            initialScope={searchInitialScope}
+            activeFlat={activeFlat}
+            tickets={tickets}
+            marketplaceItems={marketplaceItems}
+            serviceBookings={serviceBookings}
             onBack={goBack}
-            onSelectResult={(item) => {
-              showToast(`Navigating to ${item.title}`);
-              if (item.category === 'Visitors') pushScreen('SCR_GATE_01');
-              else if (item.category === 'Staff') pushScreen('SCR_STAFF_01');
-              else if (item.category === 'Bills') pushScreen('SCR_PAY_01');
-              else if (item.category === 'Helpdesk') pushScreen('SCR_TICK_01');
-              else goBack();
+            onNavigateAction={(action: SearchNavigationAction, title: string) => {
+              switch (action.type) {
+                case 'service_category':
+                  setServiceCatalogTarget({
+                    categoryId: action.categoryId,
+                    title: action.title,
+                    subcategoryId: action.subcategoryId,
+                  });
+                  pushScreen('SCR_TICK_04');
+                  return;
+                case 'ticket':
+                  setSelectedTicketId(action.ticketId);
+                  pushScreen('SCR_TICK_03');
+                  return;
+                case 'create_ticket':
+                  setSearchTicketDraft(action.prefillDescription);
+                  pushScreen('SCR_TICK_02');
+                  return;
+                case 'visitor': {
+                  const foundVisitor = SAMPLE_VISITORS.find((v) => v.id === action.visitorId);
+                  if (foundVisitor) {
+                    setSelectedVisitor(foundVisitor);
+                    pushScreen('SCR_GATE_07');
+                  } else {
+                    pushScreen('SCR_GATE_01');
+                  }
+                  return;
+                }
+                case 'staff': {
+                  const foundStaff = [...SAMPLE_HOUSEHOLD_STAFF, ...DIRECTORY_STAFF_CARDS].find(
+                    (s) => s.id === action.staffId
+                  );
+                  if (foundStaff) {
+                    setSelectedStaff(foundStaff);
+                    pushScreen('SCR_STAFF_02');
+                  } else {
+                    pushScreen('SCR_STAFF_03');
+                  }
+                  return;
+                }
+                case 'marketplace_item': {
+                  const foundListing = marketplaceItems.find((m) => m.id === action.itemId);
+                  if (foundListing) {
+                    setSelectedMarketplaceItem(foundListing);
+                    pushScreen('SCR_MKT_03');
+                  } else {
+                    pushScreen('SCR_MKT_01');
+                  }
+                  return;
+                }
+                case 'payment':
+                  setPayAmount(action.amount);
+                  pushScreen(action.screenId || 'SCR_PAY_01');
+                  return;
+                case 'sos':
+                  setActiveSosType(action.protocol);
+                  pushScreen('SCR_SOS_01');
+                  return;
+                case 'flat_switcher':
+                  setShowFlatSheet(true);
+                  return;
+                case 'screen':
+                  if (action.screenId === 'SCR_TICK_04') setServiceCatalogTarget(null);
+                  if (action.toast) showToast(action.toast);
+                  else showToast(`Opening ${title}`);
+                  pushScreen(action.screenId);
+                  return;
+              }
             }}
           />
         )}
@@ -788,22 +869,34 @@ export function App() {
           <HelpdeskHubScreen
             onBack={navStack.length > 1 ? goBack : undefined}
             tickets={tickets}
-            onRaiseTicket={() => pushScreen('SCR_TICK_02')}
+            onRaiseTicket={() => {
+              setSearchTicketDraft('');
+              pushScreen('SCR_TICK_02');
+            }}
             onSelectTicket={(ticket) => {
               setSelectedTicketId(ticket.id);
               pushScreen('SCR_TICK_03');
             }}
-            onOpenExpressServices={() => pushScreen('SCR_TICK_04')}
+            onOpenExpressServices={() => {
+              setServiceCatalogTarget(null);
+              pushScreen('SCR_TICK_04');
+            }}
+            onOpenSearch={() => {
+              setSearchInitialScope('Tickets');
+              pushScreen('SCR_HOME_02');
+            }}
           />
         )}
 
         {currentScreenId === 'SCR_TICK_02' && (
           <CreateTicketScreen
             onBack={goBack}
+            initialDescription={searchTicketDraft || undefined}
             onSubmitTicket={(data: TicketFormData) => {
               const created = createTicketFromForm(data);
               setTickets((prev) => [created, ...prev]);
               setSelectedTicketId(created.id);
+              setSearchTicketDraft('');
               showToast(`Ticket #${created.id} logged with ${created.priority === 'emergency' ? '2h Priority' : '24h'} SLA`);
               pushScreen('SCR_TICK_03');
             }}
@@ -842,6 +935,7 @@ export function App() {
             cartItems={serviceCart}
             onCartChange={setServiceCart}
             bookings={serviceBookings}
+            initialCatalogTarget={serviceCatalogTarget}
             onOpenFlatSwitcher={() => setShowFlatSheet(true)}
             onOpenHelpdesk={() => pushScreen('SCR_TICK_01')}
             onOpenGateHub={() => pushScreen('SCR_GATE_01')}
