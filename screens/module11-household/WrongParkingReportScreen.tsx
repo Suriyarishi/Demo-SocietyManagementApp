@@ -395,7 +395,7 @@ export const WrongParkingReportScreen: React.FC<WrongParkingReportScreenProps> =
                 </span>
               </div>
 
-              <div className="h-12 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-300/80 dark:border-white/15 focus-within:border-[#04BB49] focus-within:ring-4 focus-within:ring-[#04BB49]/15 flex items-center overflow-hidden shadow-2xs">
+              <div className="h-12 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-300/80 dark:border-white/15 focus-within:border-[#04BB49] focus-within:ring-4 focus-within:ring-[#04BB49]/15 flex items-center gap-1.5 overflow-hidden shadow-2xs">
                 <div className="w-10 h-full bg-slate-900 dark:bg-white/10 text-white flex flex-col items-center justify-center shrink-0">
                   <span className="text-[8px] font-extrabold tracking-widest text-[#0ECD5A]">
                     IND
@@ -410,16 +410,16 @@ export const WrongParkingReportScreen: React.FC<WrongParkingReportScreenProps> =
                   onChange={(e) => setOffendingPlate(e.target.value.toUpperCase())}
                   placeholder="KA-01-MJ-4921"
                   maxLength={14}
-                  className="flex-1 h-full px-3 bg-transparent font-mono font-extrabold text-[15px] tracking-wider text-slate-900 dark:text-white placeholder:text-slate-400 outline-none uppercase"
+                  className="flex-1 min-w-0 w-full h-full px-2 bg-transparent font-mono font-extrabold text-[14px] tracking-wide text-slate-900 dark:text-white placeholder:text-slate-400 outline-none uppercase"
                   required
                 />
 
                 <button
                   type="button"
                   onClick={() => setShowScanSheet(true)}
-                  className="h-9 mr-2 px-2.5 rounded-xl bg-[#E8FBF0] hover:bg-[#D0F7E0] dark:bg-[#0A2E18] text-[#038334] dark:text-[#0ECD5A] border border-[#04BB49]/30 text-[11px] font-extrabold flex items-center gap-1.5 press-scale shrink-0 cursor-pointer"
+                  className="h-9 mr-1.5 px-2.5 rounded-xl bg-[#E8FBF0] hover:bg-[#D0F7E0] dark:bg-[#0A2E18] text-[#038334] dark:text-[#0ECD5A] border border-[#04BB49]/30 text-[11px] font-extrabold flex items-center gap-1.5 whitespace-nowrap press-scale shrink-0 cursor-pointer"
                 >
-                  <PlateScanner3D size={16} />
+                  <PlateScanner3D size={15} />
                   <span>Scan Plate</span>
                 </button>
               </div>
