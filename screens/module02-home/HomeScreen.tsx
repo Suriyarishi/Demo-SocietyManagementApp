@@ -36,15 +36,11 @@ import {
   Droplets,
   FileSignature,
   Lock,
-  Check,
-  X,
-  Phone,
-  ShoppingCart,
-  DoorClosed,
 } from 'lucide-react';
 import { Badge, Button } from '../../components/UIComponents';
 import { FlatEntity } from './MultiFlatSelectorSheet';
 import { GateKnockCard } from './GateKnockCard';
+import { GateKnockApprovalView } from './GateKnockApprovalView';
 import { TowerResidence3D, GateBarrier3D, SmartMeter3D } from '../../components/3d/Vector3DElements';
 import { VisitPassTicket3D } from '../module08-society/VisitPass3DAssets';
 import {
@@ -153,6 +149,41 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
     showToast('Entry denied: Gate Guard alerted to reject entry');
     setTimeout(() => setHasGateKnock(false), 1200);
   };
+
+  if (showGateKnockModal) {
+    return (
+      <div className="w-full min-h-full relative flex flex-col animate-in fade-in duration-200">
+        {toastMessage && (
+          <div className="absolute top-12 left-4 right-4 z-50 p-3 rounded-2xl bg-slate-900/95 text-white border border-[#04BB49]/40 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top duration-200">
+            <CheckCircle2 size={15} className="text-[#04BB49] shrink-0" />
+            <span className="flex-1 text-[11px] leading-tight">{toastMessage}</span>
+          </div>
+        )}
+        <GateKnockApprovalView
+          visitorType="delivery"
+          visitorName="Kunal"
+          sourceName="Amazon"
+          unitLabel={activeFlat.unit || 'Tower 2 — Flat 1204'}
+          societyName={activeFlat.societyName || 'Prestige Lakeside Habitat'}
+          onClose={() => setShowGateKnockModal(false)}
+          onCall={() => showToast('Calling Kunal (Amazon Delivery)...')}
+          onLeaveWithSecurity={() => {
+            showToast('Instruction recorded: Leave package with Gate 1 Security');
+            setShowGateKnockModal(false);
+            setHasGateKnock(false);
+          }}
+          onDeny={() => {
+            handleDenyGate();
+            setShowGateKnockModal(false);
+          }}
+          onAllow={() => {
+            handleAllowGate();
+            setShowGateKnockModal(false);
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="w-full min-h-full flex flex-col justify-between text-left animate-in fade-in duration-300 relative">
@@ -946,137 +977,6 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           </button>
         </div>
       </div>
-
-      {/* ========================================================
-          FULL SCREEN GATE KNOCK VIEW (EXACT SCREENSHOT REPLICA)
-          Triggered when clicking the Gate Knock Card
-          ======================================================== */}
-      {showGateKnockModal && (
-        <div className="absolute inset-0 z-50 bg-gradient-to-b from-[#1C1308]/95 via-[#2A1D0D]/95 to-[#120C05]/98 backdrop-blur-md flex flex-col items-center justify-center p-4 animate-in fade-in duration-200 select-none">
-          {/* Subtle Ambient Radial Gold Glow Overlay */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-600/15 via-transparent to-transparent pointer-events-none" />
-
-          {/* Top Center Circular Close Button */}
-          <button
-            type="button"
-            onClick={() => setShowGateKnockModal(false)}
-            className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md flex items-center justify-center text-white transition-all press-scale mb-4 shrink-0 shadow-lg relative z-10"
-            title="Close Gate Knock View"
-          >
-            <X size={18} strokeWidth={2.4} />
-          </button>
-
-          {/* Main Floating Modal Card (Exact Screenshot Match) */}
-          <div className="w-full max-w-[342px] rounded-[28px] bg-white text-slate-900 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.6)] p-5 relative overflow-hidden flex flex-col z-10 animate-in zoom-in-95 duration-200 text-left">
-            {/* Header: Unit, Society & Red HOOD Brand Badge */}
-            <div className="flex items-start justify-between">
-              <div>
-                <span className="text-[11px] font-bold tracking-wider uppercase text-slate-500 block leading-tight">
-                  {activeFlat.unit ? activeFlat.unit.toUpperCase().replace(/\s+/g, '-') : 'TOWER-10-G003'}
-                </span>
-                <span className="text-sm font-black tracking-tight uppercase text-slate-900 block leading-tight mt-1">
-                  {activeFlat.societyName ? activeFlat.societyName.toUpperCase() : 'LA RESIDENTIA'}
-                </span>
-              </div>
-
-              {/* Red Infinity HOOD Brand Badge */}
-              <div className="w-11 h-11 rounded-2xl bg-[#DC2626] text-white flex flex-col items-center justify-center shadow-md shrink-0">
-                <span className="font-black text-xl leading-none">∞</span>
-                <span className="text-[7.5px] font-black tracking-widest uppercase leading-none mt-0.5">HOOD</span>
-              </div>
-            </div>
-
-            {/* Dashed Separator Line */}
-            <div className="w-full border-b border-dashed border-slate-200 my-4" />
-
-            {/* Courier Info Row */}
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-lg font-bold text-slate-900">Kunal</span>
-                  <span className="text-xs text-slate-400 font-medium">from</span>
-                </div>
-                <div className="flex items-center gap-2 mt-1.5">
-                  <div className="w-7 h-7 rounded-lg bg-[#232F3E] text-white flex items-center justify-center p-1 shrink-0 shadow-xs">
-                    <ShoppingCart size={15} className="text-[#FF9900]" />
-                  </div>
-                  <span className="text-base font-extrabold text-slate-900 tracking-tight">Amazon</span>
-                </div>
-              </div>
-
-              {/* Courier Avatar & Floating Green Call Button */}
-              <div className="relative shrink-0">
-                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-slate-200 shadow-sm bg-slate-100">
-                  <img
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
-                    alt="Courier Kunal"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    showToast('Calling Kunal (Amazon Delivery)...');
-                  }}
-                  className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white flex items-center justify-center shadow-md border-2 border-white transition-transform active:scale-90"
-                  title="Call Courier"
-                >
-                  <Phone size={13} className="fill-current" />
-                </button>
-              </div>
-            </div>
-
-            {/* Sub-Card Action Box */}
-            <div className="mt-4 p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 flex flex-col gap-3">
-              <p className="text-xs text-slate-600 text-center leading-relaxed">
-                Your delivery is <span className="text-[#DC2626] font-bold">waiting at the gate</span> for approval
-              </p>
-
-              {/* Leave with security button */}
-              <button
-                type="button"
-                onClick={() => {
-                  showToast('Instruction recorded: Leave package with Gate 1 Security');
-                  setShowGateKnockModal(false);
-                  setHasGateKnock(false);
-                }}
-                className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-800 font-bold text-xs border border-slate-200/90 shadow-2xs flex items-center justify-center gap-2 transition-all press-scale"
-              >
-                <DoorClosed size={16} className="text-slate-600" />
-                <span>Leave with security</span>
-              </button>
-
-              {/* Deny & Approve Dual Buttons */}
-              <div className="grid grid-cols-2 gap-2.5 pt-0.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleDenyGate();
-                    setShowGateKnockModal(false);
-                  }}
-                  className="py-2.5 px-4 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition-transform press-scale"
-                >
-                  <X size={15} strokeWidth={2.8} />
-                  <span>Deny</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleAllowGate();
-                    setShowGateKnockModal(false);
-                  }}
-                  className="py-2.5 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] active:bg-[#166534] text-white font-extrabold text-xs shadow-sm flex items-center justify-center gap-1.5 transition-transform press-scale"
-                >
-                  <Check size={15} strokeWidth={2.8} />
-                  <span>Approve</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
