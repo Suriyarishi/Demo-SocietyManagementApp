@@ -44,6 +44,7 @@ import {
 } from 'lucide-react';
 import { Badge, Button } from '../../components/UIComponents';
 import { FlatEntity } from './MultiFlatSelectorSheet';
+import { GateKnockCard } from './GateKnockCard';
 import { TowerResidence3D, GateBarrier3D, SmartMeter3D } from '../../components/3d/Vector3DElements';
 import { VisitPassTicket3D } from '../module08-society/VisitPass3DAssets';
 import {
@@ -233,81 +234,16 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="p-3.5 flex flex-col gap-4">
         {/* Urgent Gate Knock Alert Banner (When visitor arrives - Click for Full-Screen View) */}
         {hasGateKnock ? (
-          <div
-            onClick={() => setShowGateKnockModal(true)}
-            className={`p-4 rounded-3xl border transition-all shadow-elevated relative overflow-hidden cursor-pointer group ${
-              gateKnockStatus === 'allowed'
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-100'
-                : gateKnockStatus === 'denied'
-                ? 'bg-crimson-50 dark:bg-crimson-950/40 border-crimson-500 text-crimson-900 dark:text-crimson-100'
-                : 'bg-white dark:bg-obsidian-900 border-cobalt-500/80 ring-2 ring-cobalt-500/20 hover:border-emerald-500'
-            }`}
-            title="Click to expand full-screen gate knock approval view"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="shrink-0 group-hover:scale-105 transition-transform">
-                  <GateBarrier3D size={48} />
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] font-bold text-cobalt-600 dark:text-cobalt-400 uppercase tracking-widest">
-                      GATE KNOCK • GATE 1
-                    </span>
-                  </div>
-                  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white mt-0.5">
-                    Amazon Courier (Sandeep M)
-                  </h3>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    At Boom Barrier • Package for Unit 1204
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col items-end gap-1">
-                <span className="text-[10px] font-mono font-bold px-2 py-1 rounded-md bg-slate-100 dark:bg-obsidian-800 text-slate-600 dark:text-slate-300">
-                  00:45s
-                </span>
-                <span className="text-[9.5px] font-bold text-[#04BB49] group-hover:underline flex items-center gap-0.5">
-                  <span>Full Screen</span>
-                  <ChevronRight size={11} />
-                </span>
-              </div>
-            </div>
-
-            {/* Split Approval Buttons */}
-            {gateKnockStatus === 'pending' ? (
-              <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-obsidian-800 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDenyGate();
-                  }}
-                  className="flex-1 h-10 rounded-xl bg-slate-100 hover:bg-crimson-50 text-slate-700 hover:text-crimson-600 dark:bg-obsidian-800 dark:hover:bg-crimson-950/40 dark:text-slate-200 dark:hover:text-crimson-400 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors border border-slate-200 dark:border-obsidian-700"
-                >
-                  <XCircle size={15} />
-                  <span>Deny</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleAllowGate();
-                  }}
-                  className="flex-1 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-transform press-scale"
-                >
-                  <CheckCircle size={15} />
-                  <span>Allow Entry</span>
-                </button>
-              </div>
-            ) : (
-              <div className="mt-2.5 pt-2 text-xs font-bold text-center">
-                {gateKnockStatus === 'allowed' ? '✓ Allowed — Gate 1 barrier opening' : '✕ Denied — Guard notified'}
-              </div>
-            )}
-          </div>
+          <GateKnockCard
+            status={gateKnockStatus}
+            visitorTitle="Amazon Courier (Sandeep M)"
+            gateLabel="GATE KNOCK • GATE 1"
+            subtitle="At Boom Barrier • Package for Unit 1204"
+            initialSeconds={45}
+            onExpand={() => setShowGateKnockModal(true)}
+            onAllow={handleAllowGate}
+            onDeny={handleDenyGate}
+          />
         ) : (
           <div className="p-3 rounded-2xl bg-slate-100/70 dark:bg-obsidian-900/40 border border-slate-200/60 dark:border-obsidian-800 flex items-center justify-between text-xs text-slate-500">
             <span>Perimeter Secure • Zero visitors waiting</span>
