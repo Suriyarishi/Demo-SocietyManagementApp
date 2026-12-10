@@ -236,7 +236,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
             status={gateKnockStatus}
             visitorTitle="Amazon Courier (Sandeep M)"
             gateLabel="GATE KNOCK • GATE 1"
-            subtitle="At Boom Barrier • Package for Unit 1204"
+            subtitle="At Boom Barrier - Packages for Unit 1204"
             initialSeconds={45}
             onExpand={() => setShowGateKnockModal(true)}
             onAllow={handleAllowGate}
