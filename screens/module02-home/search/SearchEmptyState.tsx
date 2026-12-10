@@ -24,7 +24,7 @@ export const SearchEmptyState: React.FC<SearchEmptyStateProps> = ({
   onBrowseHomeServices,
 }) => {
   return (
-    <div className="p-6 rounded-3xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 shadow-2xs text-center flex flex-col items-center gap-4 animate-in fade-in duration-200">
+    <div className="p-6 rounded-3xl bg-[#FEFEFE] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/10 shadow-2xs text-center flex flex-col items-center gap-4 animate-in fade-in duration-200">
       <SearchStudioIllustration
         variant="empty"
         className="w-24 h-24 rounded-3xl border border-slate-200/70 dark:border-white/15 shadow-xs"

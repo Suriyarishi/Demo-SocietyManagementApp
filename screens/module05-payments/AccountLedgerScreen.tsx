@@ -132,24 +132,24 @@ export const AccountLedgerScreen: React.FC<AccountLedgerScreenProps> = ({ onBack
         </div>
 
         {/* Summary Card */}
-        <div className="p-5 rounded-3xl bg-gradient-to-br from-obsidian-900 to-obsidian-950 text-white border border-obsidian-800 shadow-elevated">
+        <div className="p-5 rounded-3xl bg-gradient-to-br from-[#12D05B] via-[#04BB49] to-[#029D3C] dark:from-obsidian-900 dark:to-obsidian-950 text-white border border-[#BDEBD9]/50 dark:border-obsidian-800 shadow-[0_12px_28px_-6px_rgba(4,187,73,0.3)]">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+            <span className="text-[10px] font-bold text-white/90 dark:text-slate-400 uppercase tracking-widest">
               Financial Status
             </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 uppercase">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/20 dark:bg-emerald-500/20 text-white dark:text-emerald-400 border border-white/30 dark:border-emerald-500/40 uppercase">
               Zero Outstanding Due
             </span>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-3 pt-3 border-t border-white/10 text-xs text-slate-300">
+          <div className="mt-3 grid grid-cols-2 gap-3 pt-3 border-t border-white/20 text-xs text-white/90">
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase block font-semibold">Total Paid this Year</span>
+              <span className="text-[10px] text-white/75 dark:text-slate-400 uppercase block font-semibold">Total Paid this Year</span>
               <span className="text-xl font-bold text-white font-mono">₹48,250</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase block font-semibold">Current Balance</span>
-              <span className="text-xl font-bold text-emerald-400 font-mono">₹0.00</span>
+              <span className="text-[10px] text-white/75 dark:text-slate-400 uppercase block font-semibold">Current Balance</span>
+              <span className="text-xl font-bold text-white dark:text-emerald-400 font-mono">₹0.00</span>
             </div>
           </div>
         </div>

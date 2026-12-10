@@ -94,14 +94,14 @@ export const CabOverstayScreen: React.FC<CabOverstayScreenProps> = ({
 
         {/* Active Cab Live Monitor Card */}
         {activeCab && (
-          <div className="p-5 rounded-3xl bg-gradient-to-br from-obsidian-900 to-obsidian-950 text-white border border-obsidian-800 shadow-elevated">
+          <div className="p-5 rounded-3xl bg-gradient-to-br from-[#12D05B] via-[#04BB49] to-[#029D3C] dark:from-obsidian-900 dark:to-obsidian-950 text-white border border-[#BDEBD9]/50 dark:border-obsidian-800 shadow-[0_12px_28px_-6px_rgba(4,187,73,0.3)]">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
+              <span className="text-[10px] font-bold text-white/95 dark:text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
                 <Clock size={13} />
                 <span>Active Cab on Campus</span>
               </span>
-              <span className="text-xs font-mono font-bold text-emerald-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-xs font-mono font-bold text-white dark:text-emerald-400 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-white dark:bg-emerald-400 animate-pulse" />
                 08:42 mins left
               </span>
             </div>
@@ -115,9 +115,9 @@ export const CabOverstayScreen: React.FC<CabOverstayScreenProps> = ({
                   <span className="bg-amber-400 text-black font-mono font-black px-2 py-0.5 rounded border border-amber-600/30 text-[11px] tracking-wider">
                     {activeCab.plate}
                   </span>
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400">Boom Barrier Passed</span>
+                  <span className="text-[11px] text-white/85 dark:text-slate-400">Boom Barrier Passed</span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+                <p className="text-[11px] text-white/85 dark:text-slate-400 mt-1.5">
                   Entered {activeCab.entryTime} at {activeCab.gate} • Tower 2 Drop
                 </p>
               </div>
@@ -125,7 +125,7 @@ export const CabOverstayScreen: React.FC<CabOverstayScreenProps> = ({
               <button
                 type="button"
                 onClick={() => showToast('Calling driver Manoj Kumar...')}
-                className="w-11 h-11 rounded-2xl bg-cobalt-600 text-white flex items-center justify-center hover:bg-cobalt-500 transition-colors shadow-md shadow-cobalt-600/30 press-scale"
+                className="w-11 h-11 rounded-2xl bg-[#1A1A1A] dark:bg-cobalt-600 text-white flex items-center justify-center hover:bg-black transition-colors shadow-md press-scale"
                 title="Call Cab Driver"
               >
                 <Phone size={18} />

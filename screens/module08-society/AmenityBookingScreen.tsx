@@ -599,7 +599,7 @@ export const AmenityBookingScreen: React.FC<AmenityBookingScreenProps> = ({ onBa
   );
 
   return (
-    <div className="w-full h-full flex flex-col justify-between bg-[#F8FAF9] dark:bg-[#070A11] text-slate-900 dark:text-white select-none relative overflow-hidden text-left">
+    <div className="w-full h-full flex flex-col justify-between bg-[#E0FFE9] dark:bg-[#070A11] text-[#1A1A1A] dark:text-white select-none relative overflow-hidden text-left">
       {/* Toast Notification Container */}
       {toastMsg && (
         <div className="absolute top-14 left-4 right-4 z-50 p-3 rounded-2xl bg-[#0B1528]/95 dark:bg-[#070A11]/95 text-white border border-[#04BB49]/40 text-xs font-semibold shadow-2xl flex items-center gap-2.5 animate-in slide-in-from-top duration-200">
@@ -611,7 +611,7 @@ export const AmenityBookingScreen: React.FC<AmenityBookingScreenProps> = ({ onBa
       {/* ========================================================
           TOP APP BAR (MATCHING USER REFERENCE SCREENSHOTS)
           ======================================================== */}
-      <div className="w-full bg-white dark:bg-[#0B0F19] border-b border-slate-200/80 dark:border-white/10 shrink-0 z-20 shadow-xs">
+      <div className="w-full bg-[#E0FFE9]/95 dark:bg-[#0B0F19] border-b border-[#BDEBD9] dark:border-white/10 shrink-0 z-20 shadow-xs">
         {viewState === 'catalog' ? (
           <div className="flex flex-col">
             {/* Top Navigation Row */}
@@ -620,12 +620,12 @@ export const AmenityBookingScreen: React.FC<AmenityBookingScreenProps> = ({ onBa
                 <button
                   type="button"
                   onClick={onBack}
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors press-scale"
+                  className="w-9 h-9 rounded-full bg-[#FEFEFE] border border-[#BDEBD9] dark:border-white/10 dark:bg-white/5 flex items-center justify-center text-[#1A1A1A] dark:text-slate-200 hover:bg-[#EAF9F3] dark:hover:bg-white/10 transition-colors press-scale"
                   aria-label="Back to Society Hub"
                 >
-                  <ArrowLeft size={22} strokeWidth={2.4} />
+                  <ArrowLeft size={20} strokeWidth={2.4} />
                 </button>
-                <h1 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
+                <h1 className="text-lg font-bold text-[#1A1A1A] dark:text-white tracking-tight">
                   Amenities
                 </h1>
               </div>
@@ -634,27 +634,27 @@ export const AmenityBookingScreen: React.FC<AmenityBookingScreenProps> = ({ onBa
               <button
                 type="button"
                 onClick={() => setViewState('my_bookings')}
-                className="h-8 px-3 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 shadow-2xs hover:border-[#04BB49] hover:text-[#04BB49] transition-all press-scale"
+                className="h-8 px-3 rounded-xl border border-[#BDEBD9] dark:border-white/15 bg-[#FEFEFE] dark:bg-white/5 text-[#1A1A1A] dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 shadow-2xs hover:border-[#04BB49] hover:text-[#04BB49] transition-all press-scale"
               >
                 <span>My Bookings</span>
-                <Calendar size={13} className="text-slate-600 dark:text-slate-300" />
+                <Calendar size={13} className="text-[#04BB49] dark:text-slate-300" />
               </button>
             </div>
 
             {/* Segmented Control: AMENITIES | CLASSES (Exact screenshot layout) */}
-            <div className="w-full grid grid-cols-2 border-t border-slate-100 dark:border-white/5 text-xs font-extrabold uppercase tracking-wider">
+            <div className="w-full grid grid-cols-2 border-t border-[#BDEBD9]/80 dark:border-white/5 text-xs font-extrabold uppercase tracking-wider bg-[#FFFFFF]/70 dark:bg-transparent">
               <button
                 type="button"
                 onClick={() => setCatalogTab('amenities')}
                 className={`py-3 text-center transition-all relative ${
                   catalogTab === 'amenities'
-                    ? 'text-slate-900 dark:text-white font-extrabold'
-                    : 'text-slate-400 dark:text-slate-500 font-bold hover:text-slate-700'
+                    ? 'text-[#1A1A1A] dark:text-white font-extrabold'
+                    : 'text-[#1A1A1A]/50 dark:text-slate-500 font-bold hover:text-[#1A1A1A]'
                 }`}
               >
                 <span>AMENITIES</span>
                 {catalogTab === 'amenities' && (
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-slate-900 dark:bg-white rounded-full animate-in fade-in" />
+                  <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#04BB49] dark:bg-white rounded-full animate-in fade-in" />
                 )}
               </button>
 

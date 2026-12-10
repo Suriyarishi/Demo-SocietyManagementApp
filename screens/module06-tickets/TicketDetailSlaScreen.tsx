@@ -231,16 +231,16 @@ export const TicketDetailSlaScreen: React.FC<TicketDetailSlaScreenProps> = ({
           </div>
         </div>
 
-        {/* SLA Countdown Timer Card (Shown cleanly while ticket is active) */}
+        {/* SLA Countdown Timer Card (Lockdoor-Primary #04BB49 Gradient in Light Theme) */}
         {!isResolvedOrClosed && (
-          <div className="p-4 rounded-3xl bg-gradient-to-br from-obsidian-900 via-obsidian-950 to-black text-white border border-obsidian-800 shadow-elevated relative overflow-hidden">
+          <div className="p-4 rounded-3xl bg-gradient-to-br from-[#12D05B] via-[#04BB49] to-[#029D3C] dark:from-obsidian-900 dark:via-obsidian-950 dark:to-black text-white border border-[#BDEBD9]/50 dark:border-obsidian-800 shadow-[0_12px_28px_-6px_rgba(4,187,73,0.3)] relative overflow-hidden">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
+              <span className="text-[10px] font-bold text-white/95 dark:text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
                 <Clock size={13} />
                 <span>SLA Resolution Clock</span>
               </span>
-              <span className="text-xs font-mono font-bold text-emerald-400 flex items-center gap-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-xs font-mono font-bold text-white dark:text-emerald-400 flex items-center gap-1">
+                <span className="w-1.5 h-1.5 rounded-full bg-white dark:bg-emerald-400 animate-pulse" />
                 On Track
               </span>
             </div>
@@ -251,8 +251,8 @@ export const TicketDetailSlaScreen: React.FC<TicketDetailSlaScreenProps> = ({
               </span>
             </div>
 
-            <div className="mt-2.5 w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
-              <div className="bg-emerald-500 h-full w-[65%] rounded-full" />
+            <div className="mt-2.5 w-full bg-white/25 dark:bg-white/10 h-1.5 rounded-full overflow-hidden">
+              <div className="bg-white dark:bg-emerald-500 h-full w-[65%] rounded-full" />
             </div>
           </div>
         )}

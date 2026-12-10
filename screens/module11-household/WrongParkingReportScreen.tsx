@@ -167,7 +167,7 @@ export const WrongParkingReportScreen: React.FC<WrongParkingReportScreenProps> =
   const progressPct = Math.round(((15 * 60 - remainingSeconds) / (15 * 60)) * 100);
 
   return (
-    <div className="w-full min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#070A11] text-left pb-20 animate-in fade-in duration-200">
+    <div className="w-full min-h-full flex flex-col bg-[#E0FFE9] dark:bg-[#070A11] text-left pb-20 animate-in fade-in duration-200">
       {/* Toast Notification */}
       {toastMsg && (
         <div className="absolute top-14 left-3 right-3 z-50 p-3 rounded-2xl bg-slate-900/95 text-white border border-white/10 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top duration-200">
@@ -186,8 +186,8 @@ export const WrongParkingReportScreen: React.FC<WrongParkingReportScreenProps> =
         className="hidden"
       />
 
-      {/* Sticky Minimal Header */}
-      <header className="sticky top-0 z-30 glass-dock border-b border-slate-200/80 dark:border-white/10 px-4 py-3 flex items-center justify-between gap-2">
+      {/* Sticky Minimal Header (Lockdoor-Navbar Top #E0FFE9) */}
+      <header className="sticky top-0 z-30 bg-[#E0FFE9]/95 dark:bg-[#0B0F19]/95 backdrop-blur-xl border-b border-[#BDEBD9] dark:border-white/10 px-4 py-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
@@ -219,7 +219,7 @@ export const WrongParkingReportScreen: React.FC<WrongParkingReportScreenProps> =
                 1. Location
               </span>
 
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 shadow-2xs flex flex-col gap-3">
+              <div className="p-3.5 rounded-2xl bg-[#FEFEFE] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/10 shadow-2xs flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-[#E8FBF0] dark:bg-[#0A2E18] flex items-center justify-center shrink-0">
@@ -285,7 +285,7 @@ export const WrongParkingReportScreen: React.FC<WrongParkingReportScreenProps> =
                 </button>
               </div>
 
-              <div className="h-12 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-300/80 dark:border-white/15 focus-within:border-[#04BB49] focus-within:ring-4 focus-within:ring-[#04BB49]/15 flex items-center overflow-hidden shadow-2xs">
+              <div className="h-12 rounded-2xl bg-[#FEFEFE] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/15 focus-within:border-[#04BB49] focus-within:ring-4 focus-within:ring-[#04BB49]/15 flex items-center overflow-hidden shadow-2xs">
                 <div className="w-11 h-full bg-slate-900 dark:bg-white/10 text-white flex flex-col items-center justify-center shrink-0">
                   <span className="text-[8.5px] font-extrabold tracking-widest text-[#0ECD5A]">
                     IND
@@ -346,7 +346,7 @@ export const WrongParkingReportScreen: React.FC<WrongParkingReportScreenProps> =
               </div>
 
               {attachedPhotoUrl ? (
-                <div className="rounded-2xl overflow-hidden bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 shadow-2xs">
+                <div className="rounded-2xl overflow-hidden bg-[#FEFEFE] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/10 shadow-2xs">
                   <img
                     src={attachedPhotoUrl}
                     alt={attachedPhotoTitle}

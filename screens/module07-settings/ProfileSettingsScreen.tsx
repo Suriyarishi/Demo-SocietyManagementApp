@@ -88,23 +88,23 @@ export const ProfileSettingsScreen: React.FC<ProfileSettingsScreenProps> = ({
 
       <div className="flex flex-col gap-4">
         {/* Header Bar */}
-        <div className="flex items-center justify-between pb-1 border-b border-slate-200/80 dark:border-obsidian-800">
+        <div className="flex items-center justify-between pb-2 border-b border-[#BDEBD9] dark:border-obsidian-800">
           <button
             type="button"
             onClick={onBack}
-            className="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-900 dark:hover:bg-obsidian-850 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-obsidian-800 press-scale"
+            className="w-10 h-10 rounded-2xl bg-[#FEFEFE] hover:bg-[#EAF9F3] dark:bg-obsidian-900 dark:hover:bg-obsidian-850 flex items-center justify-center text-[#1A1A1A] dark:text-slate-200 transition-colors border border-[#BDEBD9] dark:border-obsidian-800 press-scale"
             title="Back to Home Hub"
           >
             <ArrowLeft size={18} strokeWidth={2.4} />
           </button>
-          <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+          <span className="text-[11px] font-bold text-[#5B5B5B] dark:text-slate-400 uppercase tracking-wider">
             Resident Governance & Settings
           </span>
           <div className="w-10" />
         </div>
 
         {/* Resident Identity Card (Clean & Neat UI/UX Architecture) */}
-        <div className="rounded-3xl bg-white dark:bg-[#0B0F19] border border-slate-200/90 dark:border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.04)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] p-4 relative overflow-hidden transition-all flex flex-col gap-3.5">
+        <div className="rounded-3xl bg-[#FEFEFE] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/10 shadow-[0_8px_28px_rgba(4,187,73,0.06)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] p-4 relative overflow-hidden transition-all flex flex-col gap-3.5">
           {/* Subtle Top Emerald Micro-Gradient Accent */}
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#04BB49] via-[#0ECD5A] to-[#6EE3A1] opacity-75" />
 

@@ -41,12 +41,12 @@ export const MobileDeviceFrame: React.FC<MobileDeviceFrameProps> = ({ children }
           {/* Inner Glass Screen Chassis (Dark Mode Scoped Strictly to Phone Screen) */}
           <div
             className={`w-full h-full rounded-[43px] overflow-hidden flex flex-col relative border border-black/10 dark:border-white/10 shadow-inner ${
-              isDarkMode ? 'dark bg-[#070A11] text-slate-100' : 'bg-white text-slate-900'
+              isDarkMode ? 'dark bg-[#070A11] text-slate-100' : 'bg-[#E0FFE9] text-[#1A1A1A]'
             }`}
           >
-            {/* Native iOS Status Bar with In-Line Dynamic Island */}
-            <div className="w-full h-11 px-6 flex items-center justify-between text-xs select-none z-30 bg-white dark:bg-[#070A11] border-b border-slate-100/80 dark:border-white/5 shrink-0">
-              <span className="font-mono text-xs font-bold text-slate-800 dark:text-slate-100">{timeStr}</span>
+            {/* Native iOS Status Bar with In-Line Dynamic Island (Lockdoor-Navbar Top #E0FFE9) */}
+            <div className="w-full h-11 px-6 flex items-center justify-between text-xs select-none z-30 bg-[#E0FFE9] dark:bg-[#070A11] border-b border-[#BDEBD9]/45 dark:border-white/5 shrink-0">
+              <span className="font-mono text-xs font-bold text-[#1A1A1A] dark:text-slate-100">{timeStr}</span>
 
               {/* Centered Dynamic Island Notch */}
               <div className="w-24 h-5 bg-black rounded-full flex items-center justify-between px-2.5 border border-white/10 shadow-sm pointer-events-none">
@@ -54,7 +54,7 @@ export const MobileDeviceFrame: React.FC<MobileDeviceFrameProps> = ({ children }
                 <div className="w-1.5 h-1.5 rounded-full bg-emerald-500/90 animate-pulse" />
               </div>
 
-              <div className="flex items-center gap-1.5 text-slate-800 dark:text-slate-100">
+              <div className="flex items-center gap-1.5 text-[#1A1A1A] dark:text-slate-100">
                 <span className="text-[10px] font-extrabold tracking-wider">5G</span>
                 <Wifi size={13} strokeWidth={2.4} />
                 <div className="flex items-center gap-0.5">
@@ -64,10 +64,10 @@ export const MobileDeviceFrame: React.FC<MobileDeviceFrameProps> = ({ children }
               </div>
             </div>
 
-            {/* Screen Content Viewport (Strictly below the status bar, perfectly contained) */}
+            {/* Screen Content Viewport (LD-BG #E0FFE9 in Light Theme) */}
             <div
               id="mobile-screen-viewport"
-              className="w-full flex-1 overflow-hidden bg-slate-50 dark:bg-[#070A11] text-slate-900 dark:text-slate-100 relative flex flex-col"
+              className="w-full flex-1 overflow-hidden bg-[#E0FFE9] dark:bg-[#070A11] text-[#1A1A1A] dark:text-slate-100 relative flex flex-col"
             >
               {children}
             </div>

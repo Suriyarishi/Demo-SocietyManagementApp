@@ -89,13 +89,13 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
         {/* ========================================================
             1. FROSTED GLASSPHISM HEADER
             ======================================================== */}
-        <div className="px-4 py-2.5 glass-dock sticky top-0 z-30 flex items-center justify-between">
+        <div className="px-4 py-2.5 bg-[#E0FFE9]/95 dark:bg-obsidian-900/95 backdrop-blur-xl border-b border-[#BDEBD9] dark:border-obsidian-800 sticky top-0 z-30 flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {onBack && (
               <button
                 type="button"
                 onClick={onBack}
-                className="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-800 dark:hover:bg-obsidian-750 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-obsidian-700 press-scale shrink-0"
+                className="w-9 h-9 rounded-xl bg-[#FEFEFE] hover:bg-[#EAF9F3] dark:bg-obsidian-800 dark:hover:bg-obsidian-750 flex items-center justify-center text-[#1A1A1A] dark:text-slate-200 transition-colors border border-[#BDEBD9] dark:border-obsidian-700 press-scale shrink-0"
                 title="Back to Previous Screen"
                 aria-label="Back"
               >
@@ -104,12 +104,12 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
             )}
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] font-bold text-cobalt-600 dark:text-cobalt-400 uppercase tracking-widest truncate">
+                <span className="w-2 h-2 rounded-full bg-[#04BB49] animate-pulse" />
+                <span className="text-[10px] font-bold text-[#04BB49] dark:text-emerald-400 uppercase tracking-widest truncate">
                   FACILITY HELPDESK
                 </span>
               </div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+              <h2 className="text-base sm:text-lg font-extrabold text-[#1A1A1A] dark:text-white tracking-tight truncate">
                 Complaints & Tickets
               </h2>
             </div>
@@ -120,7 +120,7 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
               <button
                 type="button"
                 onClick={onOpenSearch}
-                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-[#E8FBF0] dark:bg-obsidian-800 dark:hover:bg-[#0A2E18] border border-slate-200 dark:border-obsidian-700 flex items-center justify-center press-scale shrink-0"
+                className="w-8 h-8 rounded-xl bg-[#FEFEFE] hover:bg-[#EAF9F3] dark:bg-obsidian-800 dark:hover:bg-[#0A2E18] border border-[#BDEBD9] dark:border-obsidian-700 flex items-center justify-center press-scale shrink-0"
                 title="Search tickets & services"
                 aria-label="Search Helpdesk"
               >
@@ -130,7 +130,7 @@ export const HelpdeskHubScreen: React.FC<HelpdeskHubScreenProps> = ({
             <button
               type="button"
               onClick={onOpenExpressServices}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl glass-pill text-xs font-bold text-cobalt-600 dark:text-cobalt-400 hover:scale-105 transition-all press-scale shadow-sm shrink-0"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FEFEFE] hover:bg-[#EAF9F3] dark:bg-obsidian-800 border border-[#BDEBD9] dark:border-obsidian-700 text-xs font-bold text-[#04BB49] dark:text-emerald-400 hover:scale-105 transition-all press-scale shadow-xs shrink-0"
             >
               <CleaningSparkle3D size={16} />
               <span className="text-[11px]">Home Services</span>

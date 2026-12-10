@@ -628,12 +628,12 @@ const ExpressServicesDiscoveryContent: React.FC<ExpressServicesScreenProps> = ({
   ) : null;
 
   return (
-    <div className="w-full min-h-full flex flex-col justify-between bg-[#F8FAFC] dark:bg-[#070A11] pb-20 text-left animate-in fade-in duration-200 relative">
+    <div className="w-full min-h-full flex flex-col justify-between bg-[#E0FFE9] dark:bg-[#070A11] pb-20 text-left animate-in fade-in duration-200 relative">
       {portalTarget ? createPortal(toastNode, portalTarget) : toastNode}
 
       <div className="flex flex-col gap-5">
         {/* 1. Clean Single-Row Minimal Sticky Header */}
-        <header className="px-4 py-3 glass-dock sticky top-0 z-30 flex items-center justify-between gap-2">
+        <header className="px-4 py-3 bg-[#E0FFE9]/95 dark:bg-[#0B0F19]/95 backdrop-blur-xl border-b border-[#BDEBD9] dark:border-white/10 sticky top-0 z-30 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <button
               type="button"

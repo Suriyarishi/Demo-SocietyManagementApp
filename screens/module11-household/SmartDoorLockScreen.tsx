@@ -83,9 +83,9 @@ export const SmartDoorLockScreen: React.FC<SmartDoorLockScreenProps> = ({ onBack
         </div>
 
         {/* Lock Hero Card */}
-        <div className="p-6 rounded-3xl bg-gradient-to-br from-obsidian-900 via-obsidian-950 to-black text-white border border-obsidian-800 shadow-elevated flex flex-col items-center text-center relative overflow-hidden">
-          <div className="absolute top-3 left-4 flex items-center gap-1 text-[10px] text-slate-400">
-            <Battery size={14} className="text-emerald-400 fill-current" />
+        <div className="p-6 rounded-3xl bg-gradient-to-br from-[#12D05B] via-[#04BB49] to-[#029D3C] dark:from-obsidian-900 dark:via-obsidian-950 dark:to-black text-white border border-[#BDEBD9]/50 dark:border-obsidian-800 shadow-[0_12px_28px_-6px_rgba(4,187,73,0.3)] flex flex-col items-center text-center relative overflow-hidden">
+          <div className="absolute top-3 left-4 flex items-center gap-1 text-[10px] text-white/90">
+            <Battery size={14} className="text-white dark:text-emerald-400 fill-current" />
             <span>94% Battery</span>
           </div>
 
@@ -105,8 +105,8 @@ export const SmartDoorLockScreen: React.FC<SmartDoorLockScreenProps> = ({ onBack
             onClick={handleToggleLock}
             className={`px-4 py-1.5 rounded-full flex items-center justify-center gap-1.5 transition-all mb-2 press-scale shadow-lg border ${
               isLocked
-                ? 'bg-emerald-600/30 text-emerald-300 border-emerald-500/50'
-                : 'bg-amber-600/30 text-amber-300 border-amber-500/50'
+                ? 'bg-white/20 text-white border-white/35 dark:bg-emerald-600/30 dark:text-emerald-300 dark:border-emerald-500/50'
+                : 'bg-amber-400 text-[#1A1A1A] border-amber-300 dark:bg-amber-600/30 dark:text-amber-300 dark:border-amber-500/50'
             }`}
             title="Tap to Lock/Unlock"
           >
@@ -119,7 +119,7 @@ export const SmartDoorLockScreen: React.FC<SmartDoorLockScreenProps> = ({ onBack
           <h3 className="text-base font-extrabold text-white">
             {isLocked ? 'Front Door is Secured' : 'Front Door is Unlocked'}
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-white/85 dark:text-slate-400 mt-0.5">
             Yale Assure Deadbolt 2026 • Tower 2 - Flat 1204
           </p>
         </div>

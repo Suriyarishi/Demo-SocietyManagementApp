@@ -86,22 +86,22 @@ export const GuestPassShareScreen: React.FC<GuestPassShareScreenProps> = ({
           </p>
         </div>
 
-        {/* Luxury Perforated Ticket Pass Card */}
-        <div className="relative rounded-3xl bg-gradient-to-b from-obsidian-900 via-obsidian-950 to-black text-white border border-obsidian-800 shadow-elevated overflow-hidden ticket-perforated">
+        {/* Luxury Perforated Ticket Pass Card (Lockdoor-Primary #04BB49 Gradient in Light Theme) */}
+        <div className="relative rounded-3xl bg-gradient-to-b from-[#12D05B] via-[#04BB49] to-[#029D3C] dark:from-obsidian-900 dark:via-obsidian-950 dark:to-black text-white border border-[#BDEBD9]/50 dark:border-obsidian-800 shadow-[0_12px_28px_-6px_rgba(4,187,73,0.3)] overflow-hidden ticket-perforated">
           {/* Ticket Header */}
-          <div className="p-5 pb-4 border-b border-white/10 flex items-center justify-between">
+          <div className="p-5 pb-4 border-b border-white/20 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-cobalt-600 text-white flex items-center justify-center text-xs shadow-md shadow-cobalt-600/30">
+              <div className="w-8 h-8 rounded-xl bg-white/20 dark:bg-cobalt-600 text-white flex items-center justify-center text-xs shadow-sm">
                 <ShieldCheck size={18} />
               </div>
               <div>
-                <span className="text-[11px] font-extrabold tracking-wider uppercase text-slate-100 block leading-tight">
+                <span className="text-[11px] font-extrabold tracking-wider uppercase text-white block leading-tight">
                   HUNT LOCKDOOR PASS
                 </span>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400">Gate 1 & Gate 2 Clearance</span>
+                <span className="text-[10px] text-white/85 dark:text-slate-400">Gate 1 & Gate 2 Clearance</span>
               </div>
             </div>
-            <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-500/40 font-bold uppercase">
+            <span className="text-[10px] font-mono text-white dark:text-emerald-400 bg-white/20 dark:bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-white/30 dark:border-emerald-500/40 font-bold uppercase">
               Pre-Approved
             </span>
           </div>
@@ -109,11 +109,11 @@ export const GuestPassShareScreen: React.FC<GuestPassShareScreenProps> = ({
           {/* Ticket Body: PIN & QR Code */}
           <div className="p-5 text-center flex flex-col items-center gap-4">
             <div>
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block">
+              <span className="text-[10px] font-bold text-white/85 dark:text-slate-400 uppercase tracking-widest block">
                 6-Digit Entry Code
               </span>
               <div className="mt-1 flex items-center justify-center gap-2.5">
-                <span className="text-3xl font-mono font-extrabold text-white tracking-widest bg-white/5 px-3 py-1 rounded-xl border border-white/10">
+                <span className="text-3xl font-mono font-extrabold text-white tracking-widest bg-white/15 px-3 py-1 rounded-xl border border-white/25">
                   {entryCode}
                 </span>
                 <button

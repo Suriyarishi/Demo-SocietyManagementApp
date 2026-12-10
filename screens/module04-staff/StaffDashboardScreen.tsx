@@ -178,7 +178,7 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
   const notInCount = staffList.filter((s) => s.status === 'not_in_campus').length;
 
   return (
-    <div className="w-full min-h-full flex flex-col bg-[#F8FAF9] dark:bg-obsidian-950 text-slate-900 dark:text-white text-left animate-in fade-in duration-200 relative pb-16">
+    <div className="w-full min-h-full flex flex-col bg-[#E0FFE9] dark:bg-obsidian-950 text-[#1A1A1A] dark:text-white text-left animate-in fade-in duration-200 relative pb-16">
       {/* Toast Notification Container */}
       {toastMsg && (
         <div className="absolute top-14 left-4 right-4 z-50 p-3 rounded-2xl bg-slate-900/95 text-white border border-[#04BB49]/40 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top duration-200 backdrop-blur-md">
@@ -188,23 +188,23 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
       )}
 
       {/* Sticky Top Header Bar */}
-      <div className="px-4 py-3 bg-white/90 dark:bg-obsidian-900/90 backdrop-blur-md border-b border-slate-100 dark:border-white/5 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+      <div className="px-4 py-3 bg-[#E0FFE9]/95 dark:bg-obsidian-900/90 backdrop-blur-md border-b border-[#BDEBD9] dark:border-white/5 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
         <div className="flex items-center gap-2.5">
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors press-scale"
+              className="w-8 h-8 rounded-full bg-[#FEFEFE] hover:bg-[#EAF9F3] dark:bg-white/10 dark:hover:bg-white/20 border border-[#BDEBD9] dark:border-transparent flex items-center justify-center text-[#1A1A1A] dark:text-slate-200 transition-colors press-scale"
               aria-label="Back"
             >
-              <ArrowLeft size={18} className="text-slate-800 dark:text-white" />
+              <ArrowLeft size={18} className="text-[#1A1A1A] dark:text-white" />
             </button>
           )}
           <div>
-            <h1 className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h1 className="text-base font-extrabold text-[#1A1A1A] dark:text-white tracking-tight leading-tight">
               Daily Help
             </h1>
-            <p className="text-[10px] font-semibold text-slate-400 dark:text-slate-500">
+            <p className="text-[10px] font-semibold text-[#5B5B5B] dark:text-slate-500">
               Tower 10 • Flat 1204
             </p>
           </div>
@@ -214,7 +214,7 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
         <button
           type="button"
           onClick={onBrowseDirectory}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#E8FBF0] dark:bg-emerald-950/60 border border-[#04BB49]/20 text-xs font-bold text-[#03963B] dark:text-[#0ECD5A] hover:bg-[#d4f8e1] transition-all press-scale shadow-2xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FEFEFE] dark:bg-emerald-950/60 border border-[#BDEBD9] dark:border-[#04BB49]/30 text-xs font-bold text-[#04BB49] dark:text-[#0ECD5A] hover:bg-[#EAF9F3] transition-all press-scale shadow-2xs"
         >
           <CompassDirectory3D size={16} />
           <span>Find daily help</span>
@@ -224,7 +224,7 @@ export const StaffDashboardScreen: React.FC<StaffDashboardScreenProps> = ({
       {/* Main Content Area - Flows from top without awkward voids */}
       <div className="flex-1 p-4 flex flex-col gap-4">
         {/* SECTION 1: Status & Household Summary Bar */}
-        <div className="flex items-center justify-between gap-2 bg-white dark:bg-slate-900/80 p-2 rounded-2xl border border-slate-100 dark:border-white/10 shadow-2xs">
+        <div className="flex items-center justify-between gap-2 bg-[#FEFEFE] dark:bg-slate-900/80 p-2 rounded-2xl border border-[#BDEBD9] dark:border-white/10 shadow-2xs">
           <button
             type="button"
             onClick={() => setActiveFilter('all')}

@@ -135,10 +135,10 @@ export const PinlessEntryScreen: React.FC<PinlessEntryScreenProps> = ({ onBack }
         </div>
 
         {/* Radar Scanner Visual Card */}
-        <div className="p-5 rounded-3xl bg-gradient-to-br from-obsidian-900 via-obsidian-950 to-black text-white border border-obsidian-800 shadow-elevated relative overflow-hidden flex flex-col items-center text-center">
-          <div className="w-24 h-24 rounded-full bg-cobalt-600/20 border border-cobalt-500/30 flex items-center justify-center relative my-2">
-            <div className="w-16 h-16 rounded-full bg-cobalt-600/30 border border-cobalt-400/40 flex items-center justify-center animate-ping pointer-events-none" />
-            <div className="w-12 h-12 rounded-full bg-cobalt-600 text-white flex items-center justify-center shadow-lg relative z-10">
+        <div className="p-5 rounded-3xl bg-gradient-to-br from-[#12D05B] via-[#04BB49] to-[#029D3C] dark:from-obsidian-900 dark:via-obsidian-950 dark:to-black text-white border border-[#BDEBD9]/50 dark:border-obsidian-800 shadow-[0_12px_28px_-6px_rgba(4,187,73,0.3)] relative overflow-hidden flex flex-col items-center text-center">
+          <div className="w-24 h-24 rounded-full bg-white/15 border border-white/30 flex items-center justify-center relative my-2">
+            <div className="w-16 h-16 rounded-full bg-white/25 border border-white/40 flex items-center justify-center animate-ping pointer-events-none" />
+            <div className="w-12 h-12 rounded-full bg-[#1A1A1A] dark:bg-[#04BB49] text-white flex items-center justify-center shadow-lg relative z-10">
               <Smartphone size={22} />
             </div>
           </div>
@@ -146,12 +146,12 @@ export const PinlessEntryScreen: React.FC<PinlessEntryScreenProps> = ({ onBack }
           <h3 className="text-sm font-extrabold text-white mt-1">
             Scanning Hunt Lockdoor BLE Beacons
           </h3>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 max-w-[260px] mt-0.5">
+          <p className="text-[11px] text-white/85 dark:text-slate-400 max-w-[260px] mt-0.5">
             Hold phone within 2 meters of any turnstile or gate reader to open hands-free.
           </p>
 
-          <div className="mt-4 pt-3 w-full border-t border-white/10 flex items-center justify-between text-xs">
-            <span className="text-slate-500 dark:text-slate-400">Auto-Unlock on Proximity</span>
+          <div className="mt-4 pt-3 w-full border-t border-white/20 flex items-center justify-between text-xs">
+            <span className="text-white/90 dark:text-slate-400">Auto-Unlock on Proximity</span>
             <input
               type="checkbox"
               checked={autoUnlockNearby}
@@ -159,7 +159,7 @@ export const PinlessEntryScreen: React.FC<PinlessEntryScreenProps> = ({ onBack }
                 setAutoUnlockNearby(e.target.checked);
                 showToast(e.target.checked ? 'Auto-Unlock Proximity Active' : 'Auto-Unlock Disabled');
               }}
-              className="w-4 h-4 rounded text-cobalt-600 cursor-pointer"
+              className="w-4 h-4 rounded text-[#1A1A1A] cursor-pointer"
             />
           </div>
         </div>
@@ -167,10 +167,10 @@ export const PinlessEntryScreen: React.FC<PinlessEntryScreenProps> = ({ onBack }
         {/* Nearby Detected Access Points */}
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between px-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B5B5B] dark:text-slate-400">
               Detected Turnstiles & Doors ({beacons.length})
             </span>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
+            <span className="text-[10px] text-[#1A1A1A]/50 dark:text-slate-400 font-mono">
               AES-256 Encrypted
             </span>
           </div>
@@ -179,7 +179,7 @@ export const PinlessEntryScreen: React.FC<PinlessEntryScreenProps> = ({ onBack }
             {beacons.map((b) => (
               <div
                 key={b.id}
-                className="p-3.5 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200/90 dark:border-obsidian-800 shadow-sm flex items-center justify-between"
+                className="p-3.5 rounded-2xl bg-[#FEFEFE] dark:bg-obsidian-900 border border-[#BDEBD9] dark:border-obsidian-800 shadow-sm flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
                   <div

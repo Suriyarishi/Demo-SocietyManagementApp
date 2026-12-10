@@ -185,10 +185,10 @@ export const BookServiceScreen: React.FC<BookServiceScreenProps> = ({
   }
 
   return (
-    <div className="w-full min-h-full flex flex-col justify-between bg-[#F8FAFC] dark:bg-[#070A11] text-left animate-in fade-in duration-200">
+    <div className="w-full min-h-full flex flex-col justify-between bg-[#E0FFE9] dark:bg-[#070A11] text-left animate-in fade-in duration-200">
       <div className="flex flex-col gap-4 pb-6">
         {/* Clean Header */}
-        <header className="px-4 py-3 glass-dock sticky top-0 z-30 flex items-center justify-between gap-2">
+        <header className="px-4 py-3 bg-[#E0FFE9]/95 dark:bg-[#0B0F19]/95 backdrop-blur-xl border-b border-[#BDEBD9] dark:border-white/10 sticky top-0 z-30 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={onBack}

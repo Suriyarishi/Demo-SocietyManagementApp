@@ -163,9 +163,9 @@ export const GlobalSearchScreen: React.FC<GlobalSearchScreenProps> = ({
   const societyName = activeFlat?.societyName || 'Prestige Lakeside Habitat';
 
   return (
-    <div className="w-full min-h-full flex flex-col bg-[#F8FAFC] dark:bg-[#070A11] text-left pb-28 animate-in fade-in duration-200">
-      {/* Sticky Minimal Liquid-Glass Search Header */}
-      <header className="sticky top-0 z-30 glass-dock border-b border-slate-200/80 dark:border-white/10 px-3.5 pt-3 pb-2.5 flex flex-col gap-2.5">
+    <div className="w-full min-h-full flex flex-col bg-[#E0FFE9] dark:bg-[#070A11] text-left pb-28 animate-in fade-in duration-200">
+      {/* Sticky Minimal Liquid-Glass Search Header (Lockdoor-Navbar Top #E0FFE9) */}
+      <header className="sticky top-0 z-30 bg-[#E0FFE9]/95 dark:bg-[#0B0F19]/95 backdrop-blur-xl border-b border-[#BDEBD9] dark:border-white/10 px-3.5 pt-3 pb-2.5 flex flex-col gap-2.5">
         <div className="flex items-center gap-2.5">
           <button
             type="button"
@@ -226,8 +226,8 @@ export const GlobalSearchScreen: React.FC<GlobalSearchScreenProps> = ({
                 onClick={() => setSelectedScope(tab.id)}
                 className={`h-9 px-3 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-all press-scale shrink-0 cursor-pointer ${
                   isSelected
-                    ? 'bg-slate-900 dark:bg-[#04BB49] text-white shadow-xs'
-                    : 'bg-white dark:bg-[#0B0F19] text-slate-600 dark:text-slate-300 border border-slate-200/90 dark:border-white/10 hover:border-[#04BB49]/50'
+                    ? 'bg-[#04BB49] text-white shadow-xs'
+                    : 'bg-[#FEFEFE] dark:bg-[#0B0F19] text-[#5B5B5B] dark:text-slate-300 border border-[#BDEBD9] dark:border-white/10 hover:border-[#04BB49]'
                 }`}
               >
                 <span>{tab.label}</span>

@@ -125,14 +125,14 @@ export const SocietyHubScreen: React.FC<SocietyHubScreenProps> = ({
       )}
 
       <div className="flex flex-col gap-4">
-        {/* Header Bar */}
-        <div className="px-4 py-2.5 bg-white dark:bg-obsidian-900 border-b border-slate-200/80 dark:border-obsidian-800 flex items-center justify-between sticky top-0 z-30">
+        {/* Header Bar (Lockdoor-Navbar Top #E0FFE9) */}
+        <div className="px-4 py-2.5 bg-[#E0FFE9]/95 dark:bg-obsidian-900 border-b border-[#BDEBD9] dark:border-obsidian-800 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {onBack && (
               <button
                 type="button"
                 onClick={onBack}
-                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-800 dark:hover:bg-obsidian-750 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-obsidian-700 press-scale shrink-0"
+                className="w-8 h-8 rounded-xl bg-[#FEFEFE] hover:bg-[#F0FCF5] dark:bg-obsidian-800 dark:hover:bg-obsidian-750 flex items-center justify-center text-[#1A1A1A] dark:text-slate-200 transition-colors border border-[#BDEBD9] dark:border-obsidian-700 press-scale shrink-0"
                 title="Back to Previous Screen"
               >
                 <ArrowLeft size={16} strokeWidth={2.4} />
@@ -140,12 +140,12 @@ export const SocietyHubScreen: React.FC<SocietyHubScreenProps> = ({
             )}
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] font-bold text-cobalt-600 dark:text-cobalt-400 uppercase tracking-widest truncate">
+                <span className="w-2 h-2 rounded-full bg-[#04BB49] animate-pulse" />
+                <span className="text-[10px] font-bold text-[#04BB49] dark:text-cobalt-400 uppercase tracking-widest truncate">
                   COMMUNITY & RESIDENCE
                 </span>
               </div>
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+              <h2 className="text-lg font-extrabold text-[#1A1A1A] dark:text-white tracking-tight truncate">
                 Society Living Hub
               </h2>
             </div>
@@ -174,9 +174,9 @@ export const SocietyHubScreen: React.FC<SocietyHubScreenProps> = ({
           </div>
         </div>
 
-        {/* 8 Feature Action Grid (Matching User Reference Image) */}
+        {/* 8 Feature Action Grid (Lockdoor - card pair 50% #F8FAFC + #BDEBD9 stroke) */}
         <div className="px-3.5">
-          <div className="p-4 rounded-[28px] bg-gradient-to-b from-[#EAF9F3] via-[#F4FDF9] to-[#E7F8F1] dark:from-[#081812] dark:via-[#07130F] dark:to-[#081712] border border-[#BDEBD9]/80 dark:border-emerald-900/40 shadow-sm flex flex-col gap-3">
+          <div className="p-4 rounded-[28px] bg-[#F8FAFC]/50 dark:bg-gradient-to-b dark:from-[#081812] dark:via-[#07130F] dark:to-[#081712] backdrop-blur-md border border-[#BDEBD9] dark:border-emerald-900/40 shadow-sm flex flex-col gap-3">
             <div className="flex items-center justify-between text-xs px-1">
               <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#2E6555] dark:text-emerald-400">
                 SOCIETY LIVING HUB • 8 FEATURES
@@ -355,23 +355,23 @@ export const SocietyHubScreen: React.FC<SocietyHubScreenProps> = ({
 
         {/* Section 2: Clubhouse Amenities Live Slots with 3D Clubhouse */}
         <div className="px-4 flex flex-col gap-2.5">
-          <div className="p-3.5 rounded-3xl bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-white dark:from-obsidian-900 dark:via-obsidian-900 dark:to-obsidian-850 border border-blue-100 dark:border-obsidian-800 flex items-center justify-between gap-3 shadow-sm">
+          <div className="p-3.5 rounded-3xl bg-[#F0FCF5] dark:from-obsidian-900 dark:via-obsidian-900 dark:to-obsidian-850 border border-[#BDEBD9] dark:border-obsidian-800 flex items-center justify-between gap-3 shadow-sm">
             <div className="flex items-center gap-3">
               <Clubhouse3D size={52} />
               <div>
-                <span className="text-[10px] font-extrabold text-cobalt-600 dark:text-cobalt-400 uppercase tracking-widest block">
+                <span className="text-[10px] font-extrabold text-[#04BB49] dark:text-cobalt-400 uppercase tracking-widest block">
                   Clubhouse & Sports
                 </span>
-                <h4 className="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">
+                <h4 className="text-sm font-extrabold text-[#1A1A1A] dark:text-white leading-tight">
                   Amenities Live Booking
                 </h4>
-                <span className="text-[11px] text-slate-500">Banquet, Olympic Pool & Courts</span>
+                <span className="text-[11px] text-[#5B5B5B] dark:text-slate-400">Banquet, Olympic Pool & Courts</span>
               </div>
             </div>
             <button
               type="button"
               onClick={onOpenAmenities}
-              className="px-3 py-1.5 rounded-xl bg-cobalt-600 text-white font-bold text-xs hover:bg-cobalt-700 transition-colors press-scale shrink-0"
+              className="px-3 py-1.5 rounded-xl bg-[#04BB49] text-white font-bold text-xs hover:bg-[#03963B] transition-colors press-scale shrink-0"
             >
               Book Slot
             </button>
@@ -382,7 +382,7 @@ export const SocietyHubScreen: React.FC<SocietyHubScreenProps> = ({
               <div
                 key={idx}
                 onClick={onOpenAmenities}
-                className="p-3 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200/90 dark:border-obsidian-800 shadow-sm flex flex-col justify-between gap-2 cursor-pointer hover:border-cobalt-300 dark:hover:border-cobalt-700 transition-all press-scale"
+                className="p-3 rounded-2xl bg-[#FEFEFE] dark:bg-obsidian-900 border border-[#BDEBD9] dark:border-obsidian-800 shadow-sm flex flex-col justify-between gap-2 cursor-pointer hover:border-[#04BB49] dark:hover:border-cobalt-700 transition-all press-scale"
               >
                 <div>
                   <h5 className="font-extrabold text-slate-900 dark:text-white text-xs leading-tight">

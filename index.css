@@ -43,43 +43,56 @@
     --amber-600: #d97706;
 
     /* ========================================================
-       2. SEMANTIC TOKENS (Light Theme Default)
+       2. LOCKDOOR DESIGN SYSTEM SEMANTIC TOKENS (Light Default)
        ======================================================== */
-    --canvas: #f8fafc;
-    --surface: #ffffff;
-    --surface-elevated: #ffffff;
-    --surface-muted: #f1f5f9;
-    --surface-inset: #e2e8f0;
+    --ld-primary: #04bb49;
+    --ld-bg: #ffffff;
+    --ld-canvas: #e0ffe9;
+    --ld-navbar-top: #e0ffe9;
+    --ld-card: #fefefe;
+    --ld-card-stroke: #bdebd9;
+    --ld-card-2: #f0fcf5;
+    --ld-card-pair: rgba(248, 250, 252, 0.5);
+    --ld-card-new: #eaf9f3;
+    --ld-text-black: #1a1a1a;
+    --ld-text-sec: rgba(26, 26, 26, 0.5);
+    --ld-text-subheading: #5b5b5b;
 
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #94a3b8;
+    --canvas: #e0ffe9;
+    --surface: #fefefe;
+    --surface-elevated: #fefefe;
+    --surface-muted: #f0fcf5;
+    --surface-inset: #eaf9f3;
 
-    --brand-primary: #0f172a;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5b5b5b;
+    --text-muted: rgba(26, 26, 26, 0.5);
+
+    --brand-primary: #1a1a1a;
     --brand-accent: #04bb49;
     --brand-success: #04bb49;
     --brand-warning: #d97706;
     --brand-danger: #dc2626;
 
-    --border-subtle: #e2e8f0;
-    --border-strong: #cbd5e1;
+    --border-subtle: #bdebd9;
+    --border-strong: #99d8c0;
     --ring-focus: rgba(4, 187, 73, 0.35);
 
     /* Shadows */
-    --shadow-ambient: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-    --shadow-elevated: 0 8px 24px -4px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    --shadow-ambient: 0 2px 10px rgba(4, 187, 73, 0.06), 0 4px 12px rgba(26, 26, 26, 0.03);
+    --shadow-elevated: 0 8px 24px -4px rgba(4, 187, 73, 0.12), 0 2px 6px -1px rgba(26, 26, 26, 0.04);
     --shadow-modal: 0 20px 40px -8px rgba(15, 23, 42, 0.16);
 
     /* ========================================================
-       GLASSMORPHISM / LIQUID GLASS TOKENS (Light Mode)
+       GLASSMORPHISM / LOCKDOOR FROSTED TOKENS (Light Mode)
        ======================================================== */
-    --glass-bg: rgba(255, 255, 255, 0.75);
-    --glass-bg-elevated: rgba(255, 255, 255, 0.88);
-    --glass-bg-subtle: rgba(255, 255, 255, 0.55);
-    --glass-border: rgba(255, 255, 255, 0.7);
-    --glass-border-subtle: rgba(226, 232, 240, 0.75);
-    --glass-border-highlight: rgba(255, 255, 255, 0.95);
-    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --glass-bg: rgba(248, 250, 252, 0.5);
+    --glass-bg-elevated: rgba(224, 255, 233, 0.94);
+    --glass-bg-subtle: #f0fcf5;
+    --glass-border: #bdebd9;
+    --glass-border-subtle: #bdebd9;
+    --glass-border-highlight: #bdebd9;
+    --glass-shadow: 0 8px 28px 0 rgba(4, 187, 73, 0.08);
     --glass-blur: 16px;
     --glass-blur-lg: 24px;
   }
@@ -261,7 +274,7 @@
   right: -80px;
   width: 260px;
   height: 260px;
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.18) 0%, rgba(37, 99, 235, 0) 70%);
+  background: radial-gradient(circle, rgba(4, 187, 73, 0.14) 0%, rgba(4, 187, 73, 0) 70%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;

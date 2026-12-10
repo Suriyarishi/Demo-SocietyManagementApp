@@ -66,8 +66,8 @@ export const SearchResultCard: React.FC<SearchResultCardProps> = ({
       onClick={() => onSelect(result)}
       className={`w-full min-h-[68px] p-3 rounded-2xl text-left flex items-center justify-between gap-3 transition-all press-scale group cursor-pointer ${
         isTopMatch
-          ? 'bg-gradient-to-r from-[#E8FBF0]/90 via-white to-white dark:from-[#0A2E18]/70 dark:via-[#0B0F19] dark:to-[#0B0F19] border border-[#04BB49]/45 dark:border-[#0ECD5A]/45 shadow-sm'
-          : 'bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 hover:border-[#04BB49]/50 dark:hover:border-[#0ECD5A]/40 shadow-2xs'
+          ? 'bg-[#EAF9F3] dark:from-[#0A2E18]/70 dark:via-[#0B0F19] dark:to-[#0B0F19] border border-[#04BB49] dark:border-[#0ECD5A]/45 shadow-sm'
+          : 'bg-[#FEFEFE] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/10 hover:border-[#04BB49] dark:hover:border-[#0ECD5A]/40 shadow-2xs'
       }`}
     >
       {/* Left: Visual Anchor (44x44pt Photo or 3D Icon) */}

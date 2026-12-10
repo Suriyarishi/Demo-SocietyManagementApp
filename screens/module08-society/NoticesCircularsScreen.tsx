@@ -102,7 +102,7 @@ export const NoticesCircularsScreen: React.FC<NoticesCircularsScreenProps> = ({ 
   const generalCount = SAMPLE_NOTICES.filter((n) => n.priority === 'general').length;
 
   return (
-    <div className="w-full min-h-full flex flex-col justify-between p-4 pb-24 text-left animate-in fade-in duration-200 bg-slate-50 dark:bg-obsidian-950 no-scrollbar">
+    <div className="w-full min-h-full flex flex-col justify-between p-4 pb-24 text-left animate-in fade-in duration-200 bg-[#E0FFE9] dark:bg-obsidian-950 no-scrollbar">
       {/* Toast Notification */}
       {toastMsg && (
         <div className="fixed top-14 left-4 right-4 z-50 p-3.5 rounded-2xl bg-slate-900/95 dark:bg-obsidian-850 text-white border border-slate-700/80 text-xs font-semibold shadow-2xl flex items-center gap-2.5 animate-in slide-in-from-top duration-200">
@@ -113,42 +113,42 @@ export const NoticesCircularsScreen: React.FC<NoticesCircularsScreenProps> = ({ 
 
       <div className="flex flex-col gap-4">
         {/* Header Bar */}
-        <div className="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-obsidian-800">
+        <div className="flex items-center justify-between pb-3 border-b border-[#BDEBD9] dark:border-obsidian-800">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onBack}
-              className="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-850 dark:hover:bg-obsidian-800 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors border border-slate-200/90 dark:border-white/10 press-scale"
+              className="w-10 h-10 rounded-2xl bg-[#FEFEFE] hover:bg-[#EAF9F3] dark:bg-obsidian-850 dark:hover:bg-obsidian-800 flex items-center justify-center text-[#1A1A1A] dark:text-slate-200 transition-colors border border-[#BDEBD9] dark:border-white/10 press-scale"
               title="Back to Society Hub"
             >
               <ArrowLeft size={19} strokeWidth={2.4} />
             </button>
             <div>
-              <span className="text-[10px] font-black tracking-widest text-[#04bb49] uppercase block">
+              <span className="text-[10px] font-black tracking-widest text-[#04BB49] uppercase block">
                 OFFICIAL COMMUNICATIONS
               </span>
-              <h2 className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+              <h2 className="text-base font-extrabold text-[#1A1A1A] dark:text-white tracking-tight leading-tight">
                 Notices & Circulars
               </h2>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-[#04bb49] border border-[#04bb49]/20">
+            <span className="text-[10.5px] font-mono font-bold px-2 py-0.5 rounded-lg bg-[#EAF9F3] dark:bg-emerald-500/15 text-[#04BB49] border border-[#BDEBD9] dark:border-[#04bb49]/20">
               {SAMPLE_NOTICES.length} Active
             </span>
           </div>
         </div>
 
         {/* Search Bar Input */}
-        <div className="relative flex items-center h-11 rounded-2xl border border-slate-200/90 dark:border-obsidian-800 bg-white dark:bg-obsidian-900 px-3.5 shadow-2xs group focus-within:border-[#04bb49] focus-within:ring-2 focus-within:ring-[#04bb49]/20 transition-all">
-          <Search size={16} className="text-slate-400 group-focus-within:text-[#04bb49] transition-colors shrink-0 mr-2.5" />
+        <div className="relative flex items-center h-11 rounded-2xl border border-[#BDEBD9] dark:border-obsidian-800 bg-[#FEFEFE] dark:bg-obsidian-900 px-3.5 shadow-2xs group focus-within:border-[#04BB49] focus-within:ring-2 focus-within:ring-[#04BB49]/20 transition-all">
+          <Search size={16} className="text-[#5B5B5B] group-focus-within:text-[#04BB49] transition-colors shrink-0 mr-2.5" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search circulars by keyword, tower, or topic..."
-            className="w-full h-full bg-transparent text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none"
+            className="w-full h-full bg-transparent text-xs font-semibold text-[#1A1A1A] dark:text-white placeholder:text-[#1A1A1A]/50 dark:placeholder:text-slate-500 outline-none"
           />
           {searchQuery && (
             <button

@@ -55,8 +55,8 @@ export const SearchPreLaunchpad: React.FC<SearchPreLaunchpadProps> = ({
 
   return (
     <div className="flex flex-col gap-5 animate-in fade-in duration-200">
-      {/* 1. Concierge Search Graphic Strip (Minimalist Spotlight Hero) */}
-      <div className="p-3.5 rounded-3xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 shadow-2xs flex items-center justify-between gap-3">
+      {/* 1. Concierge Search Graphic Strip (LockDoor-card2 #F0FCF5 + #BDEBD9) */}
+      <div className="p-3.5 rounded-3xl bg-[#FEFEFE] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/10 shadow-2xs flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0 flex-1">
           <SearchStudioIllustration
             variant="concierge"
@@ -110,7 +110,7 @@ export const SearchPreLaunchpad: React.FC<SearchPreLaunchpadProps> = ({
             {recentSearches.map((item) => (
               <div
                 key={item}
-                className="inline-flex items-center rounded-full bg-white dark:bg-[#0B0F19] border border-slate-200/90 dark:border-white/10 shadow-2xs overflow-hidden"
+                className="inline-flex items-center rounded-full bg-[#FEFEFE] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/10 shadow-2xs overflow-hidden"
               >
                 <button
                   type="button"
@@ -148,7 +148,7 @@ export const SearchPreLaunchpad: React.FC<SearchPreLaunchpadProps> = ({
               key={qa.id}
               type="button"
               onClick={() => onSelectQuickAction(qa.navigation)}
-              className="p-3 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 hover:border-[#04BB49]/50 text-left flex flex-col gap-2 press-scale shadow-2xs cursor-pointer"
+              className="p-3 rounded-2xl bg-[#F0FCF5] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/10 hover:border-[#04BB49] text-left flex flex-col gap-2 press-scale shadow-2xs cursor-pointer"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="w-9 h-9 rounded-xl bg-slate-50 dark:bg-white/[0.05] border border-slate-200/70 dark:border-white/10 flex items-center justify-center shrink-0">
@@ -196,7 +196,7 @@ export const SearchPreLaunchpad: React.FC<SearchPreLaunchpadProps> = ({
               key={mod.scope}
               type="button"
               onClick={() => onSelectScope(mod.scope)}
-              className="p-2.5 rounded-2xl bg-white dark:bg-[#0B0F19] border border-slate-200/80 dark:border-white/10 hover:border-[#04BB49]/50 flex flex-col items-center justify-center gap-1.5 text-center press-scale shadow-2xs cursor-pointer min-h-[76px]"
+              className="p-2.5 rounded-2xl bg-[#FEFEFE] dark:bg-[#0B0F19] border border-[#BDEBD9] dark:border-white/10 hover:border-[#04BB49] flex flex-col items-center justify-center gap-1.5 text-center press-scale shadow-2xs cursor-pointer min-h-[76px]"
             >
               <div className="w-9 h-9 rounded-xl bg-slate-50 dark:bg-white/[0.05] flex items-center justify-center">
                 <SearchEntityIcon3D iconKey={mod.iconKey} size={22} />

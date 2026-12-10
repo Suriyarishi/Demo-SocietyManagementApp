@@ -229,7 +229,7 @@ export const ServicePaymentPage: React.FC<ServicePaymentPageProps> = ({
   if (gatewayState === 'receipt' && receiptResult) {
     const isCash = receiptResult.paymentMethod === 'CASH';
     return (
-      <div className="w-full min-h-full flex flex-col justify-between bg-[#F8FAFC] dark:bg-[#070A11] p-4 pb-6 text-left animate-in fade-in duration-300 relative">
+      <div className="w-full min-h-full flex flex-col justify-between bg-[#E0FFE9] dark:bg-[#070A11] p-4 pb-6 text-left animate-in fade-in duration-300 relative">
         {toastMsg && (
           <div className="absolute top-3 left-3 right-3 z-50 p-3 rounded-2xl bg-slate-900/95 text-white text-xs font-semibold shadow-xl flex items-center gap-2">
             <CheckCircle2 size={14} className="text-[#0ECD5A] shrink-0" />
@@ -340,7 +340,7 @@ export const ServicePaymentPage: React.FC<ServicePaymentPageProps> = ({
   // 2. Payment Failed & Safe Retry State (Section 9 Compliance)
   if (gatewayState === 'failed') {
     return (
-      <div className="w-full min-h-full flex flex-col justify-between bg-[#F8FAFC] dark:bg-[#070A11] p-5 pb-7 text-left animate-in fade-in duration-200">
+      <div className="w-full min-h-full flex flex-col justify-between bg-[#E0FFE9] dark:bg-[#070A11] p-5 pb-7 text-left animate-in fade-in duration-200">
         <div
           role="alert"
           className="flex-1 flex flex-col items-center justify-center text-center gap-4"
@@ -402,10 +402,10 @@ export const ServicePaymentPage: React.FC<ServicePaymentPageProps> = ({
 
   // 3. Multi-Category Gateway UI
   return (
-    <div className="w-full min-h-full flex flex-col justify-between bg-[#F8FAFC] dark:bg-[#070A11] text-left animate-in fade-in duration-200">
+    <div className="w-full min-h-full flex flex-col justify-between bg-[#E0FFE9] dark:bg-[#070A11] text-left animate-in fade-in duration-200">
       <div className="flex flex-col gap-4 pb-6">
-        {/* Clean Header */}
-        <header className="px-4 py-3 glass-dock sticky top-0 z-30 flex items-center justify-between gap-2">
+        {/* Clean Header (Lockdoor-Navbar Top #E0FFE9) */}
+        <header className="px-4 py-3 bg-[#E0FFE9]/95 dark:bg-[#0B0F19]/95 backdrop-blur-xl border-b border-[#BDEBD9] dark:border-white/10 sticky top-0 z-30 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"

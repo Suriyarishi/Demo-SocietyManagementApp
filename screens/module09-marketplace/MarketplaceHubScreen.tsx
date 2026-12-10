@@ -188,23 +188,23 @@ export const MarketplaceHubScreen: React.FC<MarketplaceHubScreenProps> = ({
 
       <div className="flex flex-col gap-4">
         {/* Header Bar */}
-        <div className="flex items-center justify-between pb-1 border-b border-slate-200/80 dark:border-obsidian-800">
+        <div className="flex items-center justify-between pb-2 border-b border-[#BDEBD9] dark:border-obsidian-800">
           <div className="flex items-center gap-2.5">
             {onBack && (
               <button
                 type="button"
                 onClick={onBack}
-                className="w-10 h-10 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-900 dark:hover:bg-obsidian-850 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-obsidian-800 press-scale"
+                className="w-10 h-10 rounded-2xl bg-[#FEFEFE] hover:bg-[#EAF9F3] dark:bg-obsidian-900 dark:hover:bg-obsidian-850 flex items-center justify-center text-[#1A1A1A] dark:text-slate-200 transition-colors border border-[#BDEBD9] dark:border-obsidian-800 press-scale"
                 title="Back to Previous Screen"
               >
                 <ArrowLeft size={18} strokeWidth={2.4} />
               </button>
             )}
             <div>
-              <span className="text-[10px] font-bold text-cobalt-600 dark:text-cobalt-400 uppercase tracking-widest block">
+              <span className="text-[10px] font-bold text-[#04BB49] dark:text-emerald-400 uppercase tracking-widest block">
                 COMMUNITY MARKETPLACE
               </span>
-              <h2 className="text-base font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+              <h2 className="text-base font-extrabold text-[#1A1A1A] dark:text-white tracking-tight leading-tight">
                 Resident Pre-Loved & Goods
               </h2>
             </div>
@@ -213,7 +213,7 @@ export const MarketplaceHubScreen: React.FC<MarketplaceHubScreenProps> = ({
           <button
             type="button"
             onClick={onCreateListing}
-            className="h-9 px-3 rounded-2xl bg-cobalt-600 hover:bg-cobalt-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-colors press-scale"
+            className="h-9 px-3 rounded-2xl bg-[#04BB49] hover:bg-[#039F3E] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm shadow-[#04BB49]/25 transition-colors press-scale"
           >
             <MarketplaceStore3D size={16} />
             <span>Sell Item</span>

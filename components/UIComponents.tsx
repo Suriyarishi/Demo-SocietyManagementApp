@@ -46,14 +46,14 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const variantStyles = {
-    primary: 'bg-cobalt-600 hover:bg-cobalt-700 active:bg-cobalt-800 text-white shadow-sm focus:ring-cobalt-500 disabled:bg-slate-300 dark:disabled:bg-obsidian-800 disabled:text-slate-500 dark:disabled:text-slate-600 disabled:cursor-not-allowed',
-    secondary: 'bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-850 dark:bg-obsidian-800 dark:hover:bg-obsidian-750 dark:text-slate-100 border border-slate-200 dark:border-obsidian-700 focus:ring-slate-400',
-    outline: 'border border-slate-300 dark:border-obsidian-700 hover:bg-slate-50 dark:hover:bg-obsidian-850 text-slate-700 dark:text-slate-200 focus:ring-cobalt-500',
-    ghost: 'hover:bg-slate-100 dark:hover:bg-obsidian-800 text-slate-600 dark:text-slate-300 focus:ring-slate-400',
+    primary: 'bg-[#04BB49] hover:bg-[#03963B] active:bg-[#057531] text-white shadow-sm focus:ring-[#04BB49] disabled:bg-slate-300 dark:disabled:bg-obsidian-800 disabled:text-slate-500 dark:disabled:text-slate-600 disabled:cursor-not-allowed',
+    secondary: 'bg-[#F0FCF5] hover:bg-[#EAF9F3] active:bg-[#E0FFE9] text-[#1A1A1A] dark:bg-obsidian-800 dark:hover:bg-obsidian-750 dark:text-slate-100 border border-[#BDEBD9] dark:border-obsidian-700 focus:ring-[#04BB49]',
+    outline: 'border border-[#BDEBD9] dark:border-obsidian-700 bg-[#FEFEFE] hover:bg-[#F0FCF5] dark:bg-transparent dark:hover:bg-obsidian-850 text-[#1A1A1A] dark:text-slate-200 focus:ring-[#04BB49]',
+    ghost: 'hover:bg-[#EAF9F3] dark:hover:bg-obsidian-800 text-[#5B5B5B] dark:text-slate-300 focus:ring-[#04BB49]',
     danger: 'bg-crimson-600 hover:bg-crimson-700 active:bg-crimson-800 text-white shadow-sm focus:ring-crimson-500',
-    success: 'bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white shadow-sm focus:ring-emerald-500',
+    success: 'bg-[#04BB49] hover:bg-[#03963B] active:bg-[#057531] text-white shadow-sm focus:ring-[#04BB49]',
     whatsapp: 'bg-[#25D366] hover:bg-[#20ba59] active:bg-[#1da850] text-white shadow-md shadow-[#25D366]/20 focus:ring-emerald-400',
-    glass: 'glass-card hover:bg-white/90 dark:hover:bg-obsidian-800 text-slate-900 dark:text-white border-white/50 dark:border-white/15 shadow-md focus:ring-cobalt-400',
+    glass: 'bg-[#F8FAFC]/50 backdrop-blur-md hover:bg-[#FEFEFE] dark:bg-obsidian-900/70 dark:hover:bg-obsidian-800 text-[#1A1A1A] dark:text-white border border-[#BDEBD9] dark:border-white/15 shadow-sm focus:ring-[#04BB49]',
   };
 
   return (
@@ -112,7 +112,7 @@ export const Input: React.FC<InputProps> = ({
   return (
     <div className="w-full flex flex-col gap-1.5 text-left group">
       {label && (
-        <label className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300 tracking-wider uppercase flex items-center gap-1.5">
+        <label className="text-[11px] font-extrabold text-[#1A1A1A] dark:text-slate-300 tracking-wider uppercase flex items-center gap-1.5">
           {label}
         </label>
       )}
@@ -120,18 +120,18 @@ export const Input: React.FC<InputProps> = ({
         relative flex items-center h-[54px] rounded-2xl border transition-all duration-150 shadow-2xs
         ${error 
           ? 'border-crimson-500 bg-crimson-50/40 dark:bg-crimson-950/20 text-crimson-900 dark:text-crimson-200 focus-within:ring-4 focus-within:ring-crimson-500/15' 
-          : 'border-slate-300/80 dark:border-obsidian-750 bg-slate-50/90 dark:bg-obsidian-900/90 hover:bg-slate-100/70 dark:hover:bg-obsidian-850 focus-within:bg-white dark:focus-within:bg-obsidian-900 focus-within:border-cobalt-600 dark:focus-within:border-cobalt-500 focus-within:ring-4 focus-within:ring-cobalt-500/15'}
-        ${disabled ? 'opacity-60 cursor-not-allowed bg-slate-100 dark:bg-obsidian-850' : ''}
+          : 'border-[#BDEBD9] dark:border-obsidian-750 bg-[#FEFEFE] dark:bg-obsidian-900/90 hover:bg-[#F0FCF5] dark:hover:bg-obsidian-850 focus-within:bg-[#FFFFFF] dark:focus-within:bg-obsidian-900 focus-within:border-[#04BB49] dark:focus-within:border-[#0ECD5A] focus-within:ring-4 focus-within:ring-[#04BB49]/15'}
+        ${disabled ? 'opacity-60 cursor-not-allowed bg-[#F0FCF5] dark:bg-obsidian-850' : ''}
       `}>
         {prefixElement && (
-          <div className="w-9 h-9 rounded-xl bg-white dark:bg-obsidian-800 text-slate-500 dark:text-slate-400 border border-slate-200/90 dark:border-obsidian-700 shadow-2xs flex items-center justify-center shrink-0 ml-2 mr-2.5 group-focus-within:text-cobalt-600 dark:group-focus-within:text-cobalt-400 group-focus-within:border-cobalt-300 dark:group-focus-within:border-cobalt-600 pointer-events-none transition-colors">
+          <div className="w-9 h-9 rounded-xl bg-[#EAF9F3] dark:bg-obsidian-800 text-[#04BB49] dark:text-slate-400 border border-[#BDEBD9] dark:border-obsidian-700 shadow-2xs flex items-center justify-center shrink-0 ml-2 mr-2.5 group-focus-within:text-[#04BB49] dark:group-focus-within:text-[#0ECD5A] pointer-events-none transition-colors">
             {prefixElement}
           </div>
         )}
         <input
           disabled={disabled}
           className={`
-            w-full h-full text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm font-semibold outline-none bg-transparent
+            w-full h-full text-[#1A1A1A] dark:text-white placeholder:text-[#1A1A1A]/50 dark:placeholder:text-slate-500 text-sm font-semibold outline-none bg-transparent
             ${prefixElement ? 'pl-0 pr-4' : 'px-4'}
             ${suffixElement ? 'pr-12' : ''}
             ${className}
@@ -182,7 +182,7 @@ export const Textarea: React.FC<TextareaProps> = ({
   return (
     <div className="w-full flex flex-col gap-1.5 text-left group">
       {label && (
-        <label className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300 tracking-wider uppercase flex items-center gap-1.5">
+        <label className="text-[11px] font-extrabold text-[#1A1A1A] dark:text-slate-300 tracking-wider uppercase flex items-center gap-1.5">
           {label}
         </label>
       )}
@@ -193,8 +193,8 @@ export const Textarea: React.FC<TextareaProps> = ({
           w-full p-3.5 rounded-2xl border transition-all duration-150 shadow-2xs text-sm font-semibold outline-none resize-none
           ${error
             ? 'border-crimson-500 bg-crimson-50/40 dark:bg-crimson-950/20 text-crimson-900 dark:text-crimson-200 focus:ring-4 focus:ring-crimson-500/15'
-            : 'border-slate-300/80 dark:border-obsidian-750 bg-slate-50/90 dark:bg-obsidian-900/90 hover:bg-slate-100/70 dark:hover:bg-obsidian-850 focus:bg-white dark:focus:bg-obsidian-900 focus:border-cobalt-600 dark:focus:border-cobalt-500 focus:ring-4 focus:ring-cobalt-500/15 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500'}
-          ${disabled ? 'opacity-60 cursor-not-allowed bg-slate-100 dark:bg-obsidian-850' : ''}
+            : 'border-[#BDEBD9] dark:border-obsidian-750 bg-[#FEFEFE] dark:bg-obsidian-900/90 hover:bg-[#F0FCF5] dark:hover:bg-obsidian-850 focus:bg-[#FFFFFF] dark:focus:bg-obsidian-900 focus:border-[#04BB49] dark:focus:border-[#0ECD5A] focus:ring-4 focus:ring-[#04BB49]/15 text-[#1A1A1A] dark:text-white placeholder:text-[#1A1A1A]/50 dark:placeholder:text-slate-500'}
+          ${disabled ? 'opacity-60 cursor-not-allowed bg-[#F0FCF5] dark:bg-obsidian-850' : ''}
           ${className}
         `}
         {...props}
@@ -236,7 +236,7 @@ export const Select: React.FC<SelectProps> = ({
   return (
     <div className="w-full flex flex-col gap-1.5 text-left group">
       {label && (
-        <label className="text-[11px] font-extrabold text-slate-700 dark:text-slate-300 tracking-wider uppercase flex items-center gap-1.5">
+        <label className="text-[11px] font-extrabold text-[#1A1A1A] dark:text-slate-300 tracking-wider uppercase flex items-center gap-1.5">
           {label}
         </label>
       )}
@@ -244,18 +244,18 @@ export const Select: React.FC<SelectProps> = ({
         relative flex items-center h-[54px] rounded-2xl border transition-all duration-150 shadow-2xs
         ${error
           ? 'border-crimson-500 bg-crimson-50/40 dark:bg-crimson-950/20 text-crimson-900 focus-within:ring-4 focus-within:ring-crimson-500/15'
-          : 'border-slate-300/80 dark:border-obsidian-750 bg-slate-50/90 dark:bg-obsidian-900/90 hover:bg-slate-100/70 dark:hover:bg-obsidian-850 focus-within:bg-white dark:focus-within:bg-obsidian-900 focus-within:border-cobalt-600 dark:focus-within:border-cobalt-500 focus-within:ring-4 focus-within:ring-cobalt-500/15'}
-        ${disabled ? 'opacity-60 cursor-not-allowed bg-slate-100 dark:bg-obsidian-850' : ''}
+          : 'border-[#BDEBD9] dark:border-obsidian-750 bg-[#FEFEFE] dark:bg-obsidian-900/90 hover:bg-[#F0FCF5] dark:hover:bg-obsidian-850 focus-within:bg-[#FFFFFF] dark:focus-within:bg-obsidian-900 focus-within:border-[#04BB49] dark:focus-within:border-[#0ECD5A] focus-within:ring-4 focus-within:ring-[#04BB49]/15'}
+        ${disabled ? 'opacity-60 cursor-not-allowed bg-[#F0FCF5] dark:bg-obsidian-850' : ''}
       `}>
         {prefixElement && (
-          <div className="w-9 h-9 rounded-xl bg-white dark:bg-obsidian-800 text-slate-500 dark:text-slate-400 border border-slate-200/90 dark:border-obsidian-700 shadow-2xs flex items-center justify-center shrink-0 ml-2 mr-2.5 group-focus-within:text-cobalt-600 dark:group-focus-within:text-cobalt-400 pointer-events-none transition-colors">
+          <div className="w-9 h-9 rounded-xl bg-[#EAF9F3] dark:bg-obsidian-800 text-[#04BB49] dark:text-slate-400 border border-[#BDEBD9] dark:border-obsidian-700 shadow-2xs flex items-center justify-center shrink-0 ml-2 mr-2.5 group-focus-within:text-[#04BB49] dark:group-focus-within:text-[#0ECD5A] pointer-events-none transition-colors">
             {prefixElement}
           </div>
         )}
         <select
           disabled={disabled}
           className={`
-            w-full h-full text-slate-900 dark:text-white text-sm font-semibold outline-none bg-transparent cursor-pointer
+            w-full h-full text-[#1A1A1A] dark:text-white text-sm font-semibold outline-none bg-transparent cursor-pointer
             ${prefixElement ? 'pl-0 pr-8' : 'px-4 pr-8'}
             ${className}
           `}
@@ -300,13 +300,13 @@ export const Badge: React.FC<BadgeProps> = ({
   size = 'md',
 }) => {
   const variantStyles = {
-    emerald: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/40',
-    cobalt: 'bg-cobalt-50 text-cobalt-700 dark:bg-cobalt-950/60 dark:text-cobalt-400 border border-cobalt-200 dark:border-cobalt-800/40',
+    emerald: 'bg-[#E0FFE9] text-[#04BB49] dark:bg-emerald-950/60 dark:text-emerald-400 border border-[#BDEBD9] dark:border-emerald-800/40',
+    cobalt: 'bg-[#EAF9F3] text-[#04BB49] dark:bg-cobalt-950/60 dark:text-cobalt-400 border border-[#BDEBD9] dark:border-cobalt-800/40',
     amber: 'bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200 dark:border-amber-800/40',
     crimson: 'bg-crimson-50 text-crimson-700 dark:bg-crimson-950/60 dark:text-crimson-400 border border-crimson-200 dark:border-crimson-800/40',
     purple: 'bg-purple-50 text-purple-700 dark:bg-purple-950/60 dark:text-purple-400 border border-purple-200 dark:border-purple-800/40',
-    neutral: 'bg-slate-100 text-slate-700 dark:bg-obsidian-800 dark:text-slate-300 border border-slate-200 dark:border-obsidian-700',
-    glass: 'glass-pill text-slate-800 dark:text-slate-100 border-white/60 dark:border-white/15 shadow-sm',
+    neutral: 'bg-[#F0FCF5] text-[#5B5B5B] dark:bg-obsidian-800 dark:text-slate-300 border border-[#BDEBD9] dark:border-obsidian-700',
+    glass: 'bg-[#F8FAFC]/50 backdrop-blur-md text-[#1A1A1A] dark:text-slate-100 border border-[#BDEBD9] dark:border-white/15 shadow-sm',
   };
 
   const sizeStyles = {

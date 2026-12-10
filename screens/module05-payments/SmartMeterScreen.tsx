@@ -57,14 +57,14 @@ export const SmartMeterScreen: React.FC<SmartMeterScreenProps> = ({
           <div className="w-8" />
         </div>
 
-        {/* Real-Time Balance Gauge Card */}
-        <div className="p-5 rounded-3xl bg-gradient-to-br from-obsidian-900 to-obsidian-950 text-white border border-obsidian-800 shadow-elevated">
+        {/* Real-Time Balance Gauge Card (Lockdoor-Primary #04BB49 Hero Gradient) */}
+        <div className="p-5 rounded-3xl bg-gradient-to-br from-[#12D05B] via-[#04BB49] to-[#029D3C] dark:from-obsidian-900 dark:to-obsidian-950 text-white border border-[#BDEBD9]/50 dark:border-obsidian-800 shadow-[0_12px_28px_-6px_rgba(4,187,73,0.3)]">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
+            <span className="text-[10px] font-bold text-white/95 dark:text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
               <Zap size={14} />
               <span>Smart Prepaid EB Meter</span>
             </span>
-            <span className="text-[11px] font-mono text-emerald-400 font-bold">
+            <span className="text-[11px] font-mono text-white dark:text-emerald-400 font-bold">
               Online • Live
             </span>
           </div>
@@ -73,23 +73,23 @@ export const SmartMeterScreen: React.FC<SmartMeterScreenProps> = ({
             <span className="text-4xl font-extrabold font-mono text-white">
               ₹{balance.toFixed(2)}
             </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">credit balance</span>
+            <span className="text-xs text-white/80 dark:text-slate-400">credit balance</span>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-3 text-xs text-slate-300">
+          <div className="mt-4 pt-3 border-t border-white/20 grid grid-cols-2 gap-3 text-xs text-white/90">
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase block font-semibold">Estimated Runtime</span>
-              <span className="text-sm font-bold text-emerald-400 font-mono">~4.2 Days</span>
+              <span className="text-[10px] text-white/75 dark:text-slate-400 uppercase block font-semibold">Estimated Runtime</span>
+              <span className="text-sm font-bold text-white dark:text-emerald-400 font-mono">~4.2 Days</span>
             </div>
             <div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase block font-semibold">Current Active Load</span>
+              <span className="text-[10px] text-white/75 dark:text-slate-400 uppercase block font-semibold">Current Active Load</span>
               <span className="text-sm font-bold text-white font-mono">1.8 kW</span>
             </div>
           </div>
         </div>
 
         {/* 7-Day Consumption Bar Chart */}
-        <div className="p-5 rounded-3xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-obsidian-800 shadow-ambient flex flex-col gap-3">
+        <div className="p-5 rounded-3xl bg-[#FEFEFE] dark:bg-obsidian-900 border border-[#BDEBD9] dark:border-obsidian-800 shadow-ambient flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">

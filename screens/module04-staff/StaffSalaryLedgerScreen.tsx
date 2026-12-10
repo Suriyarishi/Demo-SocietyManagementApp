@@ -113,12 +113,12 @@ export const StaffSalaryLedgerScreen: React.FC<StaffSalaryLedgerScreenProps> = (
         </div>
 
         {/* Total Salary Summary Box */}
-        <div className="p-5 rounded-3xl bg-gradient-to-br from-obsidian-900 to-obsidian-950 text-white border border-obsidian-800 shadow-elevated">
+        <div className="p-5 rounded-3xl bg-gradient-to-br from-[#12D05B] via-[#04BB49] to-[#029D3C] dark:from-obsidian-900 dark:to-obsidian-950 text-white border border-[#BDEBD9]/50 dark:border-obsidian-800 shadow-[0_12px_28px_-6px_rgba(4,187,73,0.3)]">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-cobalt-400 uppercase tracking-widest">
+            <span className="text-[10px] font-bold text-white/90 dark:text-cobalt-400 uppercase tracking-widest">
               Total Household Staff Due
             </span>
-            <span className="text-[11px] font-mono text-emerald-400 font-bold">
+            <span className="text-[11px] font-mono text-white dark:text-emerald-400 font-bold">
               Due on Dec 1st
             </span>
           </div>
@@ -127,12 +127,12 @@ export const StaffSalaryLedgerScreen: React.FC<StaffSalaryLedgerScreenProps> = (
             <span className="text-3xl font-extrabold font-mono text-white">
               ₹{totalMonthlyDue.toLocaleString()}
             </span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">for 3 staff members</span>
+            <span className="text-xs text-white/80 dark:text-slate-400">for 3 staff members</span>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+          <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-white/90">
             <span>Combined Turnstile Days: <strong className="text-white">71 Days</strong></span>
-            <span>Advance Deductions: <strong className="text-amber-400 font-mono">₹1,500</strong></span>
+            <span>Advance Deductions: <strong className="text-white dark:text-amber-400 font-mono">₹1,500</strong></span>
           </div>
         </div>
 
@@ -141,7 +141,7 @@ export const StaffSalaryLedgerScreen: React.FC<StaffSalaryLedgerScreenProps> = (
           {staffLedgers.map((item) => (
             <div
               key={item.name}
-              className="p-4 rounded-2xl bg-white dark:bg-obsidian-900 border border-slate-200/80 dark:border-obsidian-800 shadow-ambient flex flex-col gap-2.5"
+              className="p-4 rounded-2xl bg-[#FEFEFE] dark:bg-obsidian-900 border border-[#BDEBD9] dark:border-obsidian-800 shadow-ambient flex flex-col gap-2.5"
             >
               <div className="flex items-start justify-between">
                 <div>

@@ -117,14 +117,14 @@ export const GateOverviewScreen: React.FC<GateOverviewScreenProps> = ({
   return (
     <div className="w-full min-h-full flex flex-col justify-between pb-24 text-left animate-in fade-in duration-300">
       <div className="flex flex-col gap-4">
-        {/* Header Bar */}
-        <div className="px-4 py-2.5 bg-white dark:bg-obsidian-900 border-b border-slate-200/80 dark:border-obsidian-800 flex items-center justify-between sticky top-0 z-30">
+        {/* Header Bar (Lockdoor-Navbar Top #E0FFE9) */}
+        <div className="px-4 py-2.5 bg-[#E0FFE9]/95 dark:bg-obsidian-900 border-b border-[#BDEBD9] dark:border-obsidian-800 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-2.5 min-w-0 flex-1">
             {onBack && (
               <button
                 type="button"
                 onClick={onBack}
-                className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-obsidian-800 dark:hover:bg-obsidian-750 flex items-center justify-center text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-obsidian-700 press-scale shrink-0"
+                className="w-8 h-8 rounded-xl bg-[#FEFEFE] hover:bg-[#F0FCF5] dark:bg-obsidian-800 dark:hover:bg-obsidian-750 flex items-center justify-center text-[#1A1A1A] dark:text-slate-200 transition-colors border border-[#BDEBD9] dark:border-obsidian-700 press-scale shrink-0"
                 title="Back to Previous Screen"
               >
                 <ArrowLeft size={16} strokeWidth={2.4} />
@@ -132,12 +132,12 @@ export const GateOverviewScreen: React.FC<GateOverviewScreenProps> = ({
             )}
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[10px] font-bold text-cobalt-600 dark:text-cobalt-400 uppercase tracking-widest truncate">
+                <span className="w-2 h-2 rounded-full bg-[#04BB49] animate-pulse" />
+                <span className="text-[10px] font-bold text-[#04BB49] dark:text-cobalt-400 uppercase tracking-widest truncate">
                   PERIMETER SECURITY
                 </span>
               </div>
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+              <h2 className="text-lg font-extrabold text-[#1A1A1A] dark:text-white tracking-tight truncate">
                 Gate & Visitors
               </h2>
             </div>
