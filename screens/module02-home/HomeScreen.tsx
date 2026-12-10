@@ -155,7 +155,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
       <div className="w-full min-h-full relative flex flex-col animate-in fade-in duration-200">
         {toastMessage && (
           <div className="absolute top-12 left-4 right-4 z-50 p-3 rounded-2xl bg-slate-900/95 text-white border border-[#04BB49]/40 text-xs font-semibold shadow-2xl flex items-center gap-2 animate-in slide-in-from-top duration-200">
-            <CheckCircle2 size={15} className="text-[#04BB49] shrink-0" />
+            <CheckCircle size={15} className="text-[#04BB49] shrink-0" />
             <span className="flex-1 text-[11px] leading-tight">{toastMessage}</span>
           </div>
         )}
